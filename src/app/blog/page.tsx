@@ -10,7 +10,7 @@ export default function BlogIndexPage() {
       <div className="pp-card rounded-[2rem] p-8 md:p-10 flex flex-wrap items-center justify-between gap-6">
         <div className="space-y-2">
           <span className="inline-block rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 dark:text-emerald-300 px-3 py-1 font-mono text-xs font-extrabold uppercase">
-            PRÜFUNGSPILOT EXAM BLOG
+            LEARN GERMAN WITH AI EXAM BLOG
           </span>
           <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight">
             German Exam Guides & Study Strategies

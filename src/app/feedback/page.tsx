@@ -30,7 +30,7 @@ export default function FeedbackWizardPage() {
         <CheckCircle2 className="h-12 w-12 text-emerald-500 mx-auto" />
         <h1 className="text-2xl font-extrabold">Vielen Dank for your feedback!</h1>
         <p className="text-sm text-slate-600 dark:text-slate-400">
-          Your input helps us improve PrüfungsPilot and Frau Weber every week.
+          Your input helps us improve Learn German with AI and Frau Weber every week.
         </p>
       </div>
     );
@@ -51,7 +51,7 @@ export default function FeedbackWizardPage() {
 
         {step === 1 && (
           <div className="space-y-4">
-            <h1 className="text-xl font-extrabold">How would you rate PrüfungsPilot overall?</h1>
+            <h1 className="text-xl font-extrabold">How would you rate Learn German with AI overall?</h1>
             <div className="flex gap-2">
               {[1, 2, 3, 4, 5].map((n) => (
                 <button
@@ -124,7 +124,7 @@ export default function FeedbackWizardPage() {
 
         {step === 5 && (
           <div className="space-y-3">
-            <h2 className="text-xl font-extrabold">Would you recommend PrüfungsPilot to a friend?</h2>
+            <h2 className="text-xl font-extrabold">Would you recommend Learn German with AI to a friend?</h2>
             {["Yes, definitely", "Probably yes", "Not sure yet"].map((r) => (
               <button
                 key={r}

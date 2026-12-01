@@ -28,7 +28,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PrüfungsPilot — 100% Free German Exam Flight Deck (Goethe, TELC, ÖSD, DTZ, TestDaF)",
+  title: "Learn German with AI — 100% Free German Exam Flight Deck (Goethe, TELC, ÖSD, DTZ, TestDaF)",
   description:
     "100% free German exam mastery platform for Goethe, TELC, ÖSD, DTZ, and TestDaF (A1–C1) with timed mock exams, AI writing evaluation, interactive vocabulary & grammar, and Frau Weber.",
 };

@@ -165,7 +165,7 @@ export function Footer() {
         <div className="mt-12 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
           <div className="space-y-1">
             <p className="font-medium text-slate-700 dark:text-slate-300">
-              © {new Date().getFullYear()} PrüfungsPilot · Created by Sahil. All rights reserved.
+              © {new Date().getFullYear()} Learn German with AI · Created by Sahil. All rights reserved.
             </p>
             <p>{t.disclaimer}</p>
           </div>

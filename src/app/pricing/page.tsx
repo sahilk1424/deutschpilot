@@ -31,7 +31,7 @@ export default function PricingPage() {
               <Sparkles className="h-3.5 w-3.5" /> 100% Free Forever
             </span>
             <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight">
-              PrüfungsPilot Is Completely Free
+              Learn German with AI Is Completely Free
             </h1>
             <p className="text-slate-600 dark:text-slate-300 max-w-2xl">
               No subscriptions, no paywalls, and no credit card required. Every exam track, timed mock exam, grammar drill, vocabulary deck, and Frau Weber AI session is unlocked for every learner.
@@ -79,7 +79,7 @@ export default function PricingPage() {
         {[
           {
             q: "Is everything really free without a credit card?",
-            a: "Yes. Every practice section, mock test, vocabulary deck, grammar collection, and AI coaching tool on PrüfungsPilot is 100% free.",
+            a: "Yes. Every practice section, mock test, vocabulary deck, grammar collection, and AI coaching tool on Learn German with AI is 100% free.",
           },
           {
             q: "Why create an account?",

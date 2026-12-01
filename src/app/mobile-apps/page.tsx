@@ -3,28 +3,28 @@ import { Smartphone } from "lucide-react";
 
 const APPS = [
   {
-    name: "PrüfungsPilot · Goethe A1",
+    name: "Learn German with AI · Goethe A1",
     tag: "Web + Mobile Ready",
     desc: "Start Deutsch 1 vocabulary, Hören audio, and Lesen drills ready in your browser.",
     href: "/goethe/a1",
     cta: "Open Goethe A1",
   },
   {
-    name: "PrüfungsPilot · Goethe A2",
+    name: "Learn German with AI · Goethe A2",
     tag: "Web + Mobile Ready",
     desc: "Everyday dialogues, Perfekt grammar flashcards, and timed reading.",
     href: "/goethe/a2",
     cta: "Open Goethe A2",
   },
   {
-    name: "PrüfungsPilot · TELC B1",
+    name: "Learn German with AI · TELC B1",
     tag: "Web + Mobile Ready",
     desc: "Sprachbausteine, Schreiben templates, and speaking partner cues.",
     href: "/telc/b1",
     cta: "Open TELC B1",
   },
   {
-    name: "PrüfungsPilot · TELC B2",
+    name: "Learn German with AI · TELC B2",
     tag: "Web + Mobile Ready",
     desc: "Professional German, formal letters, and B2 audio speed trainer.",
     href: "/telc/b2",
@@ -47,10 +47,10 @@ export default function MobileAppsPage() {
           MOBILE-READY PRACTICE TRACKS
         </span>
         <h1 className="text-3xl md:text-4xl font-extrabold">
-          PrüfungsPilot Mobile &amp; Companion Access
+          Learn German with AI Mobile &amp; Companion Access
         </h1>
         <p className="text-slate-600 dark:text-slate-400 max-w-2xl">
-          Every exam track works directly in your mobile browser on iOS and Android—no app-store download required, with progress saved to your PrüfungsPilot account.
+          Every exam track works directly in your mobile browser on iOS and Android—no app-store download required, with progress saved to your Learn German with AI account.
         </p>
       </div>
 

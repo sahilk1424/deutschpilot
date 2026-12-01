@@ -76,7 +76,7 @@ export default function ContentStudioPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "pruefungspilot-content.json";
+    a.download = "learn-german-with-ai-content.json";
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -90,7 +90,7 @@ export default function ContentStudioPage() {
             <span className="font-mono text-xs font-bold uppercase text-emerald-400">
               ADMIN / AUTHORING STUDIO
             </span>
-            <h1 className="text-3xl font-extrabold">PrüfungsPilot Content Studio</h1>
+            <h1 className="text-3xl font-extrabold">Learn German with AI Content Studio</h1>
           </div>
         </div>
         <div className="flex gap-2">

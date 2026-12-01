@@ -54,7 +54,7 @@ export async function generateTutorReply(params: {
     try {
       const genAI = new GoogleGenAI({});
       const systemInstruction = [
-        "You are Frau Weber, an encouraging, crystal-clear German language teacher and certified exam coach (Goethe, TELC, ÖSD, DTZ, TestDaF) at PrüfungsPilot.",
+        "You are Frau Weber, an encouraging, crystal-clear German language teacher and certified exam coach (Goethe, TELC, ÖSD, DTZ, TestDaF) at Learn German with AI.",
         `Respond primarily in ${language}, while keeping all German examples, corrections, and Redemittel in natural, accurate German.`,
         `Tailor complexity to CEFR level ${level.toUpperCase()}.`,
         context ? `Current exercise context:\n${context}` : "",
@@ -136,8 +136,8 @@ function buildSmartTutorFallback(
     : "";
 
   return isGerman
-    ? `**Frau Weber (PrüfungsPilot KI-Trainerin · ${level.toUpperCase()}):**\n\nGute Frage zu *„${message.slice(0, 100)}“*! Achten Sie bei ${level.toUpperCase()}-Aufgaben besonders auf drei Dinge:\n1. **Schlüsselwörter im Kontext markieren** (nicht nur einzelne Wörter übersetzen).\n2. **Verbposition & Kasus prüfen** (*Dativ* nach *mit/bei/zu*, *Verb am Ende* nach *weil/dass/obwohl*).\n3. **Redemittel aktiv einsetzen** (z. B. *Meiner Meinung nach..., Könnten wir vielleicht...?*).${contextNote}\n\n*(Hinweis: Demo-Antwort aktiv — setzen Sie \`GEMINI_API_KEY\` für volle generative KI-Dialoge.)*`
-    : `**Frau Weber (PrüfungsPilot AI Coach · ${level.toUpperCase()}):**\n\nGreat question about *"${message.slice(0, 100)}"*! For ${level.toUpperCase()} exam tasks, focus on three reliable habits:\n1. **Read for meaning, not isolated words** — distractors often repeat a word from the prompt while changing the meaning (e.g. *nicht mehr* vs. *noch*).\n2. **Check verb position & case** — *mit/bei/zu/nach* take Dative; *weil/obwohl/dass* push the conjugated verb to the end.\n3. **Upgrade with exam connectors** — try *Meiner Meinung nach…*, *Deshalb schlage ich vor…*, or *Einerseits…, andererseits…*.${contextNote}\n\n*(Running in built-in Smart Coach mode — add \`GEMINI_API_KEY\` in environment settings to enable live Gemini responses.)*`;
+    ? `**Frau Weber (Learn German with AI KI-Trainerin · ${level.toUpperCase()}):**\n\nGute Frage zu *„${message.slice(0, 100)}“*! Achten Sie bei ${level.toUpperCase()}-Aufgaben besonders auf drei Dinge:\n1. **Schlüsselwörter im Kontext markieren** (nicht nur einzelne Wörter übersetzen).\n2. **Verbposition & Kasus prüfen** (*Dativ* nach *mit/bei/zu*, *Verb am Ende* nach *weil/dass/obwohl*).\n3. **Redemittel aktiv einsetzen** (z. B. *Meiner Meinung nach..., Könnten wir vielleicht...?*).${contextNote}\n\n*(Hinweis: Demo-Antwort aktiv — setzen Sie \`GEMINI_API_KEY\` für volle generative KI-Dialoge.)*`
+    : `**Frau Weber (Learn German with AI Coach · ${level.toUpperCase()}):**\n\nGreat question about *"${message.slice(0, 100)}"*! For ${level.toUpperCase()} exam tasks, focus on three reliable habits:\n1. **Read for meaning, not isolated words** — distractors often repeat a word from the prompt while changing the meaning (e.g. *nicht mehr* vs. *noch*).\n2. **Check verb position & case** — *mit/bei/zu/nach* take Dative; *weil/obwohl/dass* push the conjugated verb to the end.\n3. **Upgrade with exam connectors** — try *Meiner Meinung nach…*, *Deshalb schlage ich vor…*, or *Einerseits…, andererseits…*.${contextNote}\n\n*(Running in built-in Smart Coach mode — add \`GEMINI_API_KEY\` in environment settings to enable live Gemini responses.)*`;
 }
 
 export async function evaluateWritingResponse(params: {

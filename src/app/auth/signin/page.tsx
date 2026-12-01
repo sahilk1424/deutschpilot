@@ -52,7 +52,7 @@ function SignInInner() {
           <span className="font-mono text-xs font-bold uppercase text-emerald-700 dark:text-emerald-400">
             OPEN ACCESS · 100% FREE FOREVER
           </span>
-          <h1 className="text-2xl font-extrabold">Sign in to PrüfungsPilot</h1>
+          <h1 className="text-2xl font-extrabold">Sign in to Learn German with AI</h1>
         </div>
 
         <button
@@ -112,7 +112,7 @@ function SignInInner() {
         </form>
 
         <p className="text-center text-xs text-slate-500 dark:text-slate-400">
-          New to PrüfungsPilot?{" "}
+          New to Learn German with AI?{" "}
           <Link href="/auth/signup" className="font-bold text-emerald-700 dark:text-emerald-400 hover:underline">
             Start for free
           </Link>

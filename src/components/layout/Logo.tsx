@@ -2,9 +2,9 @@ import Link from "next/link";
 
 export function Logo({ compact = false }: { compact?: boolean }) {
   return (
-    <Link href="/" className="inline-flex items-center gap-2.5 group shrink-0">
-      <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500/20 via-cyan-500/15 to-amber-400/20 border border-emerald-400/35 shadow-[0_0_20px_-6px_rgba(16,185,129,0.7)] group-hover:scale-105 transition-transform">
-        <svg viewBox="0 0 36 36" className="h-6 w-6" fill="none" aria-hidden="true">
+    <Link href="/" className="inline-flex items-center gap-2 sm:gap-2.5 group shrink-0">
+      <span className="relative flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500/20 via-cyan-500/15 to-amber-400/20 border border-emerald-400/35 shadow-[0_0_20px_-6px_rgba(16,185,129,0.7)] group-hover:scale-105 transition-transform">
+        <svg viewBox="0 0 36 36" className="h-5 w-5 sm:h-6 sm:w-6" fill="none" aria-hidden="true">
           {/* Outer Aviation Compass Ring */}
           <circle
             cx="18"
@@ -35,10 +35,10 @@ export function Logo({ compact = false }: { compact?: boolean }) {
         </svg>
       </span>
       {!compact && (
-        <span className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
-          Prüfungs
+        <span className="font-display text-sm sm:text-base lg:text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap">
+          Learn German{" "}
           <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-amber-600 dark:from-emerald-400 dark:via-cyan-400 dark:to-amber-400 bg-clip-text text-transparent">
-            Pilot
+            with AI
           </span>
         </span>
       )}

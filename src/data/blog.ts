@@ -34,7 +34,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Exam Guides",
     readTime: "8 min read",
     publishedAt: "2026-11-12",
-    author: "PrüfungsPilot Editorial Team",
+    author: "Learn German with AI Editorial Team",
     tags: ["#TELC", "#B1", "#ExamGuide", "#MockTest"],
     featured: true,
     excerpt:
@@ -111,7 +111,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Exam Guides",
     readTime: "7 min read",
     publishedAt: "2026-11-08",
-    author: "PrüfungsPilot Editorial Team",
+    author: "Learn German with AI Editorial Team",
     tags: ["#Goethe", "#B1", "#Modules", "#StudyTips"],
     excerpt:
       "Unlike TELC, Goethe B1 tests Lesen, Hören, Schreiben, and Sprechen as four separate modules. Here is how to prepare for each one.",
@@ -161,7 +161,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Integration & Visa",
     readTime: "6 min read",
     publishedAt: "2026-11-02",
-    author: "PrüfungsPilot Editorial Team",
+    author: "Learn German with AI Editorial Team",
     tags: ["#DTZ", "#B1", "#Einbürgerung", "#Integration"],
     excerpt:
       "Understand how the scaled A2–B1 DTZ exam awards B1 certification and what examiners look for in the photo description.",
@@ -202,7 +202,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Speaking Skills",
     readTime: "6 min read",
     publishedAt: "2026-10-25",
-    author: "Frau Weber · PrüfungsPilot",
+    author: "Frau Weber · Learn German with AI",
     tags: ["#Sprechen", "#Redemittel", "#B1", "#B2"],
     excerpt:
       "Plug-and-play German phrases for opening a presentation, agreeing politely, disagreeing diplomatically, and planning together.",
@@ -246,7 +246,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "University Admission",
     readTime: "7 min read",
     publishedAt: "2026-10-18",
-    author: "PrüfungsPilot Editorial Team",
+    author: "Learn German with AI Editorial Team",
     tags: ["#TestDaF", "#TDN4", "#C1", "#StudyInGermany"],
     excerpt:
       "Most German universities require TDN 4 across all four skills. Learn the exact structure of Lesen, Hören, Schreiben, and Sprechen.",
@@ -287,7 +287,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Study Tips",
     readTime: "5 min read",
     publishedAt: "2026-10-10",
-    author: "PrüfungsPilot Editorial Team",
+    author: "Learn German with AI Editorial Team",
     tags: ["#ÖSD", "#Goethe", "#Comparison", "#DACH"],
     excerpt:
       "Compare recognition, Austrian/Swiss/German accent exposure, dictionary rules, and modular retakes between ÖSD and Goethe.",
@@ -325,7 +325,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Study Tips",
     readTime: "6 min read",
     publishedAt: "2026-10-04",
-    author: "PrüfungsPilot Editorial Team",
+    author: "Learn German with AI Editorial Team",
     tags: ["#Goethe", "#A1", "#Beginners", "#StudyPlan"],
     excerpt:
       "Go from zero German to a confident pass on Goethe or TELC A1 in four structured weekly milestones.",
@@ -354,7 +354,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Grammar",
     readTime: "7 min read",
     publishedAt: "2026-09-28",
-    author: "Frau Weber · PrüfungsPilot",
+    author: "Frau Weber · Learn German with AI",
     tags: ["#Grammar", "#Cases", "#Dativ", "#Akkusativ"],
     excerpt:
       "Stop guessing article endings with the 3-question check: Who? Whom? And which preposition?",

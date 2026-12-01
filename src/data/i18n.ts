@@ -147,7 +147,7 @@ export const UI_STRINGS: Record<Locale, UIStrings> = {
     },
     footer: {
       tagline:
-        "PrüfungsPilot helps international learners prepare effectively for Goethe, TELC, ÖSD, DTZ, and TestDaF exams with realistic practice and AI coaching.",
+        "Learn German with AI helps international learners prepare effectively for Goethe, TELC, ÖSD, DTZ, and TestDaF exams with realistic practice and AI coaching.",
       disclaimer:
         "Independent preparation platform. Not affiliated with or endorsed by Goethe-Institut, telc gGmbH, ÖSD, TestDaF-Institut, or BAMF.",
       reportIssue: "Report an Issue",
@@ -230,7 +230,7 @@ export const UI_STRINGS: Record<Locale, UIStrings> = {
     },
     footer: {
       tagline:
-        "PrüfungsPilot unterstützt Lernende weltweit bei der Vorbereitung auf Goethe-, TELC-, ÖSD-, DTZ- und TestDaF-Prüfungen mit realistischen Aufgaben und KI-Coaching.",
+        "Learn German with AI unterstützt Lernende weltweit bei der Vorbereitung auf Goethe-, TELC-, ÖSD-, DTZ- und TestDaF-Prüfungen mit realistischen Aufgaben und KI-Coaching.",
       disclaimer:
         "Unabhängige Lernplattform. Keine offizielle Verbindung zu Goethe-Institut, telc gGmbH, ÖSD, TestDaF-Institut oder BAMF.",
       reportIssue: "Problem melden",
