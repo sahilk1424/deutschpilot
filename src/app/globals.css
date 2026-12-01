@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background-color: #faf8f4;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html.dark body {
+    background-color: #060913;
+    color: #f1f5f9;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-space-grotesk), var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .font-mono {
+    font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+.pp-card {
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 24px 60px -36px rgba(15, 23, 42, 0.3);
+}
+
+html.dark .pp-card {
+  background-color: rgba(13, 19, 34, 0.78);
+  border-color: rgba(148, 163, 184, 0.14);
+  box-shadow: 0 28px 70px -34px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.pp-aviation-grid {
+  background-image:
+    linear-gradient(to right, rgba(16, 185, 129, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.pp-scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.pp-scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes pp-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-pp-marquee {
+  animation: pp-marquee 26s linear infinite;
+}
+
+.animate-pp-marquee-paused {
+  animation-play-state: paused;
+}
+
+@keyframes aurora-drift {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(35px, -25px) scale(1.08);
+  }
+}
+
+@keyframes aurora-reverse {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(-35px, 28px) scale(1.06);
+  }
+}
+
+.animate-aurora-slow {
+  animation: aurora-drift 14s ease-in-out infinite;
+}
+
+.animate-aurora-reverse {
+  animation: aurora-reverse 18s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pp-marquee,
+  .animate-aurora-slow,
+  .animate-aurora-reverse {
+    animation: none;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print,
+  button[aria-label="Open German Teacher Chat"] {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .pp-card {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+}
