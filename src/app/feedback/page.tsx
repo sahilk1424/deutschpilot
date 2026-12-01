@@ -29,7 +29,7 @@ export default function FeedbackWizardPage() {
       <div className="max-w-lg mx-auto px-4 py-16 text-center pp-card rounded-[2rem] my-10 p-8 space-y-3">
         <CheckCircle2 className="h-12 w-12 text-emerald-500 mx-auto" />
         <h1 className="text-2xl font-extrabold">Vielen Dank for your feedback!</h1>
-        <p className="text-sm text-slate-600 dark:text-zinc-400">
+        <p className="text-sm text-slate-600 dark:text-slate-400">
           Your input helps us improve PrüfungsPilot and Frau Weber every week.
         </p>
       </div>
@@ -40,12 +40,12 @@ export default function FeedbackWizardPage() {
     <div className="max-w-xl mx-auto px-4 py-12">
       <div className="pp-card rounded-[2rem] p-8 space-y-6">
         <div className="space-y-2">
-          <div className="flex justify-between text-xs font-bold text-slate-500">
+          <div className="flex justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
             <span>Step {step} of 5</span>
             <span>{step * 20}%</span>
           </div>
-          <div className="h-2 rounded-full bg-slate-200 dark:bg-zinc-800 overflow-hidden">
-            <div className="h-full bg-blue-600 transition-all" style={{ width: `${step * 20}%` }} />
+          <div className="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div className="h-full bg-gradient-to-r from-emerald-500 to-cyan-500 transition-all" style={{ width: `${step * 20}%` }} />
           </div>
         </div>
 
@@ -59,7 +59,7 @@ export default function FeedbackWizardPage() {
                   type="button"
                   onClick={() => setRating(n)}
                   className={`p-3 rounded-2xl border ${
-                    rating >= n ? "border-amber-400 bg-amber-50 text-amber-500" : "border-slate-200"
+                    rating >= n ? "border-amber-400 bg-amber-500/15 text-amber-500" : "border-slate-200 dark:border-slate-700"
                   }`}
                 >
                   <Star className="h-6 w-6 fill-current" />
@@ -78,7 +78,9 @@ export default function FeedbackWizardPage() {
                 type="button"
                 onClick={() => setTargetExam(ex)}
                 className={`w-full text-left p-3 rounded-2xl border text-sm font-semibold ${
-                  targetExam === ex ? "border-blue-600 bg-blue-50" : "border-slate-200 dark:border-zinc-700"
+                  targetExam === ex
+                    ? "border-emerald-500 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300"
+                    : "border-slate-200 dark:border-slate-700"
                 }`}
               >
                 {ex}
@@ -96,7 +98,9 @@ export default function FeedbackWizardPage() {
                 type="button"
                 onClick={() => setFavoriteFeature(f)}
                 className={`w-full text-left p-3 rounded-2xl border text-sm font-semibold ${
-                  favoriteFeature === f ? "border-blue-600 bg-blue-50" : "border-slate-200 dark:border-zinc-700"
+                  favoriteFeature === f
+                    ? "border-emerald-500 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300"
+                    : "border-slate-200 dark:border-slate-700"
                 }`}
               >
                 {f}
@@ -113,7 +117,7 @@ export default function FeedbackWizardPage() {
               value={improvement}
               onChange={(e) => setImprovement(e.target.value)}
               placeholder="Tell us what would make your study even faster..."
-              className="w-full rounded-2xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 p-3.5 text-sm"
+              className="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] p-3.5 text-sm"
             />
           </div>
         )}
@@ -127,7 +131,9 @@ export default function FeedbackWizardPage() {
                 type="button"
                 onClick={() => setRecommend(r)}
                 className={`w-full text-left p-3 rounded-2xl border text-sm font-semibold ${
-                  recommend === r ? "border-blue-600 bg-blue-50" : "border-slate-200 dark:border-zinc-700"
+                  recommend === r
+                    ? "border-emerald-500 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300"
+                    : "border-slate-200 dark:border-slate-700"
                 }`}
               >
                 {r}
@@ -141,7 +147,7 @@ export default function FeedbackWizardPage() {
             type="button"
             disabled={step === 1}
             onClick={() => setStep((s) => s - 1)}
-            className="rounded-full border border-slate-300 dark:border-zinc-700 px-5 py-2 text-xs font-semibold disabled:opacity-40"
+            className="rounded-full border border-slate-300 dark:border-slate-700 px-5 py-2 text-xs font-semibold disabled:opacity-40"
           >
             Back
           </button>
@@ -149,7 +155,7 @@ export default function FeedbackWizardPage() {
             <button
               type="button"
               onClick={() => setStep((s) => s + 1)}
-              className="rounded-full bg-blue-600 text-white px-6 py-2 text-xs font-semibold"
+              className="rounded-full bg-emerald-500 text-slate-950 px-6 py-2 text-xs font-bold"
             >
               Next →
             </button>
@@ -157,7 +163,7 @@ export default function FeedbackWizardPage() {
             <button
               type="button"
               onClick={finishSurvey}
-              className="rounded-full bg-emerald-600 text-white px-6 py-2 text-xs font-semibold"
+              className="rounded-full bg-gradient-to-r from-emerald-500 to-cyan-400 text-slate-950 px-6 py-2 text-xs font-bold"
             >
               Submit Feedback
             </button>

@@ -71,14 +71,14 @@ export function CefrFlightMap() {
     <div className="pp-card rounded-[2.2rem] p-7 md:p-9 space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1">
-          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase text-emerald-400">
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase text-emerald-700 dark:text-emerald-400">
             <Compass className="h-3.5 w-3.5" /> INTERACTIVE CEFR FLIGHT PATH
           </span>
           <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
             Chart Your Journey from A1 to C1
           </h2>
         </div>
-        <span className="rounded-full border border-amber-400/30 bg-amber-500/10 text-amber-400 px-3.5 py-1 font-mono text-xs font-bold">
+        <span className="rounded-full border border-amber-500/35 dark:border-amber-400/30 bg-amber-500/12 text-amber-800 dark:text-amber-300 px-3.5 py-1 font-mono text-xs font-bold">
           ALTITUDE: {active.level} · {active.vocab}
         </span>
       </div>
@@ -87,10 +87,10 @@ export function CefrFlightMap() {
       <div className="relative pt-2 pb-4">
         <div
           aria-hidden="true"
-          className="hidden sm:block absolute left-8 right-8 top-8 h-1 rounded-full bg-slate-200 dark:bg-slate-800"
+          className="hidden sm:block absolute left-10 right-10 top-6 z-0 h-1 rounded-full bg-slate-200 dark:bg-slate-800"
         >
           <motion.div
-            className="h-full rounded-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-400"
+            className="h-full rounded-full bg-gradient-to-r from-emerald-500 via-cyan-500 to-amber-500"
             animate={{ width: `${(selected / (ALTITUDES.length - 1)) * 100}%` }}
             transition={{ type: "spring", stiffness: 200, damping: 24 }}
           />
@@ -108,18 +108,18 @@ export function CefrFlightMap() {
                 className="flex flex-col items-center gap-2 group"
               >
                 <motion.span
-                  animate={{ scale: isSelected ? 1.12 : 1 }}
-                  className={`h-12 w-12 rounded-2xl font-mono text-sm font-extrabold flex items-center justify-center border transition-all ${
+                  animate={{ scale: isSelected ? 1.1 : 1 }}
+                  className={`relative z-10 h-12 w-12 rounded-2xl font-mono text-sm font-extrabold flex items-center justify-center border transition-all ${
                     isSelected
-                      ? "bg-gradient-to-br from-emerald-400 to-cyan-400 text-slate-950 border-transparent shadow-[0_0_24px_rgba(16,185,129,0.6)]"
+                      ? "bg-gradient-to-br from-emerald-500 to-cyan-500 text-slate-950 border-transparent shadow-[0_0_24px_rgba(16,185,129,0.5)]"
                       : isReached
-                      ? "bg-emerald-500/20 text-emerald-400 border-emerald-400/40"
-                      : "bg-slate-100 dark:bg-slate-900 text-slate-500 border-slate-200 dark:border-slate-700"
+                      ? "bg-emerald-50 dark:bg-[#092420] text-emerald-700 dark:text-emerald-300 border-emerald-500/50"
+                      : "bg-white dark:bg-[#0D1322] text-slate-600 dark:text-slate-400 border-slate-300 dark:border-slate-700"
                   }`}
                 >
                   {item.level}
                 </motion.span>
-                <span className="hidden md:block text-[11px] font-semibold text-slate-500 dark:text-slate-400 text-center">
+                <span className="hidden md:block text-[11px] font-semibold text-slate-600 dark:text-slate-400 text-center">
                   {item.title}
                 </span>
               </button>
@@ -132,11 +132,11 @@ export function CefrFlightMap() {
       <div className="rounded-3xl bg-slate-50 dark:bg-[#060913]/85 border border-slate-200 dark:border-slate-800 p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-            <span className="text-emerald-400 font-bold">{active.level} MILESTONE</span>
+            <span className="text-emerald-700 dark:text-emerald-400 font-bold">{active.level} MILESTONE</span>
             <span className="text-slate-400">·</span>
-            <span className="text-cyan-400">{active.hours}</span>
+            <span className="text-cyan-700 dark:text-cyan-400 font-semibold">{active.hours}</span>
             <span className="text-slate-400">·</span>
-            <span className="text-amber-400">{active.vocab}</span>
+            <span className="text-amber-700 dark:text-amber-400 font-semibold">{active.vocab}</span>
           </div>
           <h3 className="font-display font-bold text-xl">{active.title}</h3>
           <p className="text-sm text-slate-600 dark:text-slate-300">{active.canDo}</p>
@@ -152,15 +152,15 @@ export function CefrFlightMap() {
           </Link>
           <Link
             href={active.mockHref}
-            className="rounded-full border border-slate-300 dark:border-slate-700 px-5 py-2.5 text-xs font-semibold hover:border-cyan-400"
+            className="rounded-full border border-slate-300 dark:border-slate-700 px-5 py-2.5 text-xs font-semibold hover:border-emerald-500 dark:hover:border-cyan-400"
           >
             {active.level} Mock Tests
           </Link>
           <Link
             href={active.vocabHref}
-            className="inline-flex items-center gap-1 rounded-full border border-slate-300 dark:border-slate-700 px-4 py-2.5 text-xs font-semibold hover:border-amber-400"
+            className="inline-flex items-center gap-1 rounded-full border border-slate-300 dark:border-slate-700 px-4 py-2.5 text-xs font-semibold hover:border-amber-500"
           >
-            <Sparkles className="h-3.5 w-3.5 text-amber-400" /> {active.level} Vocab
+            <Sparkles className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" /> {active.level} Vocab
           </Link>
         </div>
       </div>

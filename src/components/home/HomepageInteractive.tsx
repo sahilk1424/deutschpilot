@@ -11,9 +11,7 @@ import {
   Gamepad2,
   Headphones,
   Mic,
-  Pause,
   PenTool,
-  Play,
   RotateCcw,
   Sparkles,
   Volume2,
@@ -42,7 +40,7 @@ const PROVIDERS_LIST = [
     cefr: "A1 – C1",
     desc: "Modular certificates recognized globally for visas, career, and university.",
     glow: "rgba(16, 185, 129, 0.2)",
-    pill: "bg-emerald-500/15 text-emerald-400 border-emerald-400/30",
+    pill: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/35",
   },
   {
     slug: "telc",
@@ -51,7 +49,7 @@ const PROVIDERS_LIST = [
     cefr: "A1 – C1",
     desc: "Combined written & oral exams featuring Sprachbausteine drills.",
     glow: "rgba(6, 182, 212, 0.2)",
-    pill: "bg-cyan-500/15 text-cyan-400 border-cyan-400/30",
+    pill: "bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 border-cyan-500/35",
   },
   {
     slug: "osd",
@@ -60,7 +58,7 @@ const PROVIDERS_LIST = [
     cefr: "A1 – B1",
     desc: "Pluricentric DACH audio & reading prep with free no-login samples.",
     glow: "rgba(245, 158, 11, 0.18)",
-    pill: "bg-amber-500/15 text-amber-400 border-amber-400/30",
+    pill: "bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/35",
   },
   {
     slug: "dtz",
@@ -69,7 +67,7 @@ const PROVIDERS_LIST = [
     cefr: "A2 – B1",
     desc: "Integration course scaled exam for citizenship & permanent residency.",
     glow: "rgba(52, 211, 153, 0.18)",
-    pill: "bg-teal-500/15 text-teal-400 border-teal-400/30",
+    pill: "bg-teal-500/15 text-teal-800 dark:text-teal-300 border-teal-500/35",
   },
   {
     slug: "testdaf",
@@ -78,7 +76,7 @@ const PROVIDERS_LIST = [
     cefr: "B2 – C1",
     desc: "Academic TDN 3–5 preparation for German university admission.",
     glow: "rgba(14, 165, 233, 0.18)",
-    pill: "bg-sky-500/15 text-sky-400 border-sky-400/30",
+    pill: "bg-sky-500/15 text-sky-800 dark:text-sky-300 border-sky-500/35",
   },
 ];
 
@@ -99,7 +97,6 @@ export function HomepageClient() {
   const [roleplayMode, setRoleplayMode] = useState<"exam" | "everyday">("exam");
   const [roleplayChip, setRoleplayChip] = useState<"goethe-a1" | "telc-b1" | "dtz">("telc-b1");
 
-  const [trioPaused, setTrioPaused] = useState(false);
   const [grammarPick, setGrammarPick] = useState<string | null>(null);
   const [flashDir, setFlashDir] = useState<"DE->EN" | "EN->DE">("DE->EN");
   const [flashFlipped, setFlashFlipped] = useState(false);
@@ -118,23 +115,42 @@ export function HomepageClient() {
       ? "Launch TestDaF B2–C1 Track"
       : `Launch ${pickedProvider.toUpperCase()} ${pickedLevel.toUpperCase()} Track`;
 
-  const roleplayTopicMap = {
-    "goethe-a1": {
-      id: "goethe-a1-vorstellung",
-      prompt: "Wie heißen Sie, woher kommen Sie und was machen Sie beruflich?",
-      reply: "Ich heiße Mateo, komme aus Kolumbien und arbeite als Ingenieur in Köln.",
-    },
-    "telc-b1": {
-      id: "telc-b1-gemeinsam-planen",
-      prompt: "Wann wollen wir unsere Kurs-Abschiedsparty feiern und wer bringt was mit?",
-      reply: "Ich schlage vor, wir treffen uns am Samstagabend und ich backe einen Kuchen.",
-    },
-    dtz: {
-      id: "dtz-bildbeschreibung",
-      prompt: "Was sehen Sie auf dem Foto und wie kaufen Sie selbst am liebsten ein?",
-      reply: "Im Vordergrund kauft eine Familie frisches Obst auf dem Wochenmarkt ein.",
-    },
-  };
+  const roleplayTopicMap =
+    roleplayMode === "exam"
+      ? {
+          "goethe-a1": {
+            id: "goethe-a1-vorstellung",
+            prompt: "Wie heißen Sie, woher kommen Sie und was machen Sie beruflich?",
+            reply: "Ich heiße Mateo, komme aus Kolumbien und arbeite als Ingenieur in Köln.",
+          },
+          "telc-b1": {
+            id: "telc-b1-gemeinsam-planen",
+            prompt: "Wann wollen wir unsere Kurs-Abschiedsparty feiern und wer bringt was mit?",
+            reply: "Ich schlage vor, wir treffen uns am Samstagabend und ich backe einen Kuchen.",
+          },
+          dtz: {
+            id: "dtz-bildbeschreibung",
+            prompt: "Was sehen Sie auf dem Foto und wie kaufen Sie selbst am liebsten ein?",
+            reply: "Im Vordergrund kauft eine Familie frisches Obst auf dem Wochenmarkt ein.",
+          },
+        }
+      : {
+          "goethe-a1": {
+            id: "goethe-a1-vorstellung",
+            prompt: "Guten Tag! Was möchten Sie bestellen – einen Kaffee oder ein Brötchen?",
+            reply: "Ich hätte gern einen Cappuccino und ein Käsebrötchen zum Mitnehmen, bitte.",
+          },
+          "telc-b1": {
+            id: "telc-b1-gemeinsam-planen",
+            prompt: "Ich habe seit gestern Fieber. Wann kann ich heute in die Sprechstunde kommen?",
+            reply: "Kommen Sie bitte um 15:30 Uhr mit Ihrer Versichertenkarte vorbei.",
+          },
+          dtz: {
+            id: "dtz-bildbeschreibung",
+            prompt: "Wie hoch sind die Nebenkosten für die Zweizimmerwohnung im Monat?",
+            reply: "Die Warmmiete beträgt 890 Euro inklusive Heizung und Wasser.",
+          },
+        };
 
   return (
     <div className="space-y-24 pb-16">
@@ -184,7 +200,7 @@ export function HomepageClient() {
               <MagneticButton>
                 <Link
                   href="/mock-test"
-                  className="inline-flex items-center justify-center rounded-full border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-[#0D1322]/90 hover:border-emerald-400/50 h-12 px-7 text-sm font-semibold transition-colors"
+                  className="inline-flex items-center justify-center rounded-full border border-slate-300 dark:border-slate-700 bg-white/95 dark:bg-[#0D1322]/90 text-slate-900 dark:text-slate-100 hover:border-emerald-500/60 h-12 px-7 text-sm font-semibold transition-colors"
                 >
                   {t.hero.ctaSecondary}
                 </Link>
@@ -234,7 +250,7 @@ export function HomepageClient() {
       >
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-emerald-500">
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
               OFFICIAL FORMAT SIMULATORS
             </span>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
@@ -246,7 +262,7 @@ export function HomepageClient() {
           </div>
           <Link
             href="/german-level-test"
-            className="self-start rounded-full border border-emerald-500/35 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 px-5 py-2 text-xs font-bold hover:bg-emerald-500/20 transition-colors"
+            className="self-start rounded-full border border-emerald-500/40 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 px-5 py-2 text-xs font-bold hover:bg-emerald-500/20 transition-colors"
           >
             Not sure of your level? Take Free 25-Q Check →
           </Link>
@@ -255,25 +271,25 @@ export function HomepageClient() {
         <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
           {PROVIDERS_LIST.map((p) => (
             <StaggerItem key={p.slug}>
-              <SpotlightCard glowColor={p.glow} className="h-full p-6">
+              <SpotlightCard glowColor={p.glow} className="h-full" contentClassName="p-6">
                 <Link href={`/${p.slug}`} className="flex flex-col justify-between gap-5 h-full group">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <span className={`px-3 py-1 rounded-full border font-mono text-xs font-bold ${p.pill}`}>
                         {p.name}
                       </span>
-                      <span className="font-mono text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                      <span className="font-mono text-[11px] font-semibold text-slate-600 dark:text-slate-400">
                         {p.cefr}
                       </span>
                     </div>
-                    <p className="font-mono text-xs font-bold text-slate-700 dark:text-slate-200">
+                    <p className="font-mono text-xs font-bold text-slate-800 dark:text-slate-200">
                       {p.badge}
                     </p>
                     <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                       {p.desc}
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-600 dark:text-emerald-400 group-hover:gap-2.5 transition-all">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 dark:text-emerald-400 group-hover:gap-2.5 transition-all">
                     <span>{t.sections.startPractice}</span>
                     <ArrowRight className="h-4 w-4" />
                   </span>
@@ -287,7 +303,7 @@ export function HomepageClient() {
       {/* 3. ASYMMETRIC INTERACTIVE BENTO STUDIO */}
       <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <Reveal className="text-center max-w-2xl mx-auto space-y-2">
-          <p className="font-mono text-xs font-bold uppercase tracking-widest text-cyan-500">
+          <p className="font-mono text-xs font-bold uppercase tracking-widest text-cyan-700 dark:text-cyan-400">
             {t.sections.workflowEyebrow}
           </p>
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
@@ -297,8 +313,8 @@ export function HomepageClient() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Tile A: Flight Path Configurator */}
-          <SpotlightCard className="lg:col-span-5 p-7 space-y-5">
-            <span className="inline-block font-mono text-[11px] font-bold text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 rounded-full">
+          <SpotlightCard className="lg:col-span-5" contentClassName="p-7 space-y-5">
+            <span className="inline-block font-mono text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 border border-emerald-500/35 px-3 py-1 rounded-full">
               01 · FLIGHT PATH CONFIGURATOR
             </span>
             <h3 className="font-display font-bold text-xl">
@@ -350,9 +366,9 @@ export function HomepageClient() {
           </SpotlightCard>
 
           {/* Tile B: Instant Mini-Lab */}
-          <SpotlightCard glowColor="rgba(6, 182, 212, 0.18)" className="lg:col-span-7 p-7 space-y-4">
+          <SpotlightCard glowColor="rgba(6, 182, 212, 0.18)" className="lg:col-span-7" contentClassName="p-7 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-[11px] font-bold text-cyan-400 bg-cyan-500/15 border border-cyan-500/30 px-3 py-1 rounded-full">
+              <span className="font-mono text-[11px] font-bold text-cyan-700 dark:text-cyan-300 bg-cyan-500/15 border border-cyan-500/35 px-3 py-1 rounded-full">
                 02 · INSTANT SKILL MINI-LAB
               </span>
               <div className="flex flex-wrap gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-full">
@@ -496,15 +512,15 @@ export function HomepageClient() {
           </SpotlightCard>
 
           {/* Tile C: Frau Weber AI Console */}
-          <SpotlightCard glowColor="rgba(245, 158, 11, 0.16)" className="lg:col-span-4 p-7 space-y-4">
-            <span className="inline-block font-mono text-[11px] font-bold text-amber-400 bg-amber-500/15 border border-amber-500/30 px-3 py-1 rounded-full">
+          <SpotlightCard glowColor="rgba(245, 158, 11, 0.16)" className="lg:col-span-4" contentClassName="p-7 space-y-4">
+            <span className="inline-block font-mono text-[11px] font-bold text-amber-700 dark:text-amber-300 bg-amber-500/15 border border-amber-500/35 px-3 py-1 rounded-full">
               03 · FRAU WEBER AI CONSOLE
             </span>
             <h3 className="font-display font-bold text-xl">
               Instant explanations in 6 languages
             </h3>
             <div className="rounded-2xl bg-slate-50 dark:bg-[#060913]/80 border border-slate-200 dark:border-slate-800 p-4 text-sm space-y-1.5">
-              <p className="font-semibold text-emerald-500">
+              <p className="font-semibold text-emerald-700 dark:text-emerald-400">
                 Why &ldquo;mit dem Bus&rdquo; instead of &ldquo;mit den Bus&rdquo;?
               </p>
               <p className="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">
@@ -536,16 +552,16 @@ export function HomepageClient() {
               </button>
             </form>
             {tutorReply && (
-              <p className="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/25 p-3 rounded-xl">
+              <p className="text-xs text-amber-800 dark:text-amber-300 bg-amber-500/12 border border-amber-500/30 p-3 rounded-xl">
                 {tutorReply}
               </p>
             )}
           </SpotlightCard>
 
           {/* Tile D: Live Voice Studio */}
-          <SpotlightCard className="lg:col-span-4 p-7 space-y-4">
+          <SpotlightCard className="lg:col-span-4" contentClassName="p-7 space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[11px] font-bold text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 rounded-full">
+              <span className="font-mono text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 border border-emerald-500/35 px-3 py-1 rounded-full">
                 04 · VOICE ROLEPLAY
               </span>
               <div className="flex rounded-full bg-slate-100 dark:bg-slate-800 p-0.5 text-[11px] font-bold">
@@ -553,7 +569,7 @@ export function HomepageClient() {
                   type="button"
                   onClick={() => setRoleplayMode("exam")}
                   className={`px-2.5 py-1 rounded-full ${
-                    roleplayMode === "exam" ? "bg-emerald-500 text-slate-950" : ""
+                    roleplayMode === "exam" ? "bg-emerald-500 text-slate-950" : "text-slate-700 dark:text-slate-300"
                   }`}
                 >
                   Exam
@@ -562,7 +578,7 @@ export function HomepageClient() {
                   type="button"
                   onClick={() => setRoleplayMode("everyday")}
                   className={`px-2.5 py-1 rounded-full ${
-                    roleplayMode === "everyday" ? "bg-emerald-500 text-slate-950" : ""
+                    roleplayMode === "everyday" ? "bg-emerald-500 text-slate-950" : "text-slate-700 dark:text-slate-300"
                   }`}
                 >
                   Daily
@@ -572,9 +588,9 @@ export function HomepageClient() {
             <div className="flex flex-wrap gap-1.5">
               {(
                 [
-                  { id: "goethe-a1", label: "Goethe A1" },
-                  { id: "telc-b1", label: "TELC B1" },
-                  { id: "dtz", label: "DTZ" },
+                  { id: "goethe-a1", label: roleplayMode === "exam" ? "Goethe A1" : "Café" },
+                  { id: "telc-b1", label: roleplayMode === "exam" ? "TELC B1" : "Arzttermin" },
+                  { id: "dtz", label: roleplayMode === "exam" ? "DTZ" : "Wohnung" },
                 ] as const
               ).map((c) => (
                 <button
@@ -584,7 +600,7 @@ export function HomepageClient() {
                   className={`px-3 py-1 rounded-full font-mono text-[11px] font-bold ${
                     roleplayChip === c.id
                       ? "bg-cyan-400 text-slate-950"
-                      : "border border-slate-200 dark:border-slate-700"
+                      : "border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300"
                   }`}
                 >
                   {c.label}
@@ -593,7 +609,7 @@ export function HomepageClient() {
             </div>
             <div className="rounded-2xl bg-slate-50 dark:bg-[#060913]/80 border border-slate-200 dark:border-slate-800 p-3.5 text-xs space-y-1.5">
               <p className="font-bold">„{roleplayTopicMap[roleplayChip].prompt}“</p>
-              <p className="text-emerald-500">Reply: „{roleplayTopicMap[roleplayChip].reply}“</p>
+              <p className="text-emerald-700 dark:text-emerald-400">Reply: „{roleplayTopicMap[roleplayChip].reply}“</p>
             </div>
             <Link
               href={`/live-teacher?topicId=${roleplayTopicMap[roleplayChip].id}`}
@@ -604,12 +620,12 @@ export function HomepageClient() {
           </SpotlightCard>
 
           {/* Tile E: Mock Telemetry Preview */}
-          <SpotlightCard glowColor="rgba(6, 182, 212, 0.2)" className="lg:col-span-4 p-7 space-y-4">
+          <SpotlightCard glowColor="rgba(6, 182, 212, 0.2)" className="lg:col-span-4" contentClassName="p-7 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] font-bold text-cyan-400 bg-cyan-500/15 border border-cyan-500/30 px-3 py-1 rounded-full">
+              <span className="font-mono text-[11px] font-bold text-cyan-700 dark:text-cyan-300 bg-cyan-500/15 border border-cyan-500/35 px-3 py-1 rounded-full">
                 05 · MOCK TELEMETRY
               </span>
-              <span className="font-mono text-xs font-bold text-emerald-400">84 / 100 PASSED</span>
+              <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">84 / 100 PASSED</span>
             </div>
             <div className="grid grid-cols-2 gap-3 text-xs pt-1">
               {[
@@ -621,11 +637,11 @@ export function HomepageClient() {
                 <div key={s.label} className="space-y-1">
                   <div className="flex justify-between font-semibold">
                     <span>{s.label}</span>
-                    <span className="font-mono text-cyan-400">{s.pct}%</span>
+                    <span className="font-mono text-cyan-700 dark:text-cyan-400">{s.pct}%</span>
                   </div>
                   <div className="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400"
+                      className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500"
                       style={{ width: `${s.pct}%` }}
                     />
                   </div>
@@ -657,19 +673,17 @@ export function HomepageClient() {
             <h2 className="text-3xl font-bold tracking-tight">{t.sections.dailyTitle}</h2>
             <p className="text-slate-600 dark:text-slate-400">{t.sections.dailySubtitle}</p>
           </div>
-          <button
-            type="button"
-            onClick={() => setTrioPaused((p) => !p)}
-            className="self-start inline-flex items-center gap-1.5 rounded-full border border-slate-300 dark:border-slate-700 px-4 py-1.5 text-xs font-semibold"
+          <Link
+            href="/vocabulary"
+            className="self-start inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 px-4 py-1.5 text-xs font-bold hover:bg-emerald-500/20 transition-colors"
           >
-            {trioPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
-            <span>{trioPaused ? t.sections.resumePreview : t.sections.pausePreview}</span>
-          </button>
+            <span>Open Daily Deck Hub →</span>
+          </Link>
         </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <SpotlightCard className="p-6 space-y-4">
-            <span className="font-mono text-xs font-bold uppercase text-emerald-400">
+          <SpotlightCard contentClassName="p-6 space-y-4">
+            <span className="font-mono text-xs font-bold uppercase text-emerald-700 dark:text-emerald-400">
               Grammar Drill
             </span>
             <h3 className="font-display font-bold text-lg">
@@ -684,8 +698,8 @@ export function HomepageClient() {
                   className={`flex-1 py-2 rounded-xl border text-sm font-bold transition-colors ${
                     grammarPick === opt
                       ? opt === "dem"
-                        ? "bg-emerald-500/15 border-emerald-400 text-emerald-400"
-                        : "bg-rose-500/15 border-rose-400 text-rose-400"
+                        ? "bg-emerald-500/15 border-emerald-500 text-emerald-700 dark:text-emerald-400"
+                        : "bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-400"
                       : "border-slate-200 dark:border-slate-700"
                   }`}
                 >
@@ -700,14 +714,14 @@ export function HomepageClient() {
                   : "✗ Try 'dem' — 'mit' always requires Dative."}
               </p>
             )}
-            <Link href="/grammar" className="inline-block text-xs font-bold text-emerald-400 hover:underline">
+            <Link href="/grammar" className="inline-block text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline">
               Explore all 9 grammar collections →
             </Link>
           </SpotlightCard>
 
-          <SpotlightCard glowColor="rgba(6, 182, 212, 0.18)" className="p-6 space-y-4">
+          <SpotlightCard glowColor="rgba(6, 182, 212, 0.18)" contentClassName="p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-xs font-bold uppercase text-cyan-400">
+              <span className="font-mono text-xs font-bold uppercase text-cyan-700 dark:text-cyan-400">
                 3D Flashcard
               </span>
               <button
@@ -730,7 +744,7 @@ export function HomepageClient() {
                 {flashDir === "DE->EN" ? "der Garten" : "the garden"}
               </p>
               {flashFlipped && (
-                <p className="text-sm font-semibold text-emerald-400">
+                <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">
                   {flashDir === "DE->EN"
                     ? "the garden · Plural: die Gärten"
                     : "der Garten · Plural: die Gärten"}
@@ -756,8 +770,8 @@ export function HomepageClient() {
             </div>
           </SpotlightCard>
 
-          <SpotlightCard glowColor="rgba(245, 158, 11, 0.16)" className="p-6 space-y-4">
-            <span className="font-mono text-xs font-bold uppercase text-amber-400">
+          <SpotlightCard glowColor="rgba(245, 158, 11, 0.16)" contentClassName="p-6 space-y-4">
+            <span className="font-mono text-xs font-bold uppercase text-amber-700 dark:text-amber-400">
               Vocabulary Games
             </span>
             <h3 className="font-display font-bold text-lg">
@@ -773,9 +787,9 @@ export function HomepageClient() {
                 <Link
                   key={g}
                   href="/vocabulary/games"
-                  className="flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2.5 hover:border-amber-400 transition-colors"
+                  className="flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2.5 hover:border-amber-500 transition-colors"
                 >
-                  <Gamepad2 className="h-3.5 w-3.5 text-amber-400" />
+                  <Gamepad2 className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
                   <span>{g}</span>
                 </Link>
               ))}
@@ -790,41 +804,47 @@ export function HomepageClient() {
           <CefrFlightMap />
         </Reveal>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <SpotlightCard glowColor="rgba(245, 158, 11, 0.16)" className="p-6 flex flex-wrap items-center justify-between gap-4">
-            <div className="space-y-1">
-              <span className="font-mono text-[11px] font-bold uppercase text-amber-400">
+          <SpotlightCard
+            glowColor="rgba(245, 158, 11, 0.16)"
+            contentClassName="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5"
+          >
+            <div className="space-y-1.5">
+              <span className="font-mono text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">
                 CITIZENSHIP · 16 BUNDESLÄNDER
               </span>
               <h3 className="font-display font-bold text-xl">
                 Einbürgerungstest / Leben in Deutschland
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 Practice by topic or launch a 33-question timed mock (17/33 pass check).
               </p>
             </div>
             <Link
               href="/einbuergerungstest"
-              className="rounded-full bg-amber-400 text-slate-950 px-5 py-2.5 text-xs font-bold"
+              className="shrink-0 self-start sm:self-center rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 px-5 py-2.5 text-xs font-bold transition-colors"
             >
               Start Civics Trainer →
             </Link>
           </SpotlightCard>
 
-          <SpotlightCard glowColor="rgba(16, 185, 129, 0.16)" className="p-6 flex flex-wrap items-center justify-between gap-4">
-            <div className="space-y-1">
-              <span className="font-mono text-[11px] font-bold uppercase text-emerald-400">
+          <SpotlightCard
+            glowColor="rgba(16, 185, 129, 0.16)"
+            contentClassName="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5"
+          >
+            <div className="space-y-1.5">
+              <span className="font-mono text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">
                 EXAM COUNTDOWN & SRS
               </span>
               <h3 className="font-display font-bold text-xl">
                 Personalized Daily Study Roadmap
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 Pick your exam date, track XP & streaks, and export a printable PDF plan.
               </p>
             </div>
             <Link
               href="/study-plan"
-              className="rounded-full bg-emerald-500 text-slate-950 px-5 py-2.5 text-xs font-bold"
+              className="shrink-0 self-start sm:self-center rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-5 py-2.5 text-xs font-bold transition-colors"
             >
               Build Study Plan →
             </Link>
@@ -835,33 +855,33 @@ export function HomepageClient() {
       {/* 5. 100% FREE MANIFESTO */}
       <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[2.2rem] border border-emerald-500/35 bg-gradient-to-br from-[#0B1424] via-[#08101E] to-[#0B1726] text-white p-8 md:p-12 shadow-2xl">
+          <div className="relative overflow-hidden rounded-[2.2rem] border border-emerald-500/35 bg-gradient-to-br from-emerald-50 via-white to-cyan-50 text-slate-900 dark:from-[#0B1424] dark:via-[#08101E] dark:to-[#0B1726] dark:text-white p-8 md:p-12 shadow-xl dark:shadow-2xl">
             <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.7fr] gap-8 items-center">
               <div className="space-y-4">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 px-3.5 py-1 font-mono text-xs font-bold uppercase">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-800 dark:text-emerald-300 px-3.5 py-1 font-mono text-xs font-bold uppercase">
                   <Sparkles className="h-3.5 w-3.5" /> 100% FREE FOREVER · €0
                 </span>
                 <h2 className="text-3xl md:text-4xl font-bold">{t.sections.pricingTitle}</h2>
-                <p className="text-slate-300 max-w-2xl">{t.sections.pricingSubtitle}</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-200 pt-1">
-                  <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> All 5 official exam bodies (A1–C1)</span>
-                  <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> 135+ full timed mock tests</span>
-                  <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> Unlimited Frau Weber AI & Voice</span>
-                  <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> All 9 grammar &amp; 8 vocab decks</span>
+                <p className="text-slate-600 dark:text-slate-300 max-w-2xl">{t.sections.pricingSubtitle}</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-800 dark:text-slate-200 pt-1">
+                  <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> All 5 official exam bodies (A1–C1)</span>
+                  <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> 135+ full timed mock tests</span>
+                  <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> Unlimited Frau Weber AI & Voice</span>
+                  <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> All 9 grammar &amp; 8 vocab decks</span>
                 </div>
               </div>
               <div className="flex flex-col gap-3 lg:items-end">
                 <MagneticButton>
                   <Link
                     href="/goethe"
-                    className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 px-8 py-3.5 text-sm font-bold shadow-lg"
+                    className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-emerald-500 to-cyan-400 text-slate-950 px-8 py-3.5 text-sm font-bold shadow-lg"
                   >
                     Start Practicing Now →
                   </Link>
                 </MagneticButton>
                 <Link
                   href="/auth/signup"
-                  className="inline-flex items-center justify-center rounded-full border border-slate-600 px-7 py-3 text-xs font-semibold text-slate-200 hover:border-emerald-400"
+                  className="inline-flex items-center justify-center rounded-full border border-slate-300 dark:border-slate-600 px-7 py-3 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-emerald-500 dark:hover:border-emerald-400"
                 >
                   Create Free Account to Sync Progress
                 </Link>
@@ -879,26 +899,26 @@ export function HomepageClient() {
               <h2 className="text-3xl font-bold tracking-tight">{t.sections.blogTitle}</h2>
               <p className="text-slate-600 dark:text-slate-400">{t.sections.blogSubtitle}</p>
             </div>
-            <Link href="/blog" className="text-sm font-bold text-emerald-500 hover:underline">
+            <Link href="/blog" className="text-sm font-bold text-emerald-700 dark:text-emerald-400 hover:underline">
               {t.sections.viewAllGuides} →
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {BLOG_POSTS.slice(0, 3).map((post) => (
-              <SpotlightCard key={post.slug} className="p-6">
+              <SpotlightCard key={post.slug} className="h-full" contentClassName="p-6">
                 <Link href={`/blog/${post.slug}`} className="flex flex-col justify-between gap-4 h-full">
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between text-xs font-mono">
-                      <span className="text-emerald-400 font-bold">{post.category}</span>
-                      <span className="text-slate-500">{post.readTime}</span>
+                      <span className="text-emerald-700 dark:text-emerald-400 font-bold">{post.category}</span>
+                      <span className="text-slate-500 dark:text-slate-400">{post.readTime}</span>
                     </div>
                     <h3 className="font-display font-bold text-lg leading-snug">{post.title}</h3>
                     <p className="text-sm text-slate-600 dark:text-slate-400 line-clamp-3">
                       {post.excerpt}
                     </p>
                   </div>
-                  <span className="text-xs font-bold text-cyan-400">Read guide →</span>
+                  <span className="text-xs font-bold text-cyan-700 dark:text-cyan-400">Read guide →</span>
                 </Link>
               </SpotlightCard>
             ))}

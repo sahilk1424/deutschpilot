@@ -44,9 +44,9 @@ export function HeroFlightDeck() {
       <motion.div
         animate={{ y: [0, -7, 0] }}
         transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
-        className="hidden sm:flex absolute -top-4 -left-4 z-20 items-center gap-2 rounded-full border border-emerald-400/40 bg-slate-950/90 text-emerald-300 px-3.5 py-1.5 text-xs font-mono font-bold shadow-xl backdrop-blur-md"
+        className="hidden sm:flex absolute -top-3 left-4 z-20 items-center gap-2 rounded-full border border-emerald-500/40 dark:border-emerald-400/40 bg-white/95 dark:bg-slate-950/90 text-emerald-700 dark:text-emerald-300 px-3.5 py-1.5 text-xs font-mono font-bold shadow-xl backdrop-blur-md"
       >
-        <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+        <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
         <span>100% FREE FOREVER</span>
       </motion.div>
 
@@ -54,9 +54,9 @@ export function HeroFlightDeck() {
       <motion.div
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
-        className="hidden sm:flex absolute -bottom-4 -right-3 z-20 items-center gap-2 rounded-full border border-amber-400/40 bg-slate-950/90 text-amber-300 px-3.5 py-1.5 text-xs font-mono font-bold shadow-xl backdrop-blur-md"
+        className="hidden sm:flex absolute -bottom-3 right-4 z-20 items-center gap-2 rounded-full border border-amber-500/40 dark:border-amber-400/40 bg-white/95 dark:bg-slate-950/90 text-amber-700 dark:text-amber-300 px-3.5 py-1.5 text-xs font-mono font-bold shadow-xl backdrop-blur-md"
       >
-        <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+        <Sparkles className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
         <span>FRAU WEBER AI READY</span>
       </motion.div>
 
@@ -67,7 +67,7 @@ export function HeroFlightDeck() {
         animate={{ rotateX: tilt.rx, rotateY: tilt.ry }}
         transition={{ type: "spring", stiffness: 200, damping: 20 }}
         style={{ transformStyle: "preserve-3d" }}
-        className="relative rounded-[2.2rem] border border-emerald-500/25 bg-[#0B1221]/92 text-slate-100 p-6 md:p-8 shadow-[0_32px_90px_-30px_rgba(16,185,129,0.45)] overflow-hidden"
+        className="relative rounded-[2.2rem] border border-emerald-500/30 dark:border-emerald-500/25 bg-white/95 dark:bg-[#0B1221]/92 text-slate-900 dark:text-slate-100 p-6 md:p-8 shadow-[0_28px_70px_-30px_rgba(15,23,42,0.22)] dark:shadow-[0_32px_90px_-30px_rgba(16,185,129,0.45)] overflow-hidden backdrop-blur-xl"
       >
         {/* Dynamic Specular Glare */}
         <div
@@ -79,21 +79,21 @@ export function HeroFlightDeck() {
         />
 
         {/* Top Cockpit Telemetry Header */}
-        <div className="relative z-10 flex items-center justify-between border-b border-slate-800/80 pb-4">
+        <div className="relative z-10 flex items-center justify-between border-b border-slate-200 dark:border-slate-800/80 pb-4">
           <div className="flex items-center gap-2.5">
-            <span className="h-8 w-8 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+            <span className="h-8 w-8 rounded-xl bg-emerald-500/15 border border-emerald-500/35 dark:border-emerald-400/30 flex items-center justify-center text-emerald-700 dark:text-emerald-400">
               <Compass className="h-4 w-4 animate-spin" style={{ animationDuration: "14s" }} />
             </span>
             <div>
-              <p className="font-mono text-[11px] font-bold tracking-widest text-emerald-400 uppercase">
+              <p className="font-mono text-[11px] font-bold tracking-widest text-emerald-700 dark:text-emerald-400 uppercase">
                 FLIGHT TELEMETRY HUD
               </p>
-              <p className="text-xs text-slate-400">Goethe · TELC · ÖSD · DTZ · TestDaF</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Goethe · TELC · ÖSD · DTZ · TestDaF</p>
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 font-mono text-[11px] font-bold text-emerald-300">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 dark:border-emerald-400/30 px-3 py-1 font-mono text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-ping" />
             <span>LIVE</span>
           </span>
         </div>
@@ -108,7 +108,7 @@ export function HeroFlightDeck() {
                 cy="90"
                 r="78"
                 fill="none"
-                stroke="rgba(16,185,129,0.2)"
+                stroke="rgba(16,185,129,0.28)"
                 strokeWidth="1.5"
                 strokeDasharray="6 6"
               />
@@ -134,13 +134,13 @@ export function HeroFlightDeck() {
               </defs>
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-slate-400">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400">
                 ALTITUDE
               </span>
-              <span className="font-display text-3xl font-extrabold text-white">
+              <span className="font-display text-3xl font-extrabold text-slate-900 dark:text-white">
                 {BAND_CYCLE[activeBandIdx]}
               </span>
-              <span className="font-mono text-[11px] text-emerald-400 font-bold">
+              <span className="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 font-bold">
                 89 / 100 READY
               </span>
             </div>
@@ -157,7 +157,7 @@ export function HeroFlightDeck() {
                   className={`flex-1 rounded-lg py-1 font-mono text-xs font-bold transition-all ${
                     i === activeBandIdx
                       ? "bg-emerald-500 text-slate-950 shadow-[0_0_16px_rgba(16,185,129,0.5)]"
-                      : "bg-slate-800/80 text-slate-400 hover:text-white"
+                      : "bg-slate-100 text-slate-600 hover:text-slate-950 dark:bg-slate-800/80 dark:text-slate-400 dark:hover:text-white"
                   }`}
                 >
                   {b}
@@ -168,10 +168,10 @@ export function HeroFlightDeck() {
             {SKILL_TELEMETRY.map((skill, idx) => (
               <div key={skill.label} className="space-y-1">
                 <div className="flex justify-between text-xs font-semibold">
-                  <span className="text-slate-200">{skill.label}</span>
-                  <span className="font-mono text-emerald-300">{skill.pct}%</span>
+                  <span className="text-slate-800 dark:text-slate-200">{skill.label}</span>
+                  <span className="font-mono text-emerald-700 dark:text-emerald-300">{skill.pct}%</span>
                 </div>
-                <div className="h-2 rounded-full bg-slate-800 overflow-hidden">
+                <div className="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
                   <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${skill.pct}%` }}
@@ -189,14 +189,14 @@ export function HeroFlightDeck() {
         </div>
 
         {/* Bottom Audio Waveform Telemetry */}
-        <div className="relative z-10 rounded-2xl bg-slate-900/90 border border-slate-800 px-4 py-3 flex items-center justify-between gap-4">
+        <div className="relative z-10 rounded-2xl bg-slate-50/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5 text-xs">
-            <span className="h-7 w-7 rounded-full bg-cyan-500/20 text-cyan-300 flex items-center justify-center">
+            <span className="h-7 w-7 rounded-full bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 flex items-center justify-center">
               <Mic className="h-3.5 w-3.5" />
             </span>
             <div>
-              <p className="font-semibold text-white">Voice & Hören Synthesis</p>
-              <p className="font-mono text-[10px] text-slate-400">de-DE · 0.75×–1.5× speed</p>
+              <p className="font-semibold text-slate-900 dark:text-white">Voice & Hören Synthesis</p>
+              <p className="font-mono text-[10px] text-slate-500 dark:text-slate-400">de-DE · 0.75×–1.5× speed</p>
             </div>
           </div>
 
@@ -211,7 +211,7 @@ export function HeroFlightDeck() {
                   repeatType: "reverse",
                   delay: i * 0.08,
                 }}
-                className="w-1 rounded-full bg-gradient-to-t from-emerald-500 to-cyan-300"
+                className="w-1 rounded-full bg-gradient-to-t from-emerald-500 to-cyan-400 dark:to-cyan-300"
               />
             ))}
           </div>

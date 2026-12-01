@@ -50,7 +50,7 @@ export default function GrammarLessonPage({
     <div className="max-w-[960px] mx-auto px-4 sm:px-6 py-10 space-y-8">
       <Link
         href={`/grammar/${col.slug}`}
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:underline"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
       >
         <ArrowLeft className="h-4 w-4" /> Back to {col.title}
       </Link>
@@ -58,27 +58,27 @@ export default function GrammarLessonPage({
       {/* Lesson Rules */}
       <div className="pp-card rounded-[2rem] p-7 md:p-9 space-y-6">
         <div>
-          <span className="rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-600 px-3 py-1 text-xs font-bold">
+          <span className="rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 dark:text-emerald-300 px-3 py-1 font-mono text-xs font-bold">
             {lesson.level} · {col.title}
           </span>
           <h1 className="text-2xl md:text-3xl font-extrabold mt-2">{lesson.title}</h1>
-          <p className="text-sm text-slate-600 dark:text-zinc-400 mt-1">{lesson.summary}</p>
+          <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">{lesson.summary}</p>
         </div>
 
         {lesson.rules.map((rule) => (
           <div
             key={rule.heading}
-            className="rounded-2xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-5 space-y-3"
+            className="rounded-2xl bg-slate-50 dark:bg-[#060913]/85 border border-slate-200 dark:border-slate-800 p-5 space-y-3"
           >
             <h2 className="font-display font-bold text-lg">{rule.heading}</h2>
-            <p className="text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
+            <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
               {rule.body}
             </p>
             <div className="space-y-1.5 pt-1">
               {rule.examples.map((ex, i) => (
                 <div key={i} className="text-sm">
-                  <strong className="text-blue-600">{ex.de}</strong> —{" "}
-                  <span className="text-slate-500">{ex.en}</span>
+                  <strong className="text-emerald-700 dark:text-emerald-400">{ex.de}</strong> —{" "}
+                  <span className="text-slate-500 dark:text-slate-400">{ex.en}</span>
                 </div>
               ))}
             </div>
@@ -101,12 +101,12 @@ export default function GrammarLessonPage({
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 {ex.options.map((opt, oi) => {
-                  let cls = "border-slate-200 dark:border-zinc-700";
+                  let cls = "border-slate-200 dark:border-slate-700";
                   if (isChecked) {
-                    if (oi === ex.correctIndex) cls = "border-emerald-500 bg-emerald-50 text-emerald-700";
-                    else if (picked === oi) cls = "border-rose-500 bg-rose-50 text-rose-700";
+                    if (oi === ex.correctIndex) cls = "border-emerald-500 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300";
+                    else if (picked === oi) cls = "border-rose-500 bg-rose-500/15 text-rose-800 dark:text-rose-300";
                   } else if (picked === oi) {
-                    cls = "border-blue-600 bg-blue-50 dark:bg-blue-950/40";
+                    cls = "border-emerald-500 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300";
                   }
 
                   return (
@@ -115,7 +115,7 @@ export default function GrammarLessonPage({
                       type="button"
                       disabled={isChecked}
                       onClick={() => setAnswers((p) => ({ ...p, [ex.id]: oi }))}
-                      className={`p-3 rounded-2xl border text-sm font-bold ${cls}`}
+                      className={`p-3 rounded-2xl border text-sm font-bold transition-colors ${cls}`}
                     >
                       {opt}
                     </button>
@@ -127,28 +127,28 @@ export default function GrammarLessonPage({
                   type="button"
                   disabled={picked === undefined}
                   onClick={() => checkExercise(ex.id, ex.correctIndex)}
-                  className="rounded-full bg-blue-600 text-white px-5 py-2 text-xs font-semibold disabled:opacity-40"
+                  className="rounded-full bg-emerald-500 text-slate-950 px-5 py-2 text-xs font-bold disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-slate-800 dark:disabled:text-slate-400"
                 >
                   Check
                 </button>
               ) : (
-                <div className="text-sm rounded-2xl bg-slate-50 dark:bg-zinc-900 p-3.5 space-y-1">
+                <div className="text-sm rounded-2xl bg-slate-50 dark:bg-[#060913]/85 border border-slate-200 dark:border-slate-800 p-3.5 space-y-1">
                   <p className="font-bold inline-flex items-center gap-1.5">
                     {isCorrect ? (
                       <>
                         <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-                        <span className="text-emerald-600">Correct!</span>
+                        <span className="text-emerald-700 dark:text-emerald-400">Correct!</span>
                       </>
                     ) : (
                       <>
                         <XCircle className="h-4 w-4 text-rose-500" />
-                        <span className="text-rose-600">
+                        <span className="text-rose-700 dark:text-rose-400">
                           Correct answer: {ex.options[ex.correctIndex]}
                         </span>
                       </>
                     )}
                   </p>
-                  <p className="text-xs text-slate-600 dark:text-zinc-400">{ex.explanation}</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400">{ex.explanation}</p>
                 </div>
               )}
             </div>

@@ -68,7 +68,7 @@ export default function SignUpPage() {
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="Alex Müller"
-              className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3.5 py-2.5 text-sm"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] px-3.5 py-2.5 text-sm"
             />
           </div>
           <div>
@@ -79,7 +79,7 @@ export default function SignUpPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3.5 py-2.5 text-sm"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] px-3.5 py-2.5 text-sm"
             />
           </div>
           <div>
@@ -90,7 +90,7 @@ export default function SignUpPage() {
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3.5 py-2.5 text-sm"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] px-3.5 py-2.5 text-sm"
             />
           </div>
           <div>
@@ -101,32 +101,32 @@ export default function SignUpPage() {
               minLength={6}
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3.5 py-2.5 text-sm"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] px-3.5 py-2.5 text-sm"
             />
           </div>
-          <label className="flex items-center gap-2 text-xs text-slate-600 dark:text-zinc-400">
+          <label className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
             <input
               type="checkbox"
               checked={newsletter}
               onChange={(e) => setNewsletter(e.target.checked)}
-              className="rounded"
+              className="rounded accent-emerald-500"
             />
             <span>Send me weekly German exam tips & Redemittel</span>
           </label>
-          {error && <p className="text-xs text-rose-600">{error}</p>}
-          {message && <p className="text-xs text-emerald-600 font-semibold">{message}</p>}
+          {error && <p className="text-xs text-rose-600 dark:text-rose-400">{error}</p>}
+          {message && <p className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold">{message}</p>}
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-full bg-blue-600 hover:bg-blue-700 text-white py-2.5 text-sm font-semibold disabled:opacity-60"
+            className="w-full rounded-full bg-gradient-to-r from-emerald-500 to-cyan-400 text-slate-950 py-2.5 text-sm font-bold disabled:opacity-60"
           >
             {loading ? "Creating account..." : "Create account"}
           </button>
         </form>
 
-        <p className="text-center text-xs text-slate-500">
+        <p className="text-center text-xs text-slate-500 dark:text-slate-400">
           Already have an account?{" "}
-          <Link href="/auth/signin" className="font-bold text-blue-600 hover:underline">
+          <Link href="/auth/signin" className="font-bold text-emerald-700 dark:text-emerald-400 hover:underline">
             Sign in
           </Link>
         </p>

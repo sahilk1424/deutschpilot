@@ -49,8 +49,8 @@ function SignInInner() {
     <div className="max-w-md mx-auto px-4 py-14">
       <div className="pp-card rounded-[2rem] p-8 space-y-6">
         <div className="text-center space-y-1">
-          <span className="text-xs font-bold uppercase text-blue-600">
-            JOIN 50,000+ STUDENTS
+          <span className="font-mono text-xs font-bold uppercase text-emerald-700 dark:text-emerald-400">
+            JOIN 50,000+ STUDENTS · 100% FREE
           </span>
           <h1 className="text-2xl font-extrabold">Sign in to PrüfungsPilot</h1>
         </div>
@@ -58,14 +58,20 @@ function SignInInner() {
         <button
           type="button"
           onClick={handleGoogleSignIn}
-          className="w-full rounded-full border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 py-2.5 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-zinc-800"
+          className="w-full inline-flex items-center justify-center gap-2.5 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0D1322] py-2.5 text-sm font-semibold hover:border-emerald-500/60 transition-colors"
         >
-          Continue with Google
+          <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+          </svg>
+          <span>Continue with Google</span>
         </button>
 
-        <div className="relative text-center text-xs text-slate-400">
-          <span className="bg-white dark:bg-zinc-900 px-3 relative z-10">or email</span>
-          <div className="absolute inset-x-0 top-1/2 border-t border-slate-200 dark:border-zinc-800" />
+        <div className="relative text-center text-xs text-slate-500 dark:text-slate-400">
+          <span className="bg-white dark:bg-[#0D1322] px-3 relative z-10 rounded-full">or email</span>
+          <div className="absolute inset-x-0 top-1/2 border-t border-slate-200 dark:border-slate-800" />
         </div>
 
         <form onSubmit={handleEmailSignIn} className="space-y-4">
@@ -77,13 +83,13 @@ function SignInInner() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3.5 py-2.5 text-sm"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] px-3.5 py-2.5 text-sm"
             />
           </div>
           <div>
             <div className="flex justify-between items-center mb-1">
               <label className="text-xs font-semibold">Password</label>
-              <Link href="/auth/forgot-password" className="text-xs text-blue-600 hover:underline">
+              <Link href="/auth/forgot-password" className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">
                 Forgot?
               </Link>
             </div>
@@ -92,22 +98,22 @@ function SignInInner() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3.5 py-2.5 text-sm"
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] px-3.5 py-2.5 text-sm"
             />
           </div>
-          {error && <p className="text-xs text-rose-600">{error}</p>}
+          {error && <p className="text-xs text-rose-600 dark:text-rose-400">{error}</p>}
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-full bg-blue-600 hover:bg-blue-700 text-white py-2.5 text-sm font-semibold disabled:opacity-60"
+            className="w-full rounded-full bg-gradient-to-r from-emerald-500 to-cyan-400 text-slate-950 py-2.5 text-sm font-bold disabled:opacity-60"
           >
             {loading ? "Signing in..." : "Sign in"}
           </button>
         </form>
 
-        <p className="text-center text-xs text-slate-500">
+        <p className="text-center text-xs text-slate-500 dark:text-slate-400">
           New to PrüfungsPilot?{" "}
-          <Link href="/auth/signup" className="font-bold text-blue-600 hover:underline">
+          <Link href="/auth/signup" className="font-bold text-emerald-700 dark:text-emerald-400 hover:underline">
             Start for free
           </Link>
         </p>

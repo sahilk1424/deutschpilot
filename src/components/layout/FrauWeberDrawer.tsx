@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import {
   Bot,
   Send,
@@ -43,9 +44,11 @@ function renderFormattedText(text: string) {
 }
 
 export function FrauWeberDrawer() {
+  const pathname = usePathname();
   const { isOpen, initialPrompt, contextLabel, openChat, closeChat } =
     useChatDrawer();
   const { user } = useAuth();
+  const hideFab = pathname.startsWith("/live-teacher");
 
   const [language, setLanguage] = useState("English");
   const [level, setLevel] = useState("B1");
@@ -131,12 +134,12 @@ export function FrauWeberDrawer() {
 
   return (
     <>
-      {!isOpen && (
+      {!isOpen && !hideFab && (
         <button
           type="button"
           onClick={() => openChat()}
           aria-label="Open German Teacher Chat"
-          className="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 rounded-full bg-gradient-to-r from-emerald-500 via-cyan-500 to-teal-500 text-slate-950 pl-3 pr-5 py-2.5 shadow-[0_16px_40px_-10px_rgba(16,185,129,0.75)] hover:scale-105 transition-transform"
+          className="fixed bottom-5 left-5 z-40 group flex items-center gap-2.5 rounded-full bg-gradient-to-r from-emerald-500 via-cyan-500 to-teal-500 text-slate-950 pl-3 pr-5 py-2.5 shadow-[0_16px_40px_-10px_rgba(16,185,129,0.75)] hover:scale-105 transition-transform"
         >
           <span className="h-8 w-8 rounded-full bg-slate-950/15 flex items-center justify-center">
             <Bot className="h-5 w-5" />
@@ -148,7 +151,7 @@ export function FrauWeberDrawer() {
       )}
 
       {isOpen && (
-        <div className="fixed bottom-4 right-4 z-50 w-[calc(100vw-2rem)] sm:w-[410px] h-[560px] max-h-[82vh] flex flex-col rounded-3xl border border-emerald-500/30 bg-white dark:bg-[#0B1221] shadow-2xl overflow-hidden">
+        <div className="fixed bottom-4 left-4 z-50 w-[calc(100vw-2rem)] sm:w-[410px] h-[560px] max-h-[82vh] flex flex-col rounded-3xl border border-emerald-500/30 bg-white dark:bg-[#0B1221] shadow-2xl overflow-hidden">
           <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 text-white px-4 py-3.5 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <div className="h-9 w-9 rounded-full bg-white/20 flex items-center justify-center">

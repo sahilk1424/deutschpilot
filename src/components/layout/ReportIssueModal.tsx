@@ -51,10 +51,10 @@ export function ReportIssueModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
-      <div className="w-full max-w-md rounded-3xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-2xl">
+      <div className="w-full max-w-md rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1322] p-6 shadow-2xl">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2 font-display font-bold text-lg">
-            <Flag className="h-5 w-5 text-blue-600" />
+            <Flag className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
             <span>Report an Issue</span>
           </div>
           <button
@@ -63,7 +63,7 @@ export function ReportIssueModal({
               setDone(false);
               onClose();
             }}
-            className="h-8 w-8 rounded-full hover:bg-slate-100 dark:hover:bg-zinc-800 inline-flex items-center justify-center"
+            className="h-8 w-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 inline-flex items-center justify-center"
           >
             <X className="h-4 w-4" />
           </button>
@@ -73,7 +73,7 @@ export function ReportIssueModal({
           <div className="text-center py-6 space-y-3">
             <CheckCircle2 className="h-10 w-10 text-emerald-500 mx-auto" />
             <p className="font-semibold">Thank you! Your report has been logged.</p>
-            <p className="text-sm text-slate-600 dark:text-zinc-400">
+            <p className="text-sm text-slate-600 dark:text-slate-400">
               Our content and engineering team reviews every issue.
             </p>
             <button
@@ -82,7 +82,7 @@ export function ReportIssueModal({
                 setDone(false);
                 onClose();
               }}
-              className="mt-2 rounded-full bg-blue-600 text-white px-6 py-2 text-sm font-semibold"
+              className="mt-2 rounded-full bg-emerald-500 text-slate-950 px-6 py-2 text-sm font-bold"
             >
               Close
             </button>
@@ -96,7 +96,7 @@ export function ReportIssueModal({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] px-3 py-2 text-sm"
               >
                 <option>Question / Answer Key</option>
                 <option>Audio / Pronunciation</option>
@@ -114,7 +114,7 @@ export function ReportIssueModal({
                 value={pageUrl}
                 onChange={(e) => setPageUrl(e.target.value)}
                 placeholder="/goethe/b1/lesen"
-                className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] px-3 py-2 text-sm"
               />
             </div>
             <div>
@@ -127,7 +127,7 @@ export function ReportIssueModal({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Describe what happened or which question needs review..."
-                className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] px-3 py-2 text-sm"
               />
             </div>
             {error && <p className="text-xs text-rose-600">{error}</p>}
@@ -135,14 +135,14 @@ export function ReportIssueModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-full px-4 py-2 text-sm font-medium border border-slate-200 dark:border-zinc-700"
+                className="rounded-full px-4 py-2 text-sm font-medium border border-slate-200 dark:border-slate-700"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="rounded-full bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 text-sm font-semibold disabled:opacity-60"
+                className="rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-5 py-2 text-sm font-bold disabled:opacity-60"
               >
                 {submitting ? "Sending..." : "Submit Report"}
               </button>

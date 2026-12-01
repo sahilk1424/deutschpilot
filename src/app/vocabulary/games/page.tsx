@@ -35,7 +35,7 @@ export default function VocabularyGamesPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/vocabulary"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
         >
           <ArrowLeft className="h-4 w-4" /> Vocabulary Hub
         </Link>
@@ -44,7 +44,7 @@ export default function VocabularyGamesPage() {
           value={deckId}
           onChange={(e) => setDeckId(e.target.value)}
           aria-label="Select vocabulary topic"
-          className="rounded-full border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-1.5 text-xs font-semibold"
+          className="rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] px-4 py-1.5 text-xs font-semibold"
         >
           {VOCAB_DECKS.map((d) => (
             <option key={d.id} value={d.id}>
@@ -70,8 +70,8 @@ export default function VocabularyGamesPage() {
             onClick={() => setGame(g.id)}
             className={`px-5 py-2 rounded-full text-xs font-bold transition-colors ${
               game === g.id
-                ? "bg-blue-600 text-white"
-                : "border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900"
+                ? "bg-emerald-500 text-slate-950"
+                : "border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0D1322]"
             }`}
           >
             {g.label}
@@ -148,7 +148,7 @@ function WordMatchGame({
               setMatched([]);
               setMistakes(0);
             }}
-            className="rounded-full bg-blue-600 text-white px-5 py-2 text-xs font-semibold inline-flex items-center gap-1"
+            className="rounded-full bg-emerald-500 text-slate-950 px-5 py-2 text-xs font-bold inline-flex items-center gap-1"
           >
             <RotateCcw className="h-3.5 w-3.5" /> Play Again
           </button>
@@ -166,10 +166,10 @@ function WordMatchGame({
                   onClick={() => setPickedDe(w.id)}
                   className={`w-full p-3.5 rounded-2xl border text-left text-sm font-bold transition-colors ${
                     isDone
-                      ? "opacity-40 bg-emerald-50 border-emerald-400"
+                      ? "opacity-40 bg-emerald-500/15 border-emerald-500"
                       : pickedDe === w.id
-                      ? "border-blue-600 bg-blue-50 dark:bg-blue-950/40"
-                      : "border-slate-200 dark:border-zinc-700"
+                      ? "border-emerald-500 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300"
+                      : "border-slate-200 dark:border-slate-700"
                   }`}
                 >
                   {w.article ? `${w.article} ` : ""}
@@ -189,8 +189,8 @@ function WordMatchGame({
                   onClick={() => pickEnglish(w.id)}
                   className={`w-full p-3.5 rounded-2xl border text-left text-sm font-semibold transition-colors ${
                     isDone
-                      ? "opacity-40 bg-emerald-50 border-emerald-400"
-                      : "border-slate-200 dark:border-zinc-700 hover:border-blue-400"
+                      ? "opacity-40 bg-emerald-500/15 border-emerald-500"
+                      : "border-slate-200 dark:border-slate-700 hover:border-emerald-500"
                   }`}
                 >
                   {w.english}
@@ -234,11 +234,11 @@ function WordScrambleGame({
   return (
     <div className="pp-card rounded-[2rem] p-7 space-y-5 max-w-2xl">
       <h2 className="font-display font-bold text-xl">Word Scramble</h2>
-      <p className="text-sm text-slate-600 dark:text-zinc-400">
-        Meaning: <strong className="text-slate-900 dark:text-zinc-100">{current.english}</strong>
+      <p className="text-sm text-slate-600 dark:text-slate-400">
+        Meaning: <strong className="text-slate-900 dark:text-slate-100">{current.english}</strong>
       </p>
 
-      <div className="min-h-12 rounded-2xl border-2 border-dashed border-slate-300 dark:border-zinc-700 px-4 py-3 text-xl font-extrabold tracking-widest">
+      <div className="min-h-12 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 px-4 py-3 text-xl font-extrabold tracking-widest">
         {built || <span className="text-slate-400 text-sm font-normal">Tap letters below...</span>}
       </div>
 
@@ -249,7 +249,7 @@ function WordScrambleGame({
             type="button"
             disabled={usedIdx.includes(i)}
             onClick={() => setUsedIdx((u) => [...u, i])}
-            className="h-10 min-w-10 px-3 rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 font-bold disabled:opacity-30"
+            className="h-10 min-w-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] font-bold disabled:opacity-30"
           >
             {ch}
           </button>
@@ -257,7 +257,7 @@ function WordScrambleGame({
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => setUsedIdx([])} className="rounded-full border px-4 py-1.5 text-xs font-semibold">
+        <button type="button" onClick={() => setUsedIdx([])} className="rounded-full border border-slate-300 dark:border-slate-700 px-4 py-1.5 text-xs font-semibold">
           Clear
         </button>
         <button
@@ -266,17 +266,17 @@ function WordScrambleGame({
             const firstPos = letters.findIndex((c) => c === current.word[0]);
             if (firstPos >= 0) setUsedIdx([firstPos]);
           }}
-          className="rounded-full border px-4 py-1.5 text-xs font-semibold"
+          className="rounded-full border border-slate-300 dark:border-slate-700 px-4 py-1.5 text-xs font-semibold"
         >
           First-letter hint
         </button>
-        <button type="button" onClick={checkWord} className="rounded-full bg-blue-600 text-white px-5 py-1.5 text-xs font-semibold">
+        <button type="button" onClick={checkWord} className="rounded-full bg-emerald-500 text-slate-950 px-5 py-1.5 text-xs font-bold">
           Check
         </button>
         <button
           type="button"
           onClick={() => setFeedback(`Answer: ${current.word}`)}
-          className="rounded-full border px-4 py-1.5 text-xs font-semibold"
+          className="rounded-full border border-slate-300 dark:border-slate-700 px-4 py-1.5 text-xs font-semibold"
         >
           Show
         </button>
@@ -287,12 +287,12 @@ function WordScrambleGame({
             setUsedIdx([]);
             setFeedback("");
           }}
-          className="rounded-full bg-emerald-600 text-white px-5 py-1.5 text-xs font-semibold"
+          className="rounded-full bg-cyan-400 text-slate-950 px-5 py-1.5 text-xs font-bold"
         >
           Next →
         </button>
       </div>
-      {feedback && <p className="text-sm font-semibold text-blue-600">{feedback}</p>}
+      {feedback && <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">{feedback}</p>}
     </div>
   );
 }
@@ -343,7 +343,7 @@ function ArticleChallengeGame({
     <div className="pp-card rounded-[2rem] p-8 max-w-xl mx-auto text-center space-y-6">
       <div className="flex justify-between text-xs font-bold">
         <span>Score: {score}</span>
-        <span className="inline-flex items-center gap-1 text-amber-600">
+        <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400">
           <Flame className="h-4 w-4" /> Streak: {streak}
         </span>
       </div>
@@ -360,14 +360,14 @@ function ArticleChallengeGame({
             key={art}
             type="button"
             onClick={() => choose(art)}
-            className="py-3 rounded-2xl border border-slate-300 dark:border-zinc-700 hover:border-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/40 font-extrabold text-base"
+            className="py-3 rounded-2xl border border-slate-300 dark:border-slate-700 hover:border-emerald-500 hover:bg-emerald-500/15 font-extrabold text-base"
           >
             {art} <span className="text-xs font-normal text-slate-400">({i + 1})</span>
           </button>
         ))}
       </div>
 
-      {lastFeedback && <p className="text-sm font-semibold text-blue-600">{lastFeedback}</p>}
+      {lastFeedback && <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">{lastFeedback}</p>}
     </div>
   );
 }
@@ -394,11 +394,11 @@ function SentenceOrderGame({
   return (
     <div className="pp-card rounded-[2rem] p-7 space-y-5 max-w-2xl">
       <h2 className="font-display font-bold text-xl">Sentence Order</h2>
-      <p className="text-sm text-slate-600 dark:text-zinc-400">
+      <p className="text-sm text-slate-600 dark:text-slate-400">
         English: <strong>{current.exampleEn}</strong>
       </p>
 
-      <div className="min-h-14 rounded-2xl border-2 border-dashed border-slate-300 dark:border-zinc-700 p-4 text-sm font-semibold">
+      <div className="min-h-14 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 p-4 text-sm font-semibold">
         {built || <span className="text-slate-400">Tap German word chips below...</span>}
       </div>
 
@@ -409,7 +409,7 @@ function SentenceOrderGame({
             type="button"
             disabled={pickedIndices.includes(i)}
             onClick={() => setPickedIndices((p) => [...p, i])}
-            className="px-3.5 py-1.5 rounded-full border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-semibold disabled:opacity-30"
+            className="px-3.5 py-1.5 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] text-xs font-semibold disabled:opacity-30"
           >
             {tok}
           </button>
@@ -417,7 +417,7 @@ function SentenceOrderGame({
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => setPickedIndices([])} className="rounded-full border px-4 py-1.5 text-xs font-semibold">
+        <button type="button" onClick={() => setPickedIndices([])} className="rounded-full border border-slate-300 dark:border-slate-700 px-4 py-1.5 text-xs font-semibold">
           Clear
         </button>
         <button
@@ -430,14 +430,14 @@ function SentenceOrderGame({
               setStatus("Not quite — check verb position!");
             }
           }}
-          className="rounded-full bg-blue-600 text-white px-5 py-1.5 text-xs font-semibold"
+          className="rounded-full bg-emerald-500 text-slate-950 px-5 py-1.5 text-xs font-bold"
         >
           Check
         </button>
         <button
           type="button"
           onClick={() => setStatus(`Target: ${current.exampleDe}`)}
-          className="rounded-full border px-4 py-1.5 text-xs font-semibold"
+          className="rounded-full border border-slate-300 dark:border-slate-700 px-4 py-1.5 text-xs font-semibold"
         >
           Show
         </button>
@@ -448,12 +448,12 @@ function SentenceOrderGame({
             setPickedIndices([]);
             setStatus("");
           }}
-          className="rounded-full bg-emerald-600 text-white px-5 py-1.5 text-xs font-semibold"
+          className="rounded-full bg-cyan-400 text-slate-950 px-5 py-1.5 text-xs font-bold"
         >
           Next →
         </button>
       </div>
-      {status && <p className="text-sm font-semibold text-blue-600">{status}</p>}
+      {status && <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">{status}</p>}
     </div>
   );
 }

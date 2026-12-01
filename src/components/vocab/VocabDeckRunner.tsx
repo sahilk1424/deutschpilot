@@ -173,11 +173,11 @@ export function VocabDeckRunner({ deck }: { deck: VocabDeck }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/vocabulary"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
         >
           <ArrowLeft className="h-4 w-4" /> Vocabulary Hub
         </Link>
-        <span className="rounded-full bg-emerald-100 text-emerald-800 px-3 py-1 text-xs font-bold">
+        <span className="rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 dark:text-emerald-300 px-3 py-1 text-xs font-bold">
           {Object.values(mastered).filter(Boolean).length} / {words.length} Mastered
         </span>
       </div>
@@ -185,11 +185,11 @@ export function VocabDeckRunner({ deck }: { deck: VocabDeck }) {
       {/* Deck Header + 5 Mode Buttons */}
       <div className="pp-card rounded-[2rem] p-7 space-y-6">
         <div className="space-y-1">
-          <span className="text-xs font-bold uppercase text-blue-600">
+          <span className="font-mono text-xs font-bold uppercase text-emerald-700 dark:text-emerald-400">
             {deck.level.toUpperCase()} · {deck.track.toUpperCase()}
           </span>
           <h1 className="text-2xl md:text-3xl font-extrabold">{deck.title}</h1>
-          <p className="text-sm text-slate-600 dark:text-zinc-400">{deck.subtitle}</p>
+          <p className="text-sm text-slate-600 dark:text-slate-400">{deck.subtitle}</p>
         </div>
 
         <div className="flex flex-wrap gap-2.5">
@@ -216,8 +216,8 @@ export function VocabDeckRunner({ deck }: { deck: VocabDeck }) {
               }}
               className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-colors ${
                 mode === m.id
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900"
+                  ? "bg-emerald-500 text-slate-950 shadow-sm"
+                  : "border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0D1322]"
               }`}
             >
               <m.icon className="h-3.5 w-3.5" />
@@ -237,7 +237,7 @@ export function VocabDeckRunner({ deck }: { deck: VocabDeck }) {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Filter words in this deck..."
-              className="w-full rounded-full border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 pl-10 pr-4 py-2 text-sm"
+              className="w-full rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] pl-10 pr-4 py-2 text-sm"
             />
           </div>
 
@@ -268,8 +268,8 @@ export function VocabDeckRunner({ deck }: { deck: VocabDeck }) {
                 onClick={() => setIndex(i)}
                 className={`h-8 w-8 rounded-full text-xs font-bold ${
                   i === index
-                    ? "bg-blue-600 text-white"
-                    : "bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300"
+                    ? "bg-emerald-500 text-slate-950"
+                    : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
                 }`}
               >
                 {i + 1}
@@ -290,14 +290,14 @@ export function VocabDeckRunner({ deck }: { deck: VocabDeck }) {
             <button
               type="button"
               onClick={() => setIndex((i) => (i - 1 + words.length) % words.length)}
-              className="rounded-full border border-slate-300 dark:border-zinc-700 px-5 py-2 text-xs font-semibold"
+              className="rounded-full border border-slate-300 dark:border-slate-700 px-5 py-2 text-xs font-semibold"
             >
               Previous word
             </button>
             <button
               type="button"
               onClick={advanceWord}
-              className="rounded-full bg-blue-600 text-white px-5 py-2 text-xs font-semibold"
+              className="rounded-full bg-emerald-500 text-slate-950 px-5 py-2 text-xs font-bold"
             >
               Next word →
             </button>
@@ -318,13 +318,13 @@ export function VocabDeckRunner({ deck }: { deck: VocabDeck }) {
                 setDirection((d) => (d === "DE->EN" ? "EN->DE" : "DE->EN"));
                 setFlipped(false);
               }}
-              className="rounded-full bg-slate-100 dark:bg-zinc-800 px-3 py-1"
+              className="rounded-full bg-slate-100 dark:bg-slate-800 px-3 py-1"
             >
               {direction === "DE->EN" ? "German → English" : "English → German"}
             </button>
           </div>
 
-          <div className="rounded-3xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-8 space-y-3">
+          <div className="rounded-3xl bg-slate-50 dark:bg-[#060913]/85 border border-slate-200 dark:border-slate-800 p-8 space-y-3">
             <div className="text-4xl">{activeWord.emoji}</div>
             <p className="text-3xl font-extrabold">
               {direction === "DE->EN"
@@ -334,13 +334,13 @@ export function VocabDeckRunner({ deck }: { deck: VocabDeck }) {
             <p className="text-xs text-slate-500">{activeWord.partOfSpeech} · {activeWord.ipa}</p>
 
             {flipped && (
-              <div className="pt-4 border-t border-slate-200 dark:border-zinc-800 space-y-2 text-sm">
-                <p className="text-lg font-bold text-blue-600">
+              <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2 text-sm">
+                <p className="text-lg font-bold text-cyan-700 dark:text-cyan-400">
                   {direction === "DE->EN"
                     ? activeWord.english
                     : `${activeWord.article ? `${activeWord.article} ` : ""}${activeWord.word}`}
                 </p>
-                <p className="text-slate-600 dark:text-zinc-400">{activeWord.germanDef}</p>
+                <p className="text-slate-600 dark:text-slate-400">{activeWord.germanDef}</p>
                 <p className="italic">„{activeWord.exampleDe}“</p>
               </div>
             )}
@@ -350,7 +350,7 @@ export function VocabDeckRunner({ deck }: { deck: VocabDeck }) {
             <button
               type="button"
               onClick={() => setFlipped(true)}
-              className="rounded-full bg-blue-600 text-white px-7 py-2.5 text-sm font-semibold"
+              className="rounded-full bg-emerald-500 text-slate-950 px-7 py-2.5 text-sm font-bold"
             >
               Reveal meaning
             </button>
@@ -362,7 +362,7 @@ export function VocabDeckRunner({ deck }: { deck: VocabDeck }) {
                   persistWord(activeWord.id, { isMastered: false });
                   advanceWord();
                 }}
-                className="rounded-full border border-amber-400 text-amber-700 px-5 py-2 text-xs font-bold"
+                className="rounded-full border border-amber-500 text-amber-700 dark:text-amber-300 px-5 py-2 text-xs font-bold"
               >
                 Practise again
               </button>
@@ -372,7 +372,7 @@ export function VocabDeckRunner({ deck }: { deck: VocabDeck }) {
                   persistWord(activeWord.id, { isMastered: true });
                   advanceWord();
                 }}
-                className="rounded-full bg-emerald-600 text-white px-6 py-2 text-xs font-bold"
+                className="rounded-full bg-emerald-500 text-slate-950 px-6 py-2 text-xs font-bold"
               >
                 I knew it ✓
               </button>
@@ -384,16 +384,16 @@ export function VocabDeckRunner({ deck }: { deck: VocabDeck }) {
       {/* MODE: SPELLING */}
       {mode === "spelling" && (
         <div className="pp-card rounded-[2rem] p-8 max-w-2xl mx-auto space-y-5">
-          <span className="text-xs font-bold uppercase text-indigo-600">
+          <span className="font-mono text-xs font-bold uppercase text-cyan-700 dark:text-cyan-400">
             STRICT SPELLING (CAPITALIZATION, UMLAUTS & ß)
           </span>
           <div className="space-y-1">
             <h2 className="text-2xl font-extrabold">{activeWord.english}</h2>
-            <p className="text-sm text-slate-600 dark:text-zinc-400">{activeWord.germanDef}</p>
+            <p className="text-sm text-slate-600 dark:text-slate-400">{activeWord.germanDef}</p>
           </div>
 
           {spellHint && (
-            <p className="text-xs font-semibold text-indigo-600">
+            <p className="text-xs font-semibold text-cyan-700 dark:text-cyan-400">
               Hint: {activeWord.article ? `${activeWord.article} ` : ""}
               {activeWord.word.slice(0, 2)}... ({activeWord.word.length} letters)
             </p>
@@ -404,32 +404,32 @@ export function VocabDeckRunner({ deck }: { deck: VocabDeck }) {
             value={spellInput}
             onChange={(e) => setSpellInput(e.target.value)}
             placeholder="Type the German word (article optional)..."
-            className="w-full rounded-2xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-3 text-base"
+            className="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] px-4 py-3 text-base"
           />
 
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={checkSpelling}
-              className="rounded-full bg-blue-600 text-white px-6 py-2 text-xs font-semibold"
+              className="rounded-full bg-emerald-500 text-slate-950 px-6 py-2 text-xs font-bold"
             >
               Check answer
             </button>
             <button
               type="button"
               onClick={() => setSpellHint(true)}
-              className="rounded-full border border-slate-300 dark:border-zinc-700 px-4 py-2 text-xs font-semibold"
+              className="rounded-full border border-slate-300 dark:border-slate-700 px-4 py-2 text-xs font-semibold"
             >
               Show a hint
             </button>
           </div>
 
           {spellStatus !== "idle" && (
-            <div className="rounded-2xl p-4 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 space-y-2 text-sm">
+            <div className="rounded-2xl p-4 bg-slate-50 dark:bg-[#060913]/85 border border-slate-200 dark:border-slate-800 space-y-2 text-sm">
               {spellStatus === "correct" ? (
-                <p className="font-bold text-emerald-600">That&apos;s right! ✓</p>
+                <p className="font-bold text-emerald-700 dark:text-emerald-400">That&apos;s right! ✓</p>
               ) : (
-                <p className="font-bold text-rose-600">
+                <p className="font-bold text-rose-700 dark:text-rose-400">
                   Expected:{" "}
                   {activeWord.article ? `${activeWord.article} ` : ""}
                   {activeWord.word}
@@ -450,14 +450,14 @@ export function VocabDeckRunner({ deck }: { deck: VocabDeck }) {
       {/* MODE: QUIZ */}
       {mode === "quiz" && (
         <div className="pp-card rounded-[2rem] p-8 max-w-2xl mx-auto space-y-5">
-          <span className="text-xs font-bold uppercase text-blue-600">
+          <span className="font-mono text-xs font-bold uppercase text-emerald-700 dark:text-emerald-400">
             VOCABULARY QUIZ · {(index % words.length) + 1}/{words.length}
           </span>
           <h2 className="text-2xl font-extrabold">
             {activeWord.article ? `${activeWord.article} ` : ""}
             {activeWord.word}
           </h2>
-          <p className="text-sm italic text-slate-600 dark:text-zinc-400">
+          <p className="text-sm italic text-slate-600 dark:text-slate-400">
             IN CONTEXT: „{activeWord.exampleDe}“
           </p>
 
@@ -465,12 +465,12 @@ export function VocabDeckRunner({ deck }: { deck: VocabDeck }) {
             {quizOptions.map((opt, idx) => {
               const isSelected = quizPick === opt.id;
               const isRight = opt.id === activeWord.id;
-              let cls = "border-slate-200 dark:border-zinc-700";
+              let cls = "border-slate-200 dark:border-slate-700";
               if (quizChecked) {
-                if (isRight) cls = "border-emerald-500 bg-emerald-50 text-emerald-700";
-                else if (isSelected) cls = "border-rose-500 bg-rose-50 text-rose-700";
+                if (isRight) cls = "border-emerald-500 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300";
+                else if (isSelected) cls = "border-rose-500 bg-rose-500/15 text-rose-800 dark:text-rose-300";
               } else if (isSelected) {
-                cls = "border-blue-600 bg-blue-50 dark:bg-blue-950/40";
+                cls = "border-emerald-500 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300";
               }
 
               return (
@@ -500,7 +500,7 @@ export function VocabDeckRunner({ deck }: { deck: VocabDeck }) {
                   playWrongTone();
                 }
               }}
-              className="rounded-full bg-blue-600 text-white px-6 py-2 text-xs font-semibold disabled:opacity-40"
+              className="rounded-full bg-emerald-500 text-slate-950 px-6 py-2 text-xs font-bold disabled:opacity-40"
             >
               Check answer
             </button>
@@ -508,7 +508,7 @@ export function VocabDeckRunner({ deck }: { deck: VocabDeck }) {
             <button
               type="button"
               onClick={advanceWord}
-              className="rounded-full bg-emerald-600 text-white px-6 py-2 text-xs font-semibold"
+              className="rounded-full bg-cyan-400 text-slate-950 px-6 py-2 text-xs font-bold"
             >
               Continue →
             </button>
@@ -519,14 +519,14 @@ export function VocabDeckRunner({ deck }: { deck: VocabDeck }) {
       {/* MODE: FORMS (Gender & Plural) */}
       {mode === "forms" && (
         <div className="pp-card rounded-[2rem] p-8 max-w-2xl mx-auto text-center space-y-5">
-          <span className="text-xs font-bold uppercase text-indigo-600">
+          <span className="font-mono text-xs font-bold uppercase text-amber-700 dark:text-amber-400">
             GENDER & PLURAL FORMS DRILL
           </span>
           <h2 className="text-3xl font-extrabold">{activeFormWord.word}</h2>
-          <p className="text-sm text-slate-500">{activeFormWord.english}</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400">{activeFormWord.english}</p>
 
           {formsRevealed && (
-            <div className="rounded-2xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-5 space-y-1 text-sm">
+            <div className="rounded-2xl bg-slate-50 dark:bg-[#060913]/85 border border-slate-200 dark:border-slate-800 p-5 space-y-1 text-sm">
               <p>
                 <strong>Article:</strong> {activeFormWord.article ?? "—"}
               </p>
@@ -540,7 +540,7 @@ export function VocabDeckRunner({ deck }: { deck: VocabDeck }) {
             <button
               type="button"
               onClick={() => setFormsRevealed(true)}
-              className="rounded-full bg-indigo-600 text-white px-6 py-2.5 text-xs font-semibold"
+              className="rounded-full bg-emerald-500 text-slate-950 px-6 py-2.5 text-xs font-bold"
             >
               Reveal word forms
             </button>
@@ -549,7 +549,7 @@ export function VocabDeckRunner({ deck }: { deck: VocabDeck }) {
               <button
                 type="button"
                 onClick={advanceWord}
-                className="rounded-full border border-amber-400 text-amber-700 px-5 py-2 text-xs font-bold"
+                className="rounded-full border border-amber-500 text-amber-700 dark:text-amber-300 px-5 py-2 text-xs font-bold"
               >
                 Practise again
               </button>
@@ -559,7 +559,7 @@ export function VocabDeckRunner({ deck }: { deck: VocabDeck }) {
                   persistWord(activeFormWord.id, { isMastered: true });
                   advanceWord();
                 }}
-                className="rounded-full bg-emerald-600 text-white px-6 py-2 text-xs font-bold"
+                className="rounded-full bg-emerald-500 text-slate-950 px-6 py-2 text-xs font-bold"
               >
                 I knew it ✓
               </button>
@@ -587,7 +587,7 @@ function WordCard({
     <div className="pp-card rounded-3xl p-5 space-y-3">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="h-11 w-11 rounded-2xl bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-2xl">
+          <span className="h-11 w-11 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-2xl">
             {word.emoji}
           </span>
           <div>
@@ -598,7 +598,7 @@ function WordCard({
               </h3>
               {mastered && <CheckCircle2 className="h-4 w-4 text-emerald-500" />}
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               {word.partOfSpeech} · {word.ipa} {word.plural ? `· Pl: ${word.plural}` : ""}
             </p>
           </div>
@@ -608,7 +608,7 @@ function WordCard({
             type="button"
             onClick={() => speakGerman(`${word.article ?? ""} ${word.word}`)}
             aria-label={`Pronounce ${word.word}`}
-            className="h-8 w-8 rounded-full border border-slate-200 dark:border-zinc-700 inline-flex items-center justify-center hover:bg-blue-50"
+            className="h-8 w-8 rounded-full border border-slate-200 dark:border-slate-700 inline-flex items-center justify-center hover:border-emerald-500"
           >
             <Volume2 className="h-3.5 w-3.5" />
           </button>
@@ -618,8 +618,8 @@ function WordCard({
             aria-label="Bookmark word"
             className={`h-8 w-8 rounded-full border inline-flex items-center justify-center ${
               bookmarked
-                ? "border-amber-400 bg-amber-50 text-amber-600"
-                : "border-slate-200 dark:border-zinc-700"
+                ? "border-amber-400 bg-amber-500/15 text-amber-600 dark:text-amber-300"
+                : "border-slate-200 dark:border-slate-700"
             }`}
           >
             <Bookmark className="h-3.5 w-3.5" />
@@ -627,17 +627,17 @@ function WordCard({
         </div>
       </div>
 
-      <p className="text-sm font-semibold text-blue-600">{word.english}</p>
-      <p className="text-xs text-slate-600 dark:text-zinc-400">{word.germanDef}</p>
-      <div className="rounded-2xl bg-slate-50 dark:bg-zinc-900 p-3 text-xs space-y-1.5">
+      <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">{word.english}</p>
+      <p className="text-xs text-slate-600 dark:text-slate-400">{word.germanDef}</p>
+      <div className="rounded-2xl bg-slate-50 dark:bg-[#060913]/85 p-3 text-xs space-y-1.5">
         <div className="flex items-center justify-between gap-2">
-          <span className="font-bold uppercase text-[10px] text-slate-400">IN CONTEXT</span>
+          <span className="font-bold uppercase text-[10px] text-slate-500 dark:text-slate-400">IN CONTEXT</span>
           <div className="flex items-center gap-2">
             <GenderCaseToggle enabled={enabled} onToggle={toggle} />
             <button
               type="button"
               onClick={() => speakGerman(word.exampleDe)}
-              className="text-blue-600 font-semibold inline-flex items-center gap-1"
+              className="text-emerald-700 dark:text-emerald-400 font-semibold inline-flex items-center gap-1"
             >
               <Volume2 className="h-3 w-3" /> Play
             </button>
@@ -646,7 +646,7 @@ function WordCard({
         <p className="font-medium">
           <GenderCaseText text={word.exampleDe} enabled={enabled} />
         </p>
-        <p className="text-slate-500">{word.exampleEn}</p>
+        <p className="text-slate-500 dark:text-slate-400">{word.exampleEn}</p>
       </div>
     </div>
   );

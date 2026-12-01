@@ -27,16 +27,16 @@ export default function ContactPage() {
   return (
     <div className="max-w-[900px] mx-auto px-4 sm:px-6 py-10 space-y-8">
       <div className="pp-card rounded-[2rem] p-8 space-y-2">
-        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-emerald-500">
+        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-emerald-700 dark:text-emerald-400">
           <Mail className="h-4 w-4" />{" "}
           <a href="mailto:practicegerman24@gmail.com" className="hover:underline">
             practicegerman24@gmail.com
           </a>
         </span>
         <h1 className="text-3xl font-extrabold">Contact PrüfungsPilot</h1>
-        <p className="text-sm text-slate-600 dark:text-zinc-400">
+        <p className="text-sm text-slate-600 dark:text-slate-400">
           Created by Sahil. Questions about exam tracks, feedback, or technical issues? Email{" "}
-          <a href="mailto:practicegerman24@gmail.com" className="text-emerald-500 font-semibold hover:underline">
+          <a href="mailto:practicegerman24@gmail.com" className="text-emerald-700 dark:text-emerald-400 font-semibold hover:underline">
             practicegerman24@gmail.com
           </a>{" "}
           or send a message directly below.
@@ -48,15 +48,15 @@ export default function ContactPage() {
           <div className="py-8 text-center space-y-3">
             <CheckCircle2 className="h-10 w-10 text-emerald-500 mx-auto" />
             <p className="font-bold text-lg">Message sent!</p>
-            <p className="text-sm text-slate-500">We usually reply within 1 business day.</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">We usually reply within 1 business day.</p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4 text-sm">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Your Name" className="rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3.5 py-2.5" />
-              <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email Address" className="rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3.5 py-2.5" />
+              <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Your Name" className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] px-3.5 py-2.5" />
+              <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email Address" className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] px-3.5 py-2.5" />
             </div>
-            <select value={subject} onChange={(e) => setSubject(e.target.value)} className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-3.5 py-2.5">
+            <select value={subject} onChange={(e) => setSubject(e.target.value)} className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] px-3.5 py-2.5">
               <option>General Support</option>
               <option>Exam Content Question</option>
               <option>Account & Progress Sync</option>
@@ -70,12 +70,12 @@ export default function ContactPage() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="How can we help?"
-                className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 p-3.5"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] p-3.5"
               />
               <p className="text-[11px] text-slate-400 text-right">{message.length} / 5000</p>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-500 mb-1">
+              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
                 Optional screenshots (up to 5 images)
               </label>
               <input
@@ -91,7 +91,7 @@ export default function ContactPage() {
                 className="text-xs"
               />
             </div>
-            <button type="submit" className="rounded-full bg-blue-600 hover:bg-blue-700 text-white px-7 py-2.5 font-semibold">
+            <button type="submit" className="rounded-full bg-gradient-to-r from-emerald-500 to-cyan-400 text-slate-950 px-7 py-2.5 font-bold">
               Send Message
             </button>
           </form>

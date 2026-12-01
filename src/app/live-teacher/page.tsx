@@ -215,30 +215,32 @@ function LiveTeacherInner() {
       {/* Banner */}
       <div className="pp-card rounded-[2rem] p-7 md:p-9 flex flex-wrap items-center justify-between gap-6">
         <div className="flex items-center gap-4">
-          <div className="h-16 w-16 rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-lg">
+          <div className="h-16 w-16 rounded-3xl bg-gradient-to-br from-emerald-500 to-cyan-500 text-slate-950 flex items-center justify-center shadow-lg">
             <Bot className="h-8 w-8" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <h1 className="text-2xl md:text-3xl font-extrabold">
                 Live AI Teacher · Frau Weber
               </h1>
-              <span className="rounded-full bg-indigo-100 text-indigo-700 px-2.5 py-0.5 text-[10px] font-extrabold">
-                BETA
+              <span className="rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 dark:text-emerald-300 px-2.5 py-0.5 font-mono text-[10px] font-extrabold">
+                100% FREE
               </span>
             </div>
-            <p className="text-sm text-slate-600 dark:text-zinc-400">
+            <p className="text-sm text-slate-600 dark:text-slate-400">
               Interactive German speaking practice, real-time corrections & exam roleplays.
             </p>
           </div>
         </div>
 
-        <div className="inline-flex rounded-full bg-slate-200/70 dark:bg-zinc-800 p-1 text-xs font-bold">
+        <div className="inline-flex rounded-full bg-slate-200/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1 text-xs font-bold">
           <button
             type="button"
             onClick={() => setTab("studio")}
-            className={`px-5 py-2 rounded-full ${
-              tab === "studio" ? "bg-white dark:bg-zinc-950 text-indigo-600 shadow-sm" : ""
+            className={`px-5 py-2 rounded-full transition-colors ${
+              tab === "studio"
+                ? "bg-emerald-500 text-slate-950 shadow-sm"
+                : "text-slate-700 dark:text-slate-300"
             }`}
           >
             Live Speaking Practice
@@ -246,8 +248,10 @@ function LiveTeacherInner() {
           <button
             type="button"
             onClick={() => setTab("library")}
-            className={`px-5 py-2 rounded-full ${
-              tab === "library" ? "bg-white dark:bg-zinc-950 text-indigo-600 shadow-sm" : ""
+            className={`px-5 py-2 rounded-full transition-colors ${
+              tab === "library"
+                ? "bg-emerald-500 text-slate-950 shadow-sm"
+                : "text-slate-700 dark:text-slate-300"
             }`}
           >
             Learning Library ({LIVE_TEACHER_TOPICS.length} Topics)
@@ -262,13 +266,13 @@ function LiveTeacherInner() {
             <h2 className="font-display font-bold text-lg">Set up your lesson</h2>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-500 mb-1">
+              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
                 German level
               </label>
               <select
                 value={level}
                 onChange={(e) => setLevel(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] px-3 py-2 text-sm"
               >
                 {["A1", "A2", "B1", "B2", "C1"].map((l) => (
                   <option key={l} value={l}>{l}</option>
@@ -277,13 +281,13 @@ function LiveTeacherInner() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-500 mb-1">
+              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
                 Target exam
               </label>
               <select
                 value={exam}
                 onChange={(e) => setExam(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] px-3 py-2 text-sm"
               >
                 {["Goethe", "TELC", "ÖSD", "DTZ"].map((ex) => (
                   <option key={ex} value={ex}>{ex}</option>
@@ -292,13 +296,13 @@ function LiveTeacherInner() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-500 mb-1">
+              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">
                 Lesson focus
               </label>
               <select
                 value={focus}
                 onChange={(e) => setFocus(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] px-3 py-2 text-sm"
               >
                 <option>Speaking exam simulation</option>
                 <option>Everyday role-play</option>
@@ -308,16 +312,16 @@ function LiveTeacherInner() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-500 mb-1">
+              <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
                 Target Redemittel
               </label>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-col gap-1.5">
                 {activeTopic.targetPhrases.map((p) => (
                   <button
                     key={p}
                     type="button"
                     onClick={() => setTextInput(p)}
-                    className="text-left rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 px-2.5 py-1 text-xs font-medium hover:bg-indigo-100"
+                    className="w-full text-left rounded-xl bg-emerald-500/12 border border-emerald-500/25 text-emerald-800 dark:text-emerald-300 px-3 py-1.5 text-xs font-medium leading-snug whitespace-normal break-words hover:bg-emerald-500/20 transition-colors"
                   >
                     + {p}
                   </button>
@@ -332,8 +336,8 @@ function LiveTeacherInner() {
               <span
                 className={`rounded-full px-3 py-1 ${
                   sessionActive
-                    ? "bg-emerald-100 text-emerald-700"
-                    : "bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300"
+                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                    : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
                 }`}
               >
                 {sessionActive ? "● Session Live" : "Ready for your lesson"}
@@ -345,14 +349,14 @@ function LiveTeacherInner() {
 
             {/* Avatar & Visualizer */}
             <div className="py-4 flex flex-col items-center gap-4">
-              <div className="h-24 w-24 rounded-full bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-xl">
+              <div className="h-24 w-24 rounded-full bg-gradient-to-br from-emerald-500 to-cyan-500 text-slate-950 flex items-center justify-center shadow-xl">
                 <Sparkles className="h-10 w-10" />
               </div>
               <div className="flex items-end justify-center gap-1 h-7">
                 {[14, 24, 18, 28, 20, 12, 22].map((h, i) => (
                   <span
                     key={i}
-                    className={`w-1.5 rounded-full bg-indigo-500 transition-all ${
+                    className={`w-1.5 rounded-full bg-emerald-500 transition-all ${
                       sessionActive || sending ? "animate-pulse" : "opacity-40"
                     }`}
                     style={{ height: `${sessionActive ? h : 6}px` }}
@@ -361,8 +365,8 @@ function LiveTeacherInner() {
               </div>
             </div>
 
-            <div className="rounded-2xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-4 text-sm text-left">
-              <p className="text-xs font-bold uppercase text-indigo-600 mb-1">
+            <div className="rounded-2xl bg-slate-50 dark:bg-[#060913]/85 border border-slate-200 dark:border-slate-800 p-4 text-sm text-left">
+              <p className="font-mono text-xs font-bold uppercase text-emerald-700 dark:text-emerald-400 mb-1">
                 {activeTopic.title}
               </p>
               <p>„{activeTopic.starterPrompt}“</p>
@@ -373,7 +377,7 @@ function LiveTeacherInner() {
                 <button
                   type="button"
                   onClick={startSession}
-                  className="rounded-full bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 text-xs font-bold"
+                  className="rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-6 py-2.5 text-xs font-bold transition-colors"
                 >
                   Start Live Session
                 </button>
@@ -392,8 +396,8 @@ function LiveTeacherInner() {
                 onClick={toggleVoiceMic}
                 className={`rounded-full px-5 py-2.5 text-xs font-bold inline-flex items-center gap-1.5 border ${
                   listeningMic
-                    ? "bg-emerald-600 text-white border-emerald-600"
-                    : "border-slate-300 dark:border-zinc-700"
+                    ? "bg-emerald-500 text-slate-950 border-emerald-500"
+                    : "border-slate-300 dark:border-slate-700"
                 }`}
               >
                 {listeningMic ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5" />}
@@ -404,7 +408,7 @@ function LiveTeacherInner() {
                 type="button"
                 onClick={() => setTtsEnabled((v) => !v)}
                 aria-label="Toggle voice output"
-                className="h-10 w-10 rounded-full border border-slate-300 dark:border-zinc-700 inline-flex items-center justify-center"
+                className="h-10 w-10 rounded-full border border-slate-300 dark:border-slate-700 inline-flex items-center justify-center"
               >
                 {ttsEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
               </button>
@@ -422,12 +426,13 @@ function LiveTeacherInner() {
                 value={textInput}
                 onChange={(e) => setTextInput(e.target.value)}
                 placeholder="Or type your German response..."
-                className="flex-1 rounded-full border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-2 text-sm"
+                className="flex-1 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] px-4 py-2 text-sm"
               />
               <button
                 type="submit"
+                aria-label="Send German reply"
                 disabled={sending || !textInput.trim()}
-                className="h-10 w-10 rounded-full bg-blue-600 text-white inline-flex items-center justify-center disabled:opacity-50"
+                className="h-10 w-10 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 inline-flex items-center justify-center disabled:opacity-50"
               >
                 <Send className="h-4 w-4" />
               </button>
@@ -445,8 +450,8 @@ function LiveTeacherInner() {
                   key={idx}
                   className={`rounded-2xl p-3.5 text-sm space-y-1.5 ${
                     turn.role === "user"
-                      ? "bg-blue-600 text-white ml-6"
-                      : "bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 mr-4"
+                      ? "bg-emerald-500 text-slate-950 font-medium ml-6"
+                      : "bg-slate-50 dark:bg-[#060913]/85 border border-slate-200 dark:border-slate-800 mr-4"
                   }`}
                 >
                   <p className="text-[10px] font-bold uppercase opacity-75">
@@ -454,12 +459,12 @@ function LiveTeacherInner() {
                   </p>
                   <p>{turn.content}</p>
                   {turn.correction && (
-                    <p className="text-xs text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 rounded-lg px-2.5 py-1">
+                    <p className="text-xs text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 rounded-lg px-2.5 py-1">
                       Tip: {turn.correction}
                     </p>
                   )}
                   {turn.suggestion && (
-                    <p className="text-xs text-indigo-600 dark:text-indigo-300">
+                    <p className="text-xs text-cyan-700 dark:text-cyan-300">
                       Try next: <em>{turn.suggestion}</em>
                     </p>
                   )}
@@ -482,7 +487,7 @@ function LiveTeacherInner() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search speaking topics..."
-                className="w-full rounded-full border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 pl-10 pr-4 py-2 text-sm"
+                className="w-full rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] pl-10 pr-4 py-2 text-sm"
               />
             </div>
 
@@ -494,8 +499,8 @@ function LiveTeacherInner() {
                   onClick={() => setCatFilter(c)}
                   className={`px-3.5 py-1.5 rounded-full ${
                     catFilter === c
-                      ? "bg-indigo-600 text-white"
-                      : "border border-slate-200 dark:border-zinc-700"
+                      ? "bg-emerald-500 text-slate-950"
+                      : "border border-slate-200 dark:border-slate-700"
                   }`}
                 >
                   {c}
@@ -504,7 +509,7 @@ function LiveTeacherInner() {
               <select
                 value={libLevelFilter}
                 onChange={(e) => setLibLevelFilter(e.target.value)}
-                className="rounded-full border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-1.5"
+                className="rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#060913] px-3 py-1.5"
               >
                 <option value="All">All Levels</option>
                 {["A1", "A2", "B1", "B2", "C1"].map((l) => (
@@ -514,7 +519,7 @@ function LiveTeacherInner() {
               <select
                 value={libExamFilter}
                 onChange={(e) => setLibExamFilter(e.target.value)}
-                className="rounded-full border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-1.5"
+                className="rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#060913] px-3 py-1.5"
               >
                 <option value="All">All Exams</option>
                 {["Goethe", "TELC", "ÖSD", "DTZ"].map((ex) => (
@@ -529,20 +534,20 @@ function LiveTeacherInner() {
               <div key={topic.id} className="pp-card rounded-3xl p-6 flex flex-col justify-between gap-4">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-xs font-bold">
-                    <span className="rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 px-2.5 py-0.5">
+                    <span className="rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 px-2.5 py-0.5">
                       {topic.category}
                     </span>
-                    <span className="text-slate-500">
+                    <span className="text-slate-500 dark:text-slate-400">
                       {topic.exam} · {topic.level}
                     </span>
                   </div>
                   <h3 className="font-display font-bold text-lg">{topic.title}</h3>
-                  <p className="text-xs text-slate-600 dark:text-zinc-400">{topic.description}</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400">{topic.description}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => selectTopic(topic)}
-                  className="rounded-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 text-xs font-semibold"
+                  className="rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 py-2 text-xs font-bold"
                 >
                   Practice with Frau Weber →
                 </button>
@@ -556,12 +561,12 @@ function LiveTeacherInner() {
       <div className="pp-card rounded-[2rem] p-7 space-y-3">
         <h2 className="font-display font-bold text-xl">Live AI Teacher FAQs</h2>
         {LIVE_TEACHER_FAQS.map((f, i) => (
-          <details key={i} className="border-t border-slate-200 dark:border-zinc-800 pt-3">
+          <details key={i} className="border-t border-slate-200 dark:border-slate-800 pt-3">
             <summary className="cursor-pointer font-semibold text-sm flex justify-between">
               <span>{f.q}</span>
               <ChevronDown className="h-4 w-4 text-slate-400" />
             </summary>
-            <p className="text-sm text-slate-600 dark:text-zinc-400 mt-2">{f.a}</p>
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-2">{f.a}</p>
           </details>
         ))}
       </div>

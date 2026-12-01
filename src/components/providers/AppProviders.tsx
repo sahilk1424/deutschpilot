@@ -94,6 +94,7 @@ const CommandPaletteContext = createContext<CommandPaletteContextValue>({
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<"light" | "dark">("dark");
+  const [hydrated, setHydrated] = useState(false);
   const [locale, setLocaleState] = useState<Locale>("en");
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -110,13 +111,10 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     if (savedSound === "off") setSoundEnabled(false);
 
     const savedTheme = localStorage.getItem("pp_theme_v2");
-    if (savedTheme === "light") {
-      setTheme("light");
-      document.documentElement.classList.remove("dark");
-    } else {
-      setTheme("dark");
-      document.documentElement.classList.add("dark");
+    if (savedTheme === "light" || savedTheme === "dark") {
+      setTheme(savedTheme);
     }
+    setHydrated(true);
 
     const savedLocale = localStorage.getItem("pp_locale");
     if (savedLocale === "de" || savedLocale === "en") {
@@ -124,17 +122,14 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  useEffect(() => {
+    if (!hydrated) return;
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    localStorage.setItem("pp_theme_v2", theme);
+  }, [theme, hydrated]);
+
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      const next = prev === "light" ? "dark" : "light";
-      localStorage.setItem("pp_theme_v2", next);
-      if (next === "dark") {
-        document.documentElement.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-      }
-      return next;
-    });
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
   }, []);
 
   const loadProfile = useCallback(async (uid: string) => {

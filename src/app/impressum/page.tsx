@@ -14,7 +14,7 @@ export default function ImpressumPage() {
             practicegerman24@gmail.com
           </a>
         </p>
-        <p className="text-slate-600 dark:text-zinc-400">
+        <p className="text-slate-600 dark:text-slate-400">
           PrüfungsPilot is an independent, 100% free German exam preparation platform and is not affiliated with, sponsored by, or endorsed by Goethe-Institut, telc gGmbH, ÖSD, TestDaF-Institut, or BAMF.
         </p>
       </div>

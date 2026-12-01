@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Clock,
+  Compass,
   FileText,
   Headphones,
   Mic,
@@ -58,29 +59,32 @@ export function ProviderLandingView({ provider }: { provider: ProviderSlug }) {
   return (
     <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
       {/* Breadcrumb */}
-      <nav className="text-xs font-medium text-slate-500 flex items-center gap-2">
-        <Link href="/" className="hover:text-blue-600">Home</Link>
+      <nav className="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-2">
+        <Link href="/" className="hover:text-emerald-600 dark:hover:text-emerald-400">Home</Link>
         <span>/</span>
-        <span className="text-slate-900 dark:text-zinc-100 font-semibold">{meta.name}</span>
+        <span className="text-slate-900 dark:text-slate-100 font-semibold">{meta.name}</span>
       </nav>
 
       {/* Hero */}
       <div className="pp-card rounded-[2rem] p-8 md:p-10 space-y-4">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-full bg-blue-600 text-white px-3.5 py-1 text-xs font-extrabold">
+          <span className="rounded-full bg-emerald-500 text-slate-950 px-3.5 py-1 font-mono text-xs font-extrabold">
             {meta.shortName}
           </span>
-          <span className="rounded-full bg-slate-100 dark:bg-zinc-800 px-3 py-1 text-xs font-semibold">
+          <span className="rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-3 py-1 text-xs font-semibold">
             {meta.questionCountBadge}
+          </span>
+          <span className="rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 dark:text-emerald-300 px-3 py-1 font-mono text-xs font-bold">
+            100% FREE
           </span>
         </div>
         <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight">
           {meta.name} Exam Preparation
         </h1>
-        <p className="text-slate-600 dark:text-zinc-300 max-w-3xl leading-relaxed">
+        <p className="text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
           {meta.overviewSummary}
         </p>
-        <p className="text-xs text-slate-500">{meta.officialNote}</p>
+        <p className="text-xs text-slate-500 dark:text-slate-400">{meta.officialNote}</p>
       </div>
 
       {/* DTZ goes straight to 4 skills */}
@@ -91,17 +95,17 @@ export function ProviderLandingView({ provider }: { provider: ProviderSlug }) {
               <Link
                 key={s.slug}
                 href={`/dtz/${s.slug}`}
-                className="pp-card rounded-3xl p-6 space-y-4 hover:-translate-y-1 transition-transform"
+                className="pp-card rounded-3xl p-6 space-y-4 hover:-translate-y-1 hover:border-emerald-500/50 transition-all"
               >
                 <div className="flex items-center justify-between">
-                  <s.icon className="h-7 w-7 text-amber-600" />
-                  <span className="text-xs font-bold text-slate-500">{s.parts} · {s.qs}</span>
+                  <s.icon className="h-7 w-7 text-amber-600 dark:text-amber-400" />
+                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400">{s.parts} · {s.qs}</span>
                 </div>
                 <div>
                   <h2 className="font-display font-bold text-xl">{s.label}</h2>
-                  <p className="text-xs text-slate-500">{s.english}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{s.english}</p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-sm font-semibold text-blue-600">
+                <span className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
                   Start Practice <ArrowRight className="h-4 w-4" />
                 </span>
               </Link>
@@ -111,17 +115,17 @@ export function ProviderLandingView({ provider }: { provider: ProviderSlug }) {
           <div className="pp-card rounded-3xl p-7 space-y-3">
             <h2 className="font-display font-bold text-xl">DTZ Exam Structure (A2–B1)</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-              <div className="rounded-2xl bg-slate-50 dark:bg-zinc-900 p-4">
+              <div className="rounded-2xl bg-slate-50 dark:bg-[#060913]/85 border border-slate-200 dark:border-slate-800 p-4">
                 <p className="font-bold">Written Exam</p>
-                <p className="text-slate-600 dark:text-zinc-400">100 Minutes (Hören, Lesen, Schreiben)</p>
+                <p className="text-slate-600 dark:text-slate-400">100 Minutes (Hören, Lesen, Schreiben)</p>
               </div>
-              <div className="rounded-2xl bg-slate-50 dark:bg-zinc-900 p-4">
+              <div className="rounded-2xl bg-slate-50 dark:bg-[#060913]/85 border border-slate-200 dark:border-slate-800 p-4">
                 <p className="font-bold">Oral Exam</p>
-                <p className="text-slate-600 dark:text-zinc-400">16 Minutes (3 Parts incl. Photo)</p>
+                <p className="text-slate-600 dark:text-slate-400">16 Minutes (3 Parts incl. Photo)</p>
               </div>
-              <div className="rounded-2xl bg-slate-50 dark:bg-zinc-900 p-4">
+              <div className="rounded-2xl bg-slate-50 dark:bg-[#060913]/85 border border-slate-200 dark:border-slate-800 p-4">
                 <p className="font-bold">Scaled Scoring</p>
-                <p className="text-slate-600 dark:text-zinc-400">B1: 75–100 pts · A2: 35–74.5 pts</p>
+                <p className="text-slate-600 dark:text-slate-400">B1: 75–100 pts · A2: 35–74.5 pts</p>
               </div>
             </div>
           </div>
@@ -131,12 +135,12 @@ export function ProviderLandingView({ provider }: { provider: ProviderSlug }) {
       {/* TestDaF Paper vs Digital switcher */}
       {provider === "testdaf" && (
         <div className="space-y-8">
-          <div className="inline-flex rounded-full bg-slate-200/70 dark:bg-zinc-800 p-1 text-sm font-semibold">
+          <div className="inline-flex rounded-full bg-slate-200/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1 text-sm font-semibold">
             <button
               type="button"
               onClick={() => setTestdafTab("paper")}
               className={`px-5 py-2 rounded-full transition-colors ${
-                testdafTab === "paper" ? "bg-white dark:bg-zinc-950 shadow-sm text-blue-600" : ""
+                testdafTab === "paper" ? "bg-emerald-500 text-slate-950 shadow-sm" : "text-slate-700 dark:text-slate-300"
               }`}
             >
               Paper-Based TestDaF
@@ -145,7 +149,7 @@ export function ProviderLandingView({ provider }: { provider: ProviderSlug }) {
               type="button"
               onClick={() => setTestdafTab("digital")}
               className={`px-5 py-2 rounded-full transition-colors ${
-                testdafTab === "digital" ? "bg-white dark:bg-zinc-950 shadow-sm text-blue-600" : ""
+                testdafTab === "digital" ? "bg-emerald-500 text-slate-950 shadow-sm" : "text-slate-700 dark:text-slate-300"
               }`}
             >
               Digital TestDaF
@@ -163,13 +167,13 @@ export function ProviderLandingView({ provider }: { provider: ProviderSlug }) {
                 <Link
                   key={s.slug}
                   href={`/testdaf/paper/${s.slug}`}
-                  className="pp-card rounded-3xl p-6 space-y-4 hover:-translate-y-1 transition-transform"
+                  className="pp-card rounded-3xl p-6 space-y-4 hover:-translate-y-1 hover:border-emerald-500/50 transition-all"
                 >
-                  <span className="text-xs font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 px-3 py-1 rounded-full">
+                  <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 px-3 py-1 rounded-full">
                     {s.count}
                   </span>
                   <h2 className="font-display font-bold text-xl">{s.label}</h2>
-                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-blue-600">
+                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
                     Start Practice <ArrowRight className="h-4 w-4" />
                   </span>
                 </Link>
@@ -184,11 +188,11 @@ export function ProviderLandingView({ provider }: { provider: ProviderSlug }) {
                 { label: "Digital Sprechen", tasks: "7 tasks" },
               ].map((d) => (
                 <div key={d.label} className="pp-card rounded-3xl p-6 opacity-80 space-y-3">
-                  <span className="inline-block rounded-full bg-amber-100 text-amber-800 px-3 py-0.5 text-xs font-bold">
+                  <span className="inline-block rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-800 dark:text-amber-300 px-3 py-0.5 text-xs font-bold">
                     Coming Soon
                   </span>
                   <h2 className="font-display font-bold text-xl">{d.label}</h2>
-                  <p className="text-xs text-slate-500">{d.tasks}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{d.tasks}</p>
                 </div>
               ))}
             </div>
@@ -196,7 +200,7 @@ export function ProviderLandingView({ provider }: { provider: ProviderSlug }) {
 
           <div className="pp-card rounded-3xl p-7 space-y-3">
             <h2 className="font-display font-bold text-xl">TDN 3 / 4 / 5 Grading Scale</h2>
-            <p className="text-sm text-slate-600 dark:text-zinc-400">
+            <p className="text-sm text-slate-600 dark:text-slate-400">
               TDN 3 (~B2.1) qualifies for conditional admission; TDN 4 (~B2.2–C1.1) satisfies direct university entry across almost all German degree programs; TDN 5 (~C1.2) reflects superior academic mastery.
             </p>
           </div>
@@ -215,35 +219,35 @@ export function ProviderLandingView({ provider }: { provider: ProviderSlug }) {
                   className="pp-card rounded-3xl p-6 opacity-75 space-y-3"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase text-slate-500">
+                    <span className="font-mono text-xs font-bold uppercase text-slate-500 dark:text-slate-400">
                       {lvl.cefrGroup}
                     </span>
-                    <span className="rounded-full bg-amber-100 text-amber-800 px-3 py-0.5 text-xs font-bold">
+                    <span className="rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-800 dark:text-amber-300 px-3 py-0.5 text-xs font-bold">
                       Coming Soon
                     </span>
                   </div>
                   <h3 className="font-display font-bold text-xl">{lvl.label}</h3>
-                  <p className="text-sm text-slate-600 dark:text-zinc-400">{lvl.summary}</p>
+                  <p className="text-sm text-slate-600 dark:text-slate-400">{lvl.summary}</p>
                 </div>
               ) : (
                 <Link
                   key={lvl.slug}
                   href={`/${provider}/${lvl.slug}`}
-                  className="pp-card rounded-3xl p-6 flex flex-col justify-between gap-4 hover:-translate-y-1 transition-transform"
+                  className="pp-card rounded-3xl p-6 flex flex-col justify-between gap-4 hover:-translate-y-1 hover:border-emerald-500/50 transition-all"
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase text-blue-600">
+                      <span className="font-mono text-xs font-bold uppercase text-emerald-700 dark:text-emerald-400">
                         {lvl.cefrGroup}
                       </span>
-                      <span className="rounded-full bg-slate-100 dark:bg-zinc-800 px-3 py-0.5 text-xs font-bold">
+                      <span className="rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-3 py-0.5 text-xs font-bold">
                         {lvl.questionCount} Qs
                       </span>
                     </div>
                     <h3 className="font-display font-bold text-xl">{lvl.label}</h3>
-                    <p className="text-sm text-slate-600 dark:text-zinc-400">{lvl.summary}</p>
+                    <p className="text-sm text-slate-600 dark:text-slate-400">{lvl.summary}</p>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
                     Open {lvl.slug.toUpperCase()} Skills <ArrowRight className="h-4 w-4" />
                   </span>
                 </Link>
@@ -261,11 +265,11 @@ export function ProviderLandingView({ provider }: { provider: ProviderSlug }) {
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="pp-card rounded-3xl p-5 space-y-2 hover:border-blue-400"
+              className="pp-card rounded-3xl p-5 space-y-2 hover:border-emerald-500/60 transition-colors"
             >
-              <span className="text-xs font-bold text-blue-600">{post.category}</span>
+              <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">{post.category}</span>
               <h3 className="font-display font-bold text-base">{post.title}</h3>
-              <p className="text-xs text-slate-500">{post.readTime}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{post.readTime}</p>
             </Link>
           ))}
         </div>
@@ -286,20 +290,20 @@ export function LevelOverviewView({
 
   return (
     <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
-      <nav className="text-xs font-medium text-slate-500 flex items-center gap-2">
-        <Link href="/" className="hover:text-blue-600">Home</Link>
+      <nav className="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-2">
+        <Link href="/" className="hover:text-emerald-600 dark:hover:text-emerald-400">Home</Link>
         <span>/</span>
-        <Link href={`/${provider}`} className="hover:text-blue-600">{meta.shortName}</Link>
+        <Link href={`/${provider}`} className="hover:text-emerald-600 dark:hover:text-emerald-400">{meta.shortName}</Link>
         <span>/</span>
-        <span className="text-slate-900 dark:text-zinc-100 font-semibold">{level.toUpperCase()}</span>
+        <span className="text-slate-900 dark:text-slate-100 font-semibold">{level.toUpperCase()}</span>
       </nav>
 
       <div className="pp-card rounded-[2rem] p-8 space-y-3">
-        <span className="rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-600 px-3 py-1 text-xs font-extrabold uppercase">
+        <span className="inline-block rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 dark:text-emerald-300 px-3 py-1 font-mono text-xs font-extrabold uppercase">
           {meta.shortName} · {level.toUpperCase()}
         </span>
         <h1 className="text-3xl md:text-4xl font-extrabold">{lvlMeta.label}</h1>
-        <p className="text-slate-600 dark:text-zinc-400 max-w-2xl">{lvlMeta.summary}</p>
+        <p className="text-slate-600 dark:text-slate-400 max-w-2xl">{lvlMeta.summary}</p>
       </div>
 
       {/* 4 Skill Cards */}
@@ -308,19 +312,19 @@ export function LevelOverviewView({
           <Link
             key={s.slug}
             href={`/${provider}/${level}/${s.slug}`}
-            className="pp-card rounded-3xl p-6 space-y-4 hover:-translate-y-1 transition-transform"
+            className="pp-card rounded-3xl p-6 space-y-4 hover:-translate-y-1 hover:border-emerald-500/50 transition-all"
           >
             <div className="flex items-center justify-between">
-              <s.icon className="h-7 w-7 text-blue-600" />
-              <span className="text-xs font-semibold text-slate-500">
+              <s.icon className="h-7 w-7 text-emerald-600 dark:text-emerald-400" />
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                 {s.parts} · {s.qs}
               </span>
             </div>
             <div>
               <h2 className="font-display font-bold text-xl">{s.label}</h2>
-              <p className="text-xs text-slate-500">{s.english}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{s.english}</p>
             </div>
-            <span className="inline-flex items-center gap-1 text-sm font-semibold text-blue-600">
+            <span className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
               Start Practice <ArrowRight className="h-4 w-4" />
             </span>
           </Link>
@@ -330,20 +334,20 @@ export function LevelOverviewView({
       {/* Exam Structure Card */}
       <div className="pp-card rounded-3xl p-7 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
         <div>
-          <p className="text-xs font-bold uppercase text-slate-400">Receptive & Written</p>
+          <p className="text-xs font-bold uppercase text-slate-500 dark:text-slate-400">Receptive & Written</p>
           <p className="font-bold text-lg mt-1">{lvlMeta.writtenMinutes} Minutes</p>
-          <p className="text-slate-600 dark:text-zinc-400">Lesen, Hören & Schreiben</p>
+          <p className="text-slate-600 dark:text-slate-400">Lesen, Hören & Schreiben</p>
         </div>
         <div>
-          <p className="text-xs font-bold uppercase text-slate-400">Productive Oral</p>
+          <p className="text-xs font-bold uppercase text-slate-500 dark:text-slate-400">Productive Oral</p>
           <p className="font-bold text-lg mt-1">{lvlMeta.oralMinutes} Minutes</p>
-          <p className="text-slate-600 dark:text-zinc-400">Sprechen (paired or individual)</p>
+          <p className="text-slate-600 dark:text-slate-400">Sprechen (paired or individual)</p>
         </div>
         <div>
-          <p className="text-xs font-bold uppercase text-slate-400">Pass Criterion</p>
+          <p className="text-xs font-bold uppercase text-slate-500 dark:text-slate-400">Pass Criterion</p>
           <p className="font-bold text-lg mt-1">{lvlMeta.passRule}</p>
-          <a href={`/${provider}/${level}/lesen#${provider}-${level}-lesen-beispiel`} className="text-xs font-semibold text-blue-600 hover:underline mt-1 inline-block">
-            Try free #beispiel sample →
+          <a href={`/${provider}/${level}/lesen#${provider}-${level}-lesen-beispiel`} className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline mt-1 inline-block">
+            Try free interactive sample →
           </a>
         </div>
       </div>
@@ -395,14 +399,14 @@ export function SkillSectionView({
       {/* Header + Sections quick switcher */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1">
-          <nav className="text-xs font-medium text-slate-500 flex items-center gap-2">
-            <Link href="/" className="hover:text-blue-600">Home</Link>
+          <nav className="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-2">
+            <Link href="/" className="hover:text-emerald-600 dark:hover:text-emerald-400">Home</Link>
             <span>/</span>
-            <Link href={`/${provider}`} className="hover:text-blue-600">
+            <Link href={`/${provider}`} className="hover:text-emerald-600 dark:hover:text-emerald-400">
               {PROVIDERS[provider].shortName}
             </Link>
             <span>/</span>
-            <span className="text-slate-900 dark:text-zinc-100 font-semibold">
+            <span className="text-slate-900 dark:text-slate-100 font-semibold">
               {level.toUpperCase()} {section.label}
             </span>
           </nav>
@@ -412,7 +416,7 @@ export function SkillSectionView({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-bold uppercase text-slate-400 mr-1">
+          <span className="text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mr-1">
             Sections:
           </span>
           {(["lesen", "hoeren", "schreiben", "sprechen"] as SkillSlug[]).map((sk) => (
@@ -421,8 +425,8 @@ export function SkillSectionView({
               href={`${basePath}/${sk}`}
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold capitalize transition-colors ${
                 sk === skill
-                  ? "bg-blue-600 text-white"
-                  : "border border-slate-200 dark:border-zinc-700 hover:bg-slate-100 dark:hover:bg-zinc-800"
+                  ? "bg-emerald-500 text-slate-950"
+                  : "border border-slate-300 dark:border-slate-700 hover:border-emerald-500/50"
               }`}
             >
               {sk === "hoeren" ? "Hören" : sk}
@@ -435,18 +439,18 @@ export function SkillSectionView({
       <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-8 items-start">
         <div className="pp-card rounded-[2rem] p-7 space-y-5">
           <div className="flex items-center gap-3">
-            <div className="h-12 w-12 rounded-2xl bg-blue-100 dark:bg-blue-950 flex items-center justify-center text-2xl">
-              🐻
+            <div className="h-12 w-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center">
+              <Compass className="h-6 w-6 text-emerald-700 dark:text-emerald-400" />
             </div>
             <div>
               <h2 className="font-display font-bold text-xl">About the Section</h2>
-              <p className="text-xs text-slate-500">{section.englishLabel}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{section.englishLabel}</p>
             </div>
           </div>
-          <p className="text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">
+          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
             {section.summary}
           </p>
-          <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 px-4 py-1.5 text-xs font-bold">
+          <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 px-4 py-1.5 text-xs font-bold">
             <Clock className="h-3.5 w-3.5" />
             <span>Total duration: ~{section.totalDurationMinutes} min</span>
           </div>
@@ -455,14 +459,14 @@ export function SkillSectionView({
             {section.parts.map((part) => (
               <li
                 key={part.slug}
-                className="rounded-2xl bg-slate-50 dark:bg-zinc-900 p-4 border border-slate-200 dark:border-zinc-800 space-y-2"
+                className="rounded-2xl bg-slate-50 dark:bg-[#060913]/85 p-4 border border-slate-200 dark:border-slate-800 space-y-2"
               >
                 <p className="font-bold text-sm">{part.title}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {part.taskTypes.map((tt) => (
                     <span
                       key={tt}
-                      className="rounded-full bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 px-2.5 py-0.5 text-[11px] font-medium"
+                      className="rounded-full bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-700 px-2.5 py-0.5 text-[11px] font-medium"
                     >
                       {tt}
                     </span>
@@ -487,17 +491,17 @@ export function SkillSectionView({
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <h3 className="font-display font-bold text-lg">{part.title}</h3>
-                    <p className="text-xs text-slate-500">{part.subtitle}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">{part.subtitle}</p>
                   </div>
                   <Link
                     href={`${basePath}/${skill}/${part.slug}`}
-                    className="rounded-full bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 text-xs font-semibold shrink-0"
+                    className="rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-5 py-2 text-xs font-bold shrink-0 transition-colors"
                   >
                     Start
                   </Link>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600 dark:text-zinc-400">
+                <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600 dark:text-slate-400">
                   <span className="inline-flex items-center gap-1">
                     <span className="h-2 w-2 rounded-full bg-emerald-500" />
                     {st.correct} Correct
@@ -511,13 +515,13 @@ export function SkillSectionView({
                 </div>
 
                 <div className="space-y-1">
-                  <div className="flex justify-between text-[11px] font-semibold text-slate-500">
+                  <div className="flex justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                     <span>Completion</span>
                     <span>{completion}%</span>
                   </div>
-                  <div className="h-2 rounded-full bg-slate-200 dark:bg-zinc-800 overflow-hidden">
+                  <div className="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-blue-600 transition-all"
+                      className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500 transition-all"
                       style={{ width: `${completion}%` }}
                     />
                   </div>
@@ -528,7 +532,7 @@ export function SkillSectionView({
         </div>
       </div>
 
-      {/* Free #beispiel Section (No Sign-Up Needed) */}
+      {/* Free Sample Section (No Sign-Up Needed) */}
       <FreeBeispielBlock
         anchorId={section.beispielAnchor}
         provider={provider}
@@ -540,17 +544,17 @@ export function SkillSectionView({
       {/* FAQs */}
       <div className="pp-card rounded-[2rem] p-7 space-y-4">
         <h2 className="font-display font-bold text-xl">Frequently Asked Questions</h2>
-        <div className="divide-y divide-slate-200 dark:divide-zinc-800">
+        <div className="divide-y divide-slate-200 dark:divide-slate-800">
           {section.faqs.map((faq, idx) => (
             <details key={idx} className="py-3 group">
               <summary className="cursor-pointer font-semibold text-sm flex items-center justify-between">
                 <span>
-                  <span className="text-blue-600 mr-2">0{idx + 1}</span>
+                  <span className="font-mono text-emerald-700 dark:text-emerald-400 mr-2">0{idx + 1}</span>
                   {faq.q}
                 </span>
                 <ChevronDown className="h-4 w-4 text-slate-400" />
               </summary>
-              <p className="text-sm text-slate-600 dark:text-zinc-400 mt-2 pl-6">
+              <p className="text-sm text-slate-600 dark:text-slate-400 mt-2 pl-6">
                 {faq.a}
               </p>
             </details>
@@ -584,11 +588,11 @@ function FreeBeispielBlock({
   return (
     <section
       id={anchorId}
-      className="pp-card rounded-[2rem] p-7 md:p-9 space-y-6 border-2 border-blue-200 dark:border-blue-900"
+      className="pp-card rounded-[2rem] p-7 md:p-9 space-y-6 border-2 border-emerald-500/35"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span className="rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 px-3 py-1 text-xs font-bold">
+          <span className="rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 dark:text-emerald-300 px-3 py-1 font-mono text-xs font-bold">
             FREE SAMPLE · NO SIGN-UP NEEDED
           </span>
           <h2 className="font-display font-bold text-2xl mt-2">
@@ -601,8 +605,8 @@ function FreeBeispielBlock({
       {(skill === "lesen" || skill === "hoeren") && firstTeil.objectiveQuestions?.[0] && (
         <div className="space-y-4">
           {firstTeil.objectiveQuestions[0].passage && (
-            <div className="rounded-2xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-5 text-sm leading-relaxed">
-              <p className="font-bold text-xs uppercase text-blue-600 mb-1">
+            <div className="rounded-2xl bg-slate-50 dark:bg-[#060913]/85 border border-slate-200 dark:border-slate-800 p-5 text-sm leading-relaxed whitespace-pre-line">
+              <p className="font-mono font-bold text-xs uppercase text-emerald-700 dark:text-emerald-400 mb-1.5">
                 {firstTeil.objectiveQuestions[0].passageTitle}
               </p>
               <p>{firstTeil.objectiveQuestions[0].passage}</p>
@@ -618,13 +622,13 @@ function FreeBeispielBlock({
               <button
                 type="button"
                 onClick={() => setShowTranscript((s) => !s)}
-                className="text-xs font-semibold text-blue-600 hover:underline inline-flex items-center gap-1"
+                className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center gap-1"
               >
                 <FileText className="h-3.5 w-3.5" />
                 <span>{showTranscript ? "Hide transcript" : "Show transcript"}</span>
               </button>
               {showTranscript && (
-                <div className="rounded-2xl bg-slate-50 dark:bg-zinc-900 p-4 text-sm space-y-1 border border-slate-200 dark:border-zinc-800">
+                <div className="rounded-2xl bg-slate-50 dark:bg-[#060913]/85 p-4 text-sm space-y-1 border border-slate-200 dark:border-slate-800">
                   {firstTeil.objectiveQuestions[0].audioScript.map((line, i) => (
                     <p key={i}>
                       <strong>{line.speaker}:</strong> {line.line}
@@ -647,8 +651,8 @@ function FreeBeispielBlock({
                 onClick={() => setSelected(idx)}
                 className={`p-3.5 rounded-2xl border text-left text-sm font-semibold transition-colors ${
                   selected === idx
-                    ? "border-blue-600 bg-blue-50 dark:bg-blue-950/40"
-                    : "border-slate-200 dark:border-zinc-700"
+                    ? "border-emerald-500 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300"
+                    : "border-slate-200 dark:border-slate-700"
                 }`}
               >
                 {String.fromCharCode(97 + idx)}) {opt}
@@ -659,14 +663,14 @@ function FreeBeispielBlock({
           <button
             type="button"
             onClick={() => setRevealed((r) => !r)}
-            className="rounded-full bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 text-xs font-semibold"
+            className="rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-6 py-2 text-xs font-bold transition-colors"
           >
             {revealed ? "Hide answer and explanation" : "Show answer and explanation"}
           </button>
 
           {revealed && (
-            <div className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 p-4 text-sm space-y-1">
-              <p className="font-bold text-emerald-700 dark:text-emerald-300">
+            <div className="rounded-2xl bg-emerald-500/12 border border-emerald-500/35 p-4 text-sm space-y-1">
+              <p className="font-bold text-emerald-800 dark:text-emerald-300">
                 Answer: {firstTeil.objectiveQuestions[0].options[firstTeil.objectiveQuestions[0].correctIndex]}
               </p>
               <p>{firstTeil.objectiveQuestions[0].explanation}</p>
@@ -678,7 +682,7 @@ function FreeBeispielBlock({
       {/* Schreiben */}
       {skill === "schreiben" && firstTeil.writingTask && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 p-5 space-y-3">
+          <div className="rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 p-5 space-y-3">
             <span className="text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">
               SCHREIBAUFGABE
             </span>
@@ -701,25 +705,25 @@ function FreeBeispielBlock({
               value={draftText}
               onChange={(e) => setDraftText(e.target.value)}
               placeholder="Write your German response here..."
-              className="w-full rounded-2xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-4 text-sm"
+              className="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] p-4 text-sm"
             />
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs text-slate-500">
+              <span className="text-xs text-slate-500 dark:text-slate-400">
                 For self-practice. Your text is not saved or graded here.
               </span>
               <button
                 type="button"
                 onClick={() => setShowModel((m) => !m)}
-                className="rounded-full bg-blue-600 text-white px-5 py-2 text-xs font-semibold"
+                className="rounded-full bg-emerald-500 text-slate-950 px-5 py-2 text-xs font-bold"
               >
                 {showModel ? "Hide model answer" : "Show model answer"}
               </button>
             </div>
             {showModel && (
-              <div className="rounded-2xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-4 text-sm space-y-2 whitespace-pre-line">
+              <div className="rounded-2xl bg-slate-50 dark:bg-[#060913]/85 border border-slate-200 dark:border-slate-800 p-4 text-sm space-y-2 whitespace-pre-line">
                 <p className="font-bold text-emerald-700 dark:text-emerald-300">Musterlösung:</p>
                 <p>{firstTeil.writingTask.modelAnswer}</p>
-                <p className="text-xs text-slate-600 dark:text-zinc-400">
+                <p className="text-xs text-slate-600 dark:text-slate-400">
                   <strong>Warum passt die Antwort?</strong> {firstTeil.writingTask.whyItFits}
                 </p>
                 <p className="text-xs text-amber-700 dark:text-amber-300">
@@ -734,8 +738,8 @@ function FreeBeispielBlock({
       {/* Sprechen */}
       {skill === "sprechen" && firstTeil.speakingTask && (
         <div className="space-y-4">
-          <div className="rounded-2xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-5 space-y-2">
-            <span className="text-xs font-bold uppercase text-blue-600">SPRECHAUFGABE</span>
+          <div className="rounded-2xl bg-slate-50 dark:bg-[#060913]/85 border border-slate-200 dark:border-slate-800 p-5 space-y-2">
+            <span className="font-mono text-xs font-bold uppercase text-emerald-700 dark:text-emerald-400">SPRECHAUFGABE</span>
             <h3 className="font-bold text-lg">{firstTeil.speakingTask.title}</h3>
             <p className="text-sm">{firstTeil.speakingTask.scenario}</p>
             <ul className="list-disc pl-5 text-sm space-y-1 pt-1">
@@ -747,18 +751,18 @@ function FreeBeispielBlock({
           <button
             type="button"
             onClick={() => setShowDialogue((d) => !d)}
-            className="rounded-full bg-blue-600 text-white px-5 py-2 text-xs font-semibold"
+            className="rounded-full bg-emerald-500 text-slate-950 px-5 py-2 text-xs font-bold"
           >
             {showDialogue ? "Hide sample dialogue and tips" : "Show sample dialogue and tips"}
           </button>
           {showDialogue && (
-            <div className="rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 p-5 space-y-3 text-sm">
+            <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-5 space-y-3 text-sm">
               {firstTeil.speakingTask.sampleDialogue.map((turn, idx) => (
                 <p key={idx}>
                   <strong>{turn.speaker}:</strong> {turn.line}
                 </p>
               ))}
-              <p className="text-xs text-slate-700 dark:text-zinc-300 pt-2">
+              <p className="text-xs text-slate-700 dark:text-slate-300 pt-2">
                 <strong>Warum funktioniert der Dialog?</strong> {firstTeil.speakingTask.whyItWorks}
               </p>
               <p className="text-xs text-amber-700 dark:text-amber-300">
@@ -786,7 +790,10 @@ export function TeilRunnerView({
   basePath: string;
 }) {
   const section = getSkillSection(provider, level, skill);
-  const teil = section.parts.find((p) => p.slug === teilSlug) ?? section.parts[0];
+  const normSlug = teilSlug.replace(/-/g, "");
+  const teil =
+    section.parts.find((p) => p.slug.replace(/-/g, "") === normSlug) ??
+    section.parts[0];
   const { user } = useAuth();
   const { openChat } = useChatDrawer();
   const grammarHighlight = useGenderCaseHighlighter(false);
@@ -853,11 +860,11 @@ export function TeilRunnerView({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href={`${basePath}/${skill}`}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
         >
           <ArrowLeft className="h-4 w-4" /> Back to {section.label} Sections
         </Link>
-        <span className="rounded-full bg-slate-100 dark:bg-zinc-800 px-3 py-1 text-xs font-bold uppercase">
+        <span className="rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-3 py-1 font-mono text-xs font-bold uppercase">
           {PROVIDERS[provider].shortName} · {level.toUpperCase()} · {teil.slug.toUpperCase()}
         </span>
       </div>
@@ -866,7 +873,7 @@ export function TeilRunnerView({
         <h1 className="font-display font-extrabold text-2xl md:text-3xl">
           {teil.title}
         </h1>
-        <p className="text-sm text-slate-600 dark:text-zinc-400">{teil.subtitle}</p>
+        <p className="text-sm text-slate-600 dark:text-slate-400">{teil.subtitle}</p>
       </div>
 
       {/* Objective Questions */}
@@ -878,9 +885,9 @@ export function TeilRunnerView({
             const isCorrect = picked === q.correctIndex;
 
             return (
-              <div key={q.id} className="pp-card rounded-3xl p-6 space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold uppercase text-blue-600">
+              <div key={q.id} className="pp-card rounded-3xl p-6 sm:p-7 space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-extrabold uppercase text-emerald-700 dark:text-emerald-400">
                     Question {idx + 1} · {q.type.replace("_", " ")}
                   </span>
                   <button
@@ -891,21 +898,21 @@ export function TeilRunnerView({
                         `${PROVIDERS[provider].shortName} ${level.toUpperCase()} ${skill}`
                       )
                     }
-                    className="text-xs font-semibold text-indigo-600 hover:underline inline-flex items-center gap-1"
+                    className="text-xs font-semibold text-cyan-700 dark:text-cyan-400 hover:underline inline-flex items-center gap-1"
                   >
                     <Sparkles className="h-3.5 w-3.5" /> Ask Frau Weber
                   </button>
                 </div>
 
                 {q.passage && (
-                  <div className="space-y-2">
+                  <div className="space-y-2.5">
                     <GenderCaseToggle
                       enabled={grammarHighlight.enabled}
                       onToggle={grammarHighlight.toggle}
                     />
-                    <div className="rounded-2xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-4 text-sm whitespace-pre-line leading-relaxed">
+                    <div className="rounded-2xl bg-slate-50 dark:bg-[#060913]/85 border border-slate-200 dark:border-slate-800 p-5 text-sm sm:text-base whitespace-pre-line leading-relaxed">
                       {q.passageTitle && (
-                        <p className="font-bold text-xs uppercase text-slate-500 mb-1">
+                        <p className="font-mono font-bold text-xs uppercase text-cyan-700 dark:text-cyan-400 mb-2">
                           {q.passageTitle}
                         </p>
                       )}
@@ -925,12 +932,12 @@ export function TeilRunnerView({
                           [q.id]: !prev[q.id],
                         }))
                       }
-                      className="text-xs font-semibold text-blue-600 hover:underline"
+                      className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
                     >
                       {transcriptOpen[q.id] ? "Hide transcript" : "Show transcript"}
                     </button>
                     {transcriptOpen[q.id] && (
-                      <div className="rounded-2xl bg-slate-50 dark:bg-zinc-900 p-4 text-sm space-y-1">
+                      <div className="rounded-2xl bg-slate-50 dark:bg-[#060913]/85 border border-slate-200 dark:border-slate-800 p-4 text-sm space-y-1">
                         {q.audioScript.map((line, li) => (
                           <p key={li}>
                             <strong>{line.speaker}:</strong> {line.line}
@@ -945,15 +952,15 @@ export function TeilRunnerView({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {q.options.map((opt, oi) => {
-                    let cls = "border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800";
+                    let cls = "border-slate-200 dark:border-slate-700 hover:border-emerald-500/50";
                     if (isChecked) {
                       if (oi === q.correctIndex) {
-                        cls = "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700";
+                        cls = "border-emerald-500 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300";
                       } else if (picked === oi) {
-                        cls = "border-rose-500 bg-rose-50 dark:bg-rose-950/30 text-rose-700";
+                        cls = "border-rose-500 bg-rose-500/15 text-rose-800 dark:text-rose-300";
                       }
                     } else if (picked === oi) {
-                      cls = "border-blue-600 bg-blue-50 dark:bg-blue-950/40";
+                      cls = "border-emerald-500 bg-emerald-500/15 text-emerald-800 dark:text-emerald-300";
                     }
 
                     return (
@@ -977,30 +984,30 @@ export function TeilRunnerView({
                     type="button"
                     disabled={picked === undefined}
                     onClick={() => checkObjectiveQuestion(q.id, q.correctIndex)}
-                    className="rounded-full bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 text-xs font-semibold disabled:opacity-50"
+                    className="rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-5 py-2 text-xs font-bold disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-slate-800 dark:disabled:text-slate-400 transition-colors"
                   >
                     Check Answer
                   </button>
                 ) : (
-                  <div className="rounded-2xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-4 text-sm space-y-1.5">
+                  <div className="rounded-2xl bg-slate-50 dark:bg-[#060913]/85 border border-slate-200 dark:border-slate-800 p-4 text-sm space-y-1.5">
                     <p className="font-bold inline-flex items-center gap-1.5">
                       {isCorrect ? (
                         <>
                           <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-                          <span className="text-emerald-600">Correct!</span>
+                          <span className="text-emerald-700 dark:text-emerald-400">Correct!</span>
                         </>
                       ) : (
                         <>
                           <XCircle className="h-4 w-4 text-rose-500" />
-                          <span className="text-rose-600">
+                          <span className="text-rose-700 dark:text-rose-400">
                             Incorrect — Correct option: {String.fromCharCode(65 + q.correctIndex)}
                           </span>
                         </>
                       )}
                     </p>
-                    <p className="text-slate-600 dark:text-zinc-300">{q.explanation}</p>
+                    <p className="text-slate-600 dark:text-slate-300">{q.explanation}</p>
                     {q.trapNote && (
-                      <p className="text-xs text-amber-600 font-medium">
+                      <p className="text-xs text-amber-700 dark:text-amber-300 font-medium">
                         Exam trap: {q.trapNote}
                       </p>
                     )}
@@ -1014,7 +1021,7 @@ export function TeilRunnerView({
                           return copy;
                         });
                       }}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-800 pt-1"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-emerald-700 dark:hover:text-emerald-400 pt-1"
                     >
                       <RotateCcw className="h-3 w-3" /> Retry question
                     </button>
@@ -1029,7 +1036,7 @@ export function TeilRunnerView({
       {/* Writing Runner */}
       {teil.writingTask && (
         <div className="pp-card rounded-3xl p-7 space-y-5">
-          <div className="rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 p-5 space-y-2">
+          <div className="rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 p-5 space-y-2">
             <h2 className="font-bold text-lg">{teil.writingTask.title}</h2>
             <p className="text-sm">{teil.writingTask.scenario}</p>
             <ul className="list-disc pl-5 text-sm space-y-1">
@@ -1049,18 +1056,18 @@ export function TeilRunnerView({
             value={writingText}
             onChange={(e) => setWritingText(e.target.value)}
             placeholder="Write your full German response here..."
-            className="w-full rounded-2xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-4 text-sm"
+            className="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] p-4 text-sm"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-slate-500 dark:text-slate-400">
               Word count: {writingText.trim() ? writingText.trim().split(/\s+/).length : 0}
             </span>
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => setShowModelAnswer((s) => !s)}
-                className="rounded-full border border-slate-300 dark:border-zinc-700 px-5 py-2 text-xs font-semibold"
+                className="rounded-full border border-slate-300 dark:border-slate-700 px-5 py-2 text-xs font-semibold"
               >
                 {showModelAnswer ? "Hide Model Answer" : "Show Model Answer"}
               </button>
@@ -1068,7 +1075,7 @@ export function TeilRunnerView({
                 type="button"
                 disabled={evaluating || writingText.trim().length < 5}
                 onClick={evaluateWriting}
-                className="rounded-full bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-50"
+                className="rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-6 py-2 text-xs font-bold inline-flex items-center gap-1.5 disabled:opacity-50 transition-colors"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>{evaluating ? "Evaluating..." : "Evaluate with Frau Weber"}</span>
@@ -1077,36 +1084,36 @@ export function TeilRunnerView({
           </div>
 
           {evalResult && (
-            <div className="rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 p-5 space-y-4">
+            <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/35 p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-bold text-lg">
                   Frau Weber Rubric Score: {evalResult.overallScore} / {evalResult.maxScore}
                 </h3>
-                <span className="rounded-full bg-indigo-600 text-white px-3 py-0.5 text-xs font-bold">
+                <span className="rounded-full bg-emerald-500 text-slate-950 px-3 py-0.5 text-xs font-bold">
                   Est. Level: {evalResult.cefrEstimate}
                 </span>
               </div>
               <p className="text-sm">{evalResult.summary}</p>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
                 {Object.entries(evalResult.criteria).map(([key, c]) => (
-                  <div key={key} className="rounded-xl bg-white dark:bg-zinc-900 p-3 border border-slate-200 dark:border-zinc-800">
+                  <div key={key} className="rounded-xl bg-white dark:bg-[#060913] p-3 border border-slate-200 dark:border-slate-800">
                     <p className="font-bold capitalize">{key}</p>
-                    <p className="text-indigo-600 font-extrabold text-base">
+                    <p className="font-mono text-emerald-700 dark:text-emerald-400 font-extrabold text-base">
                       {c.score}/{c.max}
                     </p>
-                    <p className="text-slate-500 mt-1">{c.note}</p>
+                    <p className="text-slate-500 dark:text-slate-400 mt-1">{c.note}</p>
                   </div>
                 ))}
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                 <div>
-                  <p className="font-bold text-emerald-700 mb-1">Strengths</p>
+                  <p className="font-bold text-emerald-700 dark:text-emerald-400 mb-1">Strengths</p>
                   <ul className="list-disc pl-4 space-y-1">
                     {evalResult.strengths.map((s, i) => <li key={i}>{s}</li>)}
                   </ul>
                 </div>
                 <div>
-                  <p className="font-bold text-amber-700 mb-1">Next Improvements</p>
+                  <p className="font-bold text-amber-700 dark:text-amber-300 mb-1">Next Improvements</p>
                   <ul className="list-disc pl-4 space-y-1">
                     {evalResult.improvements.map((s, i) => <li key={i}>{s}</li>)}
                   </ul>
@@ -1116,8 +1123,8 @@ export function TeilRunnerView({
           )}
 
           {showModelAnswer && (
-            <div className="rounded-2xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-5 text-sm space-y-2 whitespace-pre-line">
-              <p className="font-bold text-emerald-700">Musterlösung:</p>
+            <div className="rounded-2xl bg-slate-50 dark:bg-[#060913]/85 border border-slate-200 dark:border-slate-800 p-5 text-sm space-y-2 whitespace-pre-line">
+              <p className="font-bold text-emerald-700 dark:text-emerald-400">Musterlösung:</p>
               <p>{teil.writingTask.modelAnswer}</p>
             </div>
           )}
@@ -1127,7 +1134,7 @@ export function TeilRunnerView({
       {/* Speaking Runner */}
       {teil.speakingTask && (
         <div className="pp-card rounded-3xl p-7 space-y-5">
-          <div className="rounded-2xl bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-5 space-y-2">
+          <div className="rounded-2xl bg-slate-50 dark:bg-[#060913]/85 border border-slate-200 dark:border-slate-800 p-5 space-y-2">
             <h2 className="font-bold text-lg">{teil.speakingTask.title}</h2>
             <p className="text-sm">{teil.speakingTask.scenario}</p>
             <ul className="list-disc pl-5 text-sm space-y-1 pt-1">
@@ -1136,18 +1143,18 @@ export function TeilRunnerView({
           </div>
 
           <div className="space-y-2">
-            <p className="text-xs font-bold uppercase text-indigo-600">Useful Redemittel</p>
+            <p className="font-mono text-xs font-bold uppercase text-cyan-700 dark:text-cyan-400">Useful Redemittel</p>
             <div className="flex flex-wrap gap-2">
               {teil.speakingTask.redemittel.map((r) => (
-                <span key={r} className="rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 px-3 py-1 text-xs font-medium">
+                <span key={r} className="rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-800 dark:text-cyan-300 px-3 py-1 text-xs font-medium">
                   {r}
                 </span>
               ))}
             </div>
           </div>
 
-          <div className="rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 p-5 space-y-2 text-sm">
-            <p className="font-bold text-emerald-700">Sample Dialogue</p>
+          <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-5 space-y-2 text-sm">
+            <p className="font-bold text-emerald-700 dark:text-emerald-400">Sample Dialogue</p>
             {teil.speakingTask.sampleDialogue.map((d, i) => (
               <p key={i}>
                 <strong>{d.speaker}:</strong> {d.line}
@@ -1157,7 +1164,7 @@ export function TeilRunnerView({
 
           <Link
             href="/live-teacher"
-            className="inline-flex items-center gap-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 text-sm font-semibold"
+            className="inline-flex items-center gap-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-6 py-2.5 text-sm font-bold transition-colors"
           >
             <Mic className="h-4 w-4" />
             <span>Practice Live with Frau Weber</span>

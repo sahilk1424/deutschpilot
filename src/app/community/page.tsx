@@ -14,13 +14,13 @@ export default function CommunityPage() {
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 space-y-10">
       <div className="pp-card rounded-[2rem] p-8 md:p-10 space-y-3">
-        <span className="rounded-full bg-emerald-100 text-emerald-800 px-3 py-1 text-xs font-bold uppercase">
+        <span className="inline-block rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 dark:text-emerald-300 px-3 py-1 font-mono text-xs font-bold uppercase">
           FREE SPRACHPARTNER COMMUNITY
         </span>
         <h1 className="text-3xl md:text-4xl font-extrabold">
           Moderated Study & Speaking Partner Groups
         </h1>
-        <p className="text-slate-600 dark:text-zinc-400 max-w-2xl">
+        <p className="text-slate-600 dark:text-slate-400 max-w-2xl">
           Connect with verified learners at your exact CEFR level for daily German voice notes, Sprechen Teil 3 partner rehearsals, and accountability.
         </p>
       </div>
@@ -30,17 +30,17 @@ export default function CommunityPage() {
           <div key={g.level} className="pp-card rounded-3xl p-6 flex flex-col justify-between gap-4">
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="rounded-full bg-blue-600 text-white px-3 py-0.5 text-xs font-bold">
+                <span className="rounded-full bg-emerald-500 text-slate-950 px-3 py-0.5 font-mono text-xs font-bold">
                   {g.level}
                 </span>
                 <Users className="h-4 w-4 text-slate-400" />
               </div>
               <h2 className="font-display font-bold text-lg">{g.title}</h2>
-              <p className="text-xs text-slate-600 dark:text-zinc-400">{g.focus}</p>
+              <p className="text-xs text-slate-600 dark:text-slate-400">{g.focus}</p>
             </div>
             <Link
               href="/auth/signup"
-              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-blue-600 text-blue-600 py-2 text-xs font-bold hover:bg-blue-50"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-emerald-500/50 text-emerald-700 dark:text-emerald-400 py-2 text-xs font-bold hover:bg-emerald-500/15 transition-colors"
             >
               <ShieldCheck className="h-3.5 w-3.5" /> Join Free Community
             </Link>

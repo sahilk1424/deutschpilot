@@ -6,14 +6,14 @@ export default function MockTestHubPage() {
   return (
     <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
       <div className="pp-card rounded-[2rem] p-8 md:p-10 space-y-3">
-        <span className="rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-600 px-3.5 py-1 text-xs font-extrabold uppercase">
-          135+ TIMED MOCK EXAMS
+        <span className="inline-block rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 dark:text-emerald-300 px-3.5 py-1 font-mono text-xs font-extrabold uppercase">
+          135+ TIMED MOCK EXAMS · 100% FREE
         </span>
         <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight">
           Full-Length German Mock Tests (A1–C1)
         </h1>
-        <p className="text-slate-600 dark:text-zinc-300 max-w-3xl">
-          Simulate Goethe and TELC exam conditions with a live countdown clock across Lesen, Hören, Schreiben, and Sprechen, followed by an instant 100-point diagnostic report.
+        <p className="text-slate-600 dark:text-slate-300 max-w-3xl">
+          Simulate Goethe and TELC exam conditions with a live countdown clock across full multi-part Lesen, Hören, Schreiben, and Sprechen, followed by an instant 100-point diagnostic report.
         </p>
       </div>
 
@@ -23,22 +23,22 @@ export default function MockTestHubPage() {
           <Link
             key={lvl}
             href={`/mock-test/${lvl}`}
-            className="pp-card rounded-3xl p-6 flex flex-col justify-between gap-4 hover:-translate-y-1 transition-transform"
+            className="pp-card rounded-3xl p-6 flex flex-col justify-between gap-4 hover:-translate-y-1 hover:border-emerald-500/50 transition-all"
           >
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-2xl font-extrabold text-blue-600 uppercase">
+                <span className="text-2xl font-display font-extrabold text-emerald-700 dark:text-emerald-400 uppercase">
                   {lvl}
                 </span>
-                <span className="rounded-full bg-slate-100 dark:bg-zinc-800 px-3 py-0.5 text-xs font-bold">
+                <span className="rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-3 py-0.5 text-xs font-bold">
                   {info.total} Tests
                 </span>
               </div>
-              <p className="text-xs text-slate-600 dark:text-zinc-400">
+              <p className="text-xs text-slate-600 dark:text-slate-400">
                 {info.desc}
               </p>
             </div>
-            <span className="inline-flex items-center gap-1 text-sm font-semibold text-blue-600">
+            <span className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
               Open {lvl.toUpperCase()} Tests <ArrowRight className="h-4 w-4" />
             </span>
           </Link>
@@ -56,18 +56,18 @@ export default function MockTestHubPage() {
           {
             icon: ShieldCheck,
             title: "Provider-specific structure",
-            desc: "Choose between Goethe modular weights and TELC written/oral combined scoring.",
+            desc: "Choose between Goethe modular weights and TELC written/oral combined scoring with Sprachbausteine.",
           },
           {
             icon: BarChart3,
             title: "Immediate feedback",
-            desc: "View per-skill percentages, pass/fail status, strong areas, and next focus diagnostics.",
+            desc: "View per-skill percentages, pass/fail status, answer review, and next focus diagnostics.",
           },
         ].map((f) => (
           <div key={f.title} className="pp-card rounded-3xl p-6 space-y-2">
-            <f.icon className="h-6 w-6 text-blue-600" />
+            <f.icon className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
             <h2 className="font-display font-bold text-lg">{f.title}</h2>
-            <p className="text-sm text-slate-600 dark:text-zinc-400">{f.desc}</p>
+            <p className="text-sm text-slate-600 dark:text-slate-400">{f.desc}</p>
           </div>
         ))}
       </div>

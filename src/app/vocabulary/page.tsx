@@ -83,25 +83,25 @@ export default function VocabularyHubPage() {
       <div className="pp-card rounded-[2rem] p-7 md:p-9 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span className="rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-600 px-3 py-1 text-xs font-extrabold uppercase">
-              GERMAN VOCABULARY TRAINER
+            <span className="inline-block rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 dark:text-emerald-300 px-3 py-1 font-mono text-xs font-extrabold uppercase">
+              GERMAN VOCABULARY TRAINER · 100% FREE
             </span>
             <h1 className="text-3xl md:text-4xl font-extrabold mt-2">
               CEFR & Exam Vocabulary Hub
             </h1>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-bold">
-            <span className="text-slate-500">Daily goal:</span>
+          <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span className="text-slate-500 dark:text-slate-400">Daily goal:</span>
             {[3, 5, 10, 15].map((g) => (
               <button
                 key={g}
                 type="button"
                 onClick={() => updateGoal(g)}
-                className={`px-3 py-1.5 rounded-full ${
+                className={`px-3 py-1.5 rounded-full transition-colors ${
                   dailyGoal === g
-                    ? "bg-blue-600 text-white"
-                    : "border border-slate-200 dark:border-zinc-700"
+                    ? "bg-emerald-500 text-slate-950"
+                    : "border border-slate-300 dark:border-slate-700"
                 }`}
               >
                 {g} words
@@ -117,7 +117,7 @@ export default function VocabularyHubPage() {
             className={`px-4 py-2 rounded-full text-xs font-bold ${
               tab === "overview"
                 ? "bg-slate-900 dark:bg-white text-white dark:text-slate-950"
-                : "border border-slate-200 dark:border-zinc-700"
+                : "border border-slate-300 dark:border-slate-700"
             }`}
           >
             Overview
@@ -131,16 +131,16 @@ export default function VocabularyHubPage() {
             className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold ${
               tab === "srs"
                 ? "bg-emerald-500 text-slate-950"
-                : "border border-emerald-500/40 text-emerald-500"
+                : "border border-emerald-500/40 text-emerald-700 dark:text-emerald-400"
             }`}
           >
             <BrainCircuit className="h-3.5 w-3.5" /> SRS Due Today ({dueIds.length})
           </button>
           <Link
             href="/vocabulary/games"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold border border-slate-200 dark:border-zinc-700 hover:border-blue-500"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold border border-slate-300 dark:border-slate-700 hover:border-amber-500"
           >
-            <Gamepad2 className="h-3.5 w-3.5 text-blue-600" /> Games (4)
+            <Gamepad2 className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" /> Games (4)
           </Link>
           <button
             type="button"
@@ -148,7 +148,7 @@ export default function VocabularyHubPage() {
             className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold ${
               tab === "lists"
                 ? "bg-slate-900 dark:bg-white text-white dark:text-slate-950"
-                : "border border-slate-200 dark:border-zinc-700"
+                : "border border-slate-300 dark:border-slate-700"
             }`}
           >
             <ListPlus className="h-3.5 w-3.5" /> My word lists
@@ -159,7 +159,7 @@ export default function VocabularyHubPage() {
             className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold ${
               tab === "bookmarks"
                 ? "bg-slate-900 dark:bg-white text-white dark:text-slate-950"
-                : "border border-slate-200 dark:border-zinc-700"
+                : "border border-slate-300 dark:border-slate-700"
             }`}
           >
             <Bookmark className="h-3.5 w-3.5" /> Bookmarks
@@ -167,9 +167,9 @@ export default function VocabularyHubPage() {
         </div>
 
         {!user && (
-          <p className="text-xs text-slate-600 dark:text-zinc-400 bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900 px-4 py-2.5 rounded-2xl">
+          <p className="text-xs text-slate-600 dark:text-slate-300 bg-emerald-500/10 border border-emerald-500/30 px-4 py-2.5 rounded-2xl">
             Guest progress is saved locally in your browser.{" "}
-            <Link href="/auth/signin" className="font-bold text-blue-600 underline">
+            <Link href="/auth/signin" className="font-bold text-emerald-700 dark:text-emerald-400 underline">
               Sign in
             </Link>{" "}
             to sync your mastered words and custom lists across devices.
@@ -187,16 +187,16 @@ export default function VocabularyHubPage() {
                 <Link
                   key={lvl.level}
                   href={`/vocabulary/${lvl.level}`}
-                  className="pp-card rounded-3xl p-5 space-y-2 hover:-translate-y-1 transition-transform"
+                  className="pp-card rounded-3xl p-5 space-y-2 hover:-translate-y-1 hover:border-emerald-500/50 transition-all"
                 >
                   <div className="flex justify-between items-center">
-                    <span className="text-xl font-extrabold text-blue-600">{lvl.label}</span>
-                    <span className="text-xs font-semibold text-slate-500">
+                    <span className="font-display text-xl font-extrabold text-emerald-700 dark:text-emerald-400">{lvl.label}</span>
+                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                       {lvl.words} words
                     </span>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-zinc-400">{lvl.desc}</p>
-                  <p className="text-[11px] font-bold text-slate-500">{lvl.lessons} lessons</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400">{lvl.desc}</p>
+                  <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400">{lvl.lessons} lessons</p>
                 </Link>
               ))}
             </div>
@@ -206,25 +206,25 @@ export default function VocabularyHubPage() {
           <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <Link
               href="/vocabulary/exams/goethe/a1"
-              className="pp-card rounded-3xl p-6 flex items-center justify-between hover:border-blue-500"
+              className="pp-card rounded-3xl p-6 flex items-center justify-between hover:border-emerald-500/60 transition-colors"
             >
               <div>
-                <span className="text-xs font-bold uppercase text-blue-600">Exam Track</span>
+                <span className="font-mono text-xs font-bold uppercase text-emerald-700 dark:text-emerald-400">Exam Track</span>
                 <h3 className="font-display font-bold text-xl">Goethe-Zertifikat Vocabulary</h3>
-                <p className="text-xs text-slate-500">2,374 words · 186 lessons (A1–C1)</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">2,374 words · 186 lessons (A1–C1)</p>
               </div>
-              <BookOpen className="h-8 w-8 text-blue-600" />
+              <BookOpen className="h-8 w-8 text-emerald-600 dark:text-emerald-400" />
             </Link>
             <Link
               href="/vocabulary/exams/telc/b1"
-              className="pp-card rounded-3xl p-6 flex items-center justify-between hover:border-indigo-500"
+              className="pp-card rounded-3xl p-6 flex items-center justify-between hover:border-cyan-500/60 transition-colors"
             >
               <div>
-                <span className="text-xs font-bold uppercase text-indigo-600">Exam Track</span>
+                <span className="font-mono text-xs font-bold uppercase text-cyan-700 dark:text-cyan-400">Exam Track</span>
                 <h3 className="font-display font-bold text-xl">telc Deutsch Vocabulary</h3>
-                <p className="text-xs text-slate-500">2,511 words · 148 lessons (A1–C1)</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">2,511 words · 148 lessons (A1–C1)</p>
               </div>
-              <Sparkles className="h-8 w-8 text-indigo-600" />
+              <Sparkles className="h-8 w-8 text-cyan-600 dark:text-cyan-400" />
             </Link>
           </section>
 
@@ -236,14 +236,14 @@ export default function VocabularyHubPage() {
                 <Link
                   key={deck.id}
                   href={`/vocabulary/deck/${deck.id}`}
-                  className="pp-card rounded-3xl p-6 space-y-3 hover:-translate-y-1 transition-transform"
+                  className="pp-card rounded-3xl p-6 space-y-3 hover:-translate-y-1 hover:border-emerald-500/50 transition-all"
                 >
-                  <span className="rounded-full bg-emerald-500/15 text-emerald-500 px-3 py-0.5 text-[11px] font-bold">
+                  <span className="rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 dark:text-emerald-300 px-3 py-0.5 text-[11px] font-bold">
                     100% Free · {deck.words.length} interactive cards
                   </span>
                   <h3 className="font-display font-bold text-lg">{deck.title}</h3>
-                  <p className="text-xs text-slate-600 dark:text-zinc-400">{deck.subtitle}</p>
-                  <span className="inline-block text-xs font-semibold text-blue-600">
+                  <p className="text-xs text-slate-600 dark:text-slate-400">{deck.subtitle}</p>
+                  <span className="inline-block text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                     Open Review, Flashcards, Spelling, Quiz & Forms →
                   </span>
                 </Link>
@@ -256,7 +256,7 @@ export default function VocabularyHubPage() {
       {tab === "srs" && (
         <div className="pp-card rounded-[2rem] p-8 max-w-2xl mx-auto space-y-6 text-center">
           <div className="flex items-center justify-between text-xs font-mono">
-            <span className="text-emerald-400 font-bold">SPACED REPETITION (SRS)</span>
+            <span className="text-emerald-700 dark:text-emerald-400 font-bold">SPACED REPETITION (SRS)</span>
             <span className="text-slate-500">
               Due: {dueIds.length} · Mastered (≥7d): {srsStats.mastered}/{srsStats.total}
             </span>
@@ -264,7 +264,7 @@ export default function VocabularyHubPage() {
 
           {!dueWord ? (
             <div className="py-8 space-y-2">
-              <p className="text-2xl font-extrabold text-emerald-500">All caught up for today! 🎉</p>
+              <p className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">All caught up for today! 🎉</p>
               <p className="text-sm text-slate-500">
                 Your scheduled words will reappear automatically when their review interval expires.
               </p>
@@ -281,15 +281,15 @@ export default function VocabularyHubPage() {
                   <button
                     type="button"
                     onClick={() => speakGerman(`${dueWord.article ?? ""} ${dueWord.word}`)}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-500"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400"
                   >
                     <Volume2 className="h-3.5 w-3.5" /> Pronounce
                   </button>
                 </div>
                 {srsFlipped && (
                   <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-1.5 text-sm">
-                    <p className="text-lg font-bold text-cyan-400">{dueWord.english}</p>
-                    <p className="text-slate-500">{dueWord.germanDef}</p>
+                    <p className="text-lg font-bold text-cyan-700 dark:text-cyan-400">{dueWord.english}</p>
+                    <p className="text-slate-500 dark:text-slate-400">{dueWord.germanDef}</p>
                     <p className="italic">„{dueWord.exampleDe}“</p>
                   </div>
                 )}
@@ -312,7 +312,7 @@ export default function VocabularyHubPage() {
                       setSrsFlipped(false);
                       setSrsTick((t) => t + 1);
                     }}
-                    className="rounded-full border border-rose-400 text-rose-400 px-5 py-2 text-xs font-bold"
+                    className="rounded-full border border-rose-500 text-rose-700 dark:text-rose-400 px-5 py-2 text-xs font-bold"
                   >
                     Again (1d)
                   </button>
@@ -351,8 +351,8 @@ export default function VocabularyHubPage() {
         <div className="pp-card rounded-3xl p-7 space-y-5 max-w-2xl">
           <h2 className="font-display font-bold text-xl">My Custom Word Lists</h2>
           {!user ? (
-            <p className="text-sm text-slate-600 dark:text-zinc-400">
-              Please <Link href="/auth/signin" className="text-blue-600 font-semibold underline">sign in</Link> to create and sync custom word lists.
+            <p className="text-sm text-slate-600 dark:text-slate-400">
+              Please <Link href="/auth/signin" className="text-emerald-700 dark:text-emerald-400 font-semibold underline">sign in</Link> to create and sync custom word lists.
             </p>
           ) : (
             <>
@@ -362,11 +362,11 @@ export default function VocabularyHubPage() {
                   value={newListName}
                   onChange={(e) => setNewListName(e.target.value)}
                   placeholder="New word list name (e.g. B1 Sprechen Redemittel)"
-                  className="flex-1 rounded-full border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-2 text-sm"
+                  className="flex-1 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] px-4 py-2 text-sm"
                 />
                 <button
                   type="submit"
-                  className="rounded-full bg-blue-600 text-white px-5 py-2 text-xs font-semibold"
+                  className="rounded-full bg-emerald-500 text-slate-950 px-5 py-2 text-xs font-bold"
                 >
                   Create List
                 </button>
@@ -376,7 +376,7 @@ export default function VocabularyHubPage() {
                   <p className="text-xs text-slate-500">No custom lists created yet.</p>
                 ) : (
                   customLists.map((l) => (
-                    <div key={l.id} className="rounded-2xl border border-slate-200 dark:border-zinc-800 p-4 flex justify-between text-sm">
+                    <div key={l.id} className="rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex justify-between text-sm">
                       <span className="font-semibold">{l.name}</span>
                       <span className="text-xs text-slate-500">{l.word_ids.length} words</span>
                     </div>
@@ -391,12 +391,12 @@ export default function VocabularyHubPage() {
       {tab === "bookmarks" && (
         <div className="pp-card rounded-3xl p-7 space-y-4">
           <h2 className="font-display font-bold text-xl">Bookmarked Words</h2>
-          <p className="text-sm text-slate-600 dark:text-zinc-400">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             Tap the bookmark icon on any word card inside a lesson deck to pin difficult words here for rapid review.
           </p>
           <Link
             href="/vocabulary/deck/a1-greetings-politeness"
-            className="inline-block rounded-full bg-blue-600 text-white px-5 py-2 text-xs font-semibold"
+            className="inline-block rounded-full bg-emerald-500 text-slate-950 px-5 py-2 text-xs font-bold"
           >
             Open Sample Deck
           </Link>

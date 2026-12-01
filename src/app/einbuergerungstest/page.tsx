@@ -82,7 +82,7 @@ export default function EinbuergerungstestPage() {
       <div className="pp-card rounded-[2rem] p-7 md:p-9 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-400 px-3 py-1 font-mono text-xs font-bold uppercase">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-800 dark:text-amber-400 px-3 py-1 font-mono text-xs font-bold uppercase">
               <Landmark className="h-3.5 w-3.5" /> EINBÜRGERUNGSTEST & LEBEN IN DEUTSCHLAND
             </span>
             <h1 className="text-3xl md:text-4xl font-extrabold">
@@ -226,7 +226,7 @@ export default function EinbuergerungstestPage() {
                       type="button"
                       disabled={picked === undefined}
                       onClick={() => checkPractice(q.id, q.correctIndex)}
-                      className="rounded-full bg-emerald-500 text-slate-950 px-5 py-2 text-xs font-bold disabled:opacity-40"
+                      className="rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-5 py-2 text-xs font-bold disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-slate-800 dark:disabled:text-slate-400 transition-colors"
                     >
                       Check Answer
                     </button>

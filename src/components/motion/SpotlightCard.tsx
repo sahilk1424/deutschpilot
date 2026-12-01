@@ -7,10 +7,12 @@ import { cn } from "@/lib/utils";
 export function SpotlightCard({
   children,
   className,
+  contentClassName,
   glowColor = "rgba(16, 185, 129, 0.16)",
 }: {
   children: React.ReactNode;
   className?: string;
+  contentClassName?: string;
   glowColor?: string;
 }) {
   const cardRef = useRef<HTMLDivElement | null>(null);
@@ -46,7 +48,7 @@ export function SpotlightCard({
           background: `radial-gradient(380px circle at ${coords.x}px ${coords.y}px, ${glowColor}, transparent 65%)`,
         }}
       />
-      <div className="relative z-10 h-full">{children}</div>
+      <div className={cn("relative z-10 h-full", contentClassName)}>{children}</div>
     </motion.div>
   );
 }

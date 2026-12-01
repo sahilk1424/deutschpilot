@@ -78,29 +78,29 @@ export function AudioPlayer({
   }
 
   return (
-    <div className="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900/90 p-4 space-y-3">
+    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#060913]/90 p-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={togglePlay}
-            className="h-10 w-10 rounded-full bg-blue-600 hover:bg-blue-700 text-white inline-flex items-center justify-center shadow-md transition-colors"
+            className="h-10 w-10 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 inline-flex items-center justify-center shadow-md transition-colors"
             aria-label={playing ? "Pause audio" : "Play audio"}
           >
             {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 ml-0.5" />}
           </button>
           <div>
-            <p className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
+            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
               {title}
             </p>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               {formatSeconds(elapsed)} / {formatSeconds(estimatedDuration)}
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-1.5">
-          <span className="text-[11px] font-semibold text-slate-500 mr-1">
+          <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mr-1">
             Speed
           </span>
           {([0.75, 1, 1.25, 1.5] as const).map((r) => (
@@ -113,8 +113,8 @@ export function AudioPlayer({
               }}
               className={`px-2 py-1 rounded-full text-xs font-semibold transition-colors ${
                 speed === r
-                  ? "bg-blue-600 text-white"
-                  : "bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-slate-600 dark:text-zinc-300"
+                  ? "bg-emerald-500 text-slate-950"
+                  : "bg-white dark:bg-[#0D1322] border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
               }`}
             >
               {r}×
@@ -128,7 +128,7 @@ export function AudioPlayer({
               if (nextMuted) stopGermanSpeech();
             }}
             aria-label={muted ? "Unmute" : "Mute"}
-            className="ml-1 h-8 w-8 rounded-full border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 inline-flex items-center justify-center text-slate-600 dark:text-zinc-300"
+            className="ml-1 h-8 w-8 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1322] inline-flex items-center justify-center text-slate-600 dark:text-slate-300"
           >
             {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
           </button>
@@ -143,7 +143,7 @@ export function AudioPlayer({
         value={elapsed}
         onChange={(e) => setElapsed(Number(e.target.value))}
         aria-label="Audio progress"
-        className="w-full accent-blue-600 cursor-pointer h-1.5"
+        className="w-full accent-emerald-500 cursor-pointer h-1.5"
       />
     </div>
   );

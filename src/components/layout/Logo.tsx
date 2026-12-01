@@ -37,7 +37,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
       {!compact && (
         <span className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
           Prüfungs
-          <span className="bg-gradient-to-r from-emerald-500 via-cyan-400 to-amber-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-amber-600 dark:from-emerald-400 dark:via-cyan-400 dark:to-amber-400 bg-clip-text text-transparent">
             Pilot
           </span>
         </span>

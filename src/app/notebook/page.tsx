@@ -79,10 +79,10 @@ export default function NotebookPage() {
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 space-y-8">
       <div className="pp-card rounded-[2rem] p-8 flex items-center gap-4">
-        <NotebookPen className="h-9 w-9 text-blue-600" />
+        <NotebookPen className="h-9 w-9 text-emerald-600 dark:text-emerald-400" />
         <div>
           <h1 className="text-3xl font-extrabold">My Study Notebook</h1>
-          <p className="text-sm text-slate-600 dark:text-zinc-400">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             Save grammar rules, Redemittel, writing drafts, and Frau Weber explanations.
           </p>
         </div>
@@ -97,12 +97,12 @@ export default function NotebookPage() {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Note title (e.g. Dativ Präpositionen)"
-            className="rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-2 text-sm"
+            className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] px-3.5 py-2 text-sm"
           />
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value as NoteEntry["category"])}
-            className="rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 text-sm"
+            className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] px-3 py-2 text-sm"
           >
             <option value="note">General Note</option>
             <option value="vocabulary">Vocabulary</option>
@@ -116,12 +116,12 @@ export default function NotebookPage() {
           value={content}
           onChange={(e) => setContent(e.target.value)}
           placeholder="Write your note, example sentences, or Redemittel..."
-          className="w-full rounded-xl border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-3.5 text-sm"
+          className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] p-3.5 text-sm"
         />
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 text-white px-5 py-2 text-xs font-semibold"
+          className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-5 py-2 text-xs font-bold"
         >
           <Plus className="h-4 w-4" />
           <span>{saving ? "Saving..." : "Save Note"}</span>
@@ -137,7 +137,7 @@ export default function NotebookPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search notes..."
-            className="w-full rounded-full border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 pl-10 pr-4 py-1.5 text-sm"
+            className="w-full rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] pl-10 pr-4 py-1.5 text-sm"
           />
         </div>
         <div className="flex flex-wrap gap-1.5 text-xs font-bold">
@@ -148,8 +148,8 @@ export default function NotebookPage() {
               onClick={() => setCatFilter(c)}
               className={`px-3 py-1 rounded-full capitalize ${
                 catFilter === c
-                  ? "bg-blue-600 text-white"
-                  : "border border-slate-200 dark:border-zinc-700"
+                  ? "bg-emerald-500 text-slate-950"
+                  : "border border-slate-300 dark:border-slate-700"
               }`}
             >
               {c.replace("_", " ")}
@@ -167,7 +167,7 @@ export default function NotebookPage() {
             <div key={n.id} className="pp-card rounded-3xl p-5 space-y-2">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <span className="text-[10px] font-extrabold uppercase text-blue-600">
+                  <span className="font-mono text-[10px] font-extrabold uppercase text-emerald-700 dark:text-emerald-400">
                     {n.category.replace("_", " ")}
                   </span>
                   <h2 className="font-display font-bold text-lg">{n.title}</h2>
@@ -181,7 +181,7 @@ export default function NotebookPage() {
                   <Trash2 className="h-4 w-4" />
                 </button>
               </div>
-              <p className="text-sm text-slate-600 dark:text-zinc-300 whitespace-pre-line">
+              <p className="text-sm text-slate-600 dark:text-slate-300 whitespace-pre-line">
                 {n.content}
               </p>
             </div>

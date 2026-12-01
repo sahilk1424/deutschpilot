@@ -17,7 +17,7 @@ export function GermanCharToolbar({
           key={ch}
           type="button"
           onClick={() => onInsert(ch)}
-          className="h-8 min-w-8 px-2 rounded-lg border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-blue-50 dark:hover:bg-zinc-800 text-sm font-semibold text-slate-800 dark:text-zinc-100 transition-colors"
+          className="h-8 min-w-8 px-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#060913] hover:border-emerald-500 text-sm font-semibold text-slate-800 dark:text-slate-100 transition-colors"
         >
           {ch}
         </button>

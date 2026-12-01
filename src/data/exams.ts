@@ -231,7 +231,7 @@ export const PROVIDERS: Record<ProviderSlug, ProviderMeta> = {
         label: "ÖSD Zertifikat A1",
         cefrGroup: "Basic User",
         questionCount: 1000,
-        summary: "Includes free #beispiel samples for Lesen, Hören, Schreiben, and Sprechen.",
+        summary: "Includes free interactive samples for Lesen, Hören, Schreiben, and Sprechen.",
         writtenMinutes: 65,
         oralMinutes: 10,
         passRule: "60/100 overall",
@@ -251,7 +251,7 @@ export const PROVIDERS: Record<ProviderSlug, ProviderMeta> = {
         label: "ÖSD Zertifikat B1",
         cefrGroup: "Independent User",
         questionCount: 1549,
-        summary: "Joint modular B1 standard with free interactive #beispiel samples in every skill.",
+        summary: "Joint modular B1 standard with free interactive samples in every skill.",
         writtenMinutes: 165,
         oralMinutes: 15,
         passRule: "60/100 per module",
@@ -355,7 +355,7 @@ export function getSkillSection(
             type: "mcq",
             passageTitle: "Wissenschaft & Arbeitswelt: Vier-Tage-Woche auf dem Prüfstand",
             passage:
-              "Eine großangelegte Pilotstudie in mittelständischen Betrieben zeigt, dass eine Reduktion der Wochenarbeitszeit bei vollem Lohnausgleich nur dann ohne Produktivitätsverlust gelingt, wenn interne Besprechungen konsequent verschlankt und digitale Abläufe standardisiert werden. Unternehmen, die lediglich den Freitag strichen, ohne ihre Prozesse anzupassen, verzeichneten hingegen steigenden Zeitdruck.",
+              "Eine großangelegte Pilotstudie in mehr als sechzig mittelständischen Betrieben zeigt, dass eine Reduktion der Wochenarbeitszeit bei vollem Lohnausgleich nur dann ohne Produktivitätsverlust gelingt, wenn interne Besprechungen konsequent verschlankt, Berichtspflichten gekürzt und digitale Abläufe standardisiert werden.\n\nUnternehmen, die hingegen lediglich den Freitag aus dem Dienstplan strichen, ohne ihre Arbeitsprozesse organisatorisch anzupassen, verzeichneten häufig steigenden Zeitdruck und späte Überstunden an den übrigen vier Werktagen. Positive Effekte auf Krankenstand und Bewerberzahlen stellten sich stabil erst nach einer sechsmonatigen Übergangsphase ein.",
             question: "Welche Schlussfolgerung lässt sich aus der Studie ziehen?",
             options: [
               "Eine Arbeitszeitverkürzung funktioniert nur in Verbindung mit strukturellen Prozessanpassungen.",
@@ -370,9 +370,9 @@ export function getSkillSection(
         : {
             id: `${provider}-${level}-lesen-t4-1`,
             type: "mcq",
-            passageTitle: "Lesermeinung: Öffentlicher Nahverkehr",
+            passageTitle: "Lesermeinung: Öffentlicher Nahverkehr im Berufsalltag",
             passage:
-              "Für Berufspendlerinnen und Pendler ist nicht allein der Ticketpreis entscheidend, sondern vor allem die Verlässlichkeit der Anschlüsse. Wenn ein Bus regelmäßig fünf Minuten zu spät kommt, hilft auch das günstigste Monatsabo wenig.",
+              "Als täglicher Pendler lese ich oft, niedrigere Ticketpreise würden sofort mehr Menschen zum Umstieg vom Auto auf Bus und Bahn bewegen. Aus meiner eigenen Erfahrung am Stadtrand stimmt das nur zum Teil: Für Berufstätige ist nicht allein der Preis entscheidend, sondern vor allem die Verlässlichkeit der Anschlüsse.\n\nWenn mein Zubringerbus regelmäßig fünf Minuten zu spät am Bahnhof ankommt und der Zug ohne Wartezeit abfährt, stehe ich trotz des günstigsten Monatsabos bei Regen zwanzig Minuten länger am Bahnsteig.",
             question: "Was kritisiert der Autor vor allem?",
             options: [
               "Die hohen Preise für Einzelfahrkarten",
@@ -404,34 +404,34 @@ export function getSkillSection(
             {
               id: `${provider}-${level}-lesen-t1-q1`,
               type: "true_false",
-              passageTitle: "Nachricht von Tobias",
+              passageTitle: "Nachricht von Tobias (Alltag & Einkauf)",
               passage:
-                "Hallo Miriam, ich bin heute etwas früher von der Arbeit weggekommen und habe schon eingekauft. Du brauchst also auf dem Heimweg nicht mehr in den Supermarkt zu gehen. Wollen wir um 19:00 Uhr zusammen kochen?",
+                "Hallo Miriam,\n\nich bin heute etwas früher von der Arbeit weggekommen, weil unser Nachmittagstermin schon um 15:30 Uhr beendet war. Auf dem Rückweg bin ich dann direkt am Biomarkt ausgestiegen und habe frisches Gemüse, Nudeln und Käse besorgt.\n\nDu brauchst also nach Feierabend nicht mehr in den Supermarkt zu gehen – ruh dich im Zug lieber ein bisschen aus. Wollen wir um 19:00 Uhr zusammen kochen oder zuerst noch kurz spazieren gehen?",
               question: "Miriam muss nach der Arbeit noch Lebensmittel einkaufen.",
               options: ["Richtig", "Falsch"],
               correctIndex: 1,
               explanation:
-                "Falsch: Tobias writes 'ich habe schon eingekauft. Du brauchst also nicht mehr in den Supermarkt zu gehen.'",
+                "Falsch: Tobias writes 'ich habe ... besorgt. Du brauchst also nicht mehr in den Supermarkt zu gehen.'",
               trapNote: "Watch out for 'nicht mehr ... brauchen' (no longer need to).",
             },
             {
               id: `${provider}-${level}-lesen-t1-q2`,
               type: "true_false",
-              passageTitle: "Aushang im Wohnhaus",
+              passageTitle: "Aushang im Wohnhaus (Hausverwaltung)",
               passage:
-                "Wegen einer planmäßigen Wartung bleibt der Aufzug am Dienstag zwischen 08:30 und 12:00 Uhr außer Betrieb. Ab Mittag steht er wieder normal zur Verfügung.",
+                "Liebe Hausbewohnerinnen und Hausbewohner,\n\nwegen einer planmäßigen Sicherheitsprüfung durch den TÜV bleibt der Personenaufzug im Vorderhaus am kommenden Dienstag zwischen 08:30 und 12:00 Uhr außer Betrieb. Die Techniker tauschen außerdem die Beleuchtung in der Kabine aus.\n\nBitte nutzen Sie während dieser Zeit das Treppenhaus. Ab Mittag steht Ihnen der Aufzug wieder ohne Einschränkung zur Verfügung.",
               question: "Am Dienstagnachmittag um 14:00 Uhr funktioniert der Aufzug wieder.",
               options: ["Richtig", "Falsch"],
               correctIndex: 0,
               explanation:
-                "Richtig: Maintenance ends at 12:00 Uhr ('Ab Mittag wieder normal zur Verfügung').",
+                "Richtig: Maintenance ends at 12:00 Uhr ('Ab Mittag wieder ohne Einschränkung zur Verfügung').",
             },
             {
               id: `${provider}-${level}-lesen-t1-q3`,
               type: "mcq",
               passageTitle: "Kursänderung Volkshochschule",
               passage:
-                "Liebe Teilnehmende, unser Deutschkurs findet am kommenden Mittwoch ausnahmsweise nicht in Raum 204, sondern in Raum 112 im Erdgeschoss statt. Die Uhrzeit (18:00 Uhr) bleibt unverändert.",
+                "Liebe Kursteilnehmende,\n\nin Raum 204 werden in dieser Woche leider neue Beamer installiert, weshalb es dort am Mittwoch ziemlich laut sein wird. Unser Deutschkurs findet daher am kommenden Mittwoch ausnahmsweise in Raum 112 im Erdgeschoss direkt neben der Cafeteria statt.\n\nDie gewohnte Uhrzeit (18:00 bis 19:30 Uhr) sowie Ihr Lehrmaterial bleiben völlig unverändert.",
               question: "Was ändert sich am Mittwoch?",
               options: [
                 "Der Kurs beginnt später als sonst.",
@@ -440,26 +440,26 @@ export function getSkillSection(
               ],
               correctIndex: 1,
               explanation:
-                "Only the room changes (Raum 112 instead of 204); time stays 18:00 Uhr.",
+                "Only the room changes (Raum 112 instead of 204); schedule remains 18:00–19:30 Uhr.",
             },
             {
               id: `${provider}-${level}-lesen-t1-q4`,
               type: "true_false",
-              passageTitle: "Hinweis im Schwimmbad",
+              passageTitle: "Badeordnung im Hallenbad Stadtmitte",
               passage:
-                "Kinder unter 8 Jahren dürfen das tiefe Becken nur in Begleitung einer erwachsenen Person nutzen. Schwimmflügel können an der Kasse ausgeliehen werden.",
+                "Zur Sicherheit unserer jüngsten Gäste gilt im gesamten Schwimmerbereich: Kinder unter 8 Jahren dürfen das tiefe Sportbecken sowie das Sprungbecken ausschließlich in direkter Begleitung einer erwachsenen Aufsichtsperson nutzen.\n\nIm flachen Nichtschwimmerbecken steht für Familien ausreichend Platz bereit. Schwimmflügel können gegen einen kleinen Pfand an der Kasse ausgeliehen werden.",
               question: "Ein sechsjähriges Kind darf allein im tiefen Becken schwimmen.",
               options: ["Richtig", "Falsch"],
               correctIndex: 1,
               explanation:
-                "Falsch: Children under 8 require an adult companion ('nur in Begleitung einer erwachsenen Person').",
+                "Falsch: Children under 8 require an adult companion ('ausschließlich in direkter Begleitung').",
             },
             {
               id: `${provider}-${level}-lesen-t1-q5`,
               type: "mcq",
               passageTitle: "Einladung zum Nachbarschaftsfest",
               passage:
-                "Am Samstag feiern wir ab 15 Uhr im Innenhof! Für Getränke und Grillgut ist gesorgt. Wer möchte, kann gern einen kleinen Salat oder Kuchen mitbringen.",
+                "Liebe Nachbarinnen und Nachbarn aus Haus A und B,\n\nam kommenden Samstag feiern wir ab 15 Uhr endlich wieder unser jährliches Hoffest! Der Hausbeirat stellt Bierbänke auf und sorgt bereits für kalte Getränke, Brötchen sowie Grillgut – auch vegetarisch.\n\nWer besonders gern backt oder kocht, kann natürlich einen kleinen Salat oder Kuchen für das Buffet mitbringen – das ist aber ausdrücklich freiwillig.",
               question: "Was müssen die Gäste unbedingt mitbringen?",
               options: [
                 "Eigene Getränke",
@@ -468,7 +468,7 @@ export function getSkillSection(
               ],
               correctIndex: 2,
               explanation:
-                "'Wer möchte, kann gern...' means bringing salad or cake is completely optional.",
+                "Drinks and food are already provided; bringing salad or cake is explicitly optional ('ausdrücklich freiwillig').",
             },
           ],
         },
@@ -539,7 +539,7 @@ export function getSkillSection(
               type: "mcq",
               passageTitle: "Erfahrungsbericht: Schichtarbeit und Freizeit",
               passage:
-                "Seit Januar arbeite ich im Früh- und Spätdienst. Zwar habe ich vormittags oft Zeit für Arzttermine, doch meine Freunde arbeiten klassisch von neun bis fünf. Deshalb sehen wir uns unter der Woche kaum noch, obwohl ich abends nicht mehr selbst koche, um Zeit zu sparen.",
+                "Seit Januar arbeite ich als Krankenpflegerin im wechselnden Früh- und Spätdienst. Auf den ersten Blick hat das durchaus angenehme Seiten: Vormittags sind die Supermärkte angenehm leer, und ich bekomme ohne monatelange Wartezeit problemlos Arzt- oder Behördentermine.\n\nDie Kehrseite zeigt sich allerdings am Abend. Fast alle meine Freundinnen und Freunde arbeiten klassisch von neun bis fünf. Wenn sie sich um 18:30 Uhr zum Sport oder Abendessen treffen, stecke ich oft mitten in meiner Spätschicht. Deshalb sehen wir uns unter der Woche kaum noch, obwohl ich abends nach Dienstende gar nicht mehr selbst koche, sondern nur schnell etwas Wärmes aufwärme.",
               question: "Warum sieht die Autorin ihre Freunde unter der Woche seltener?",
               options: [
                 "Weil sie abends lange kochen muss",
@@ -548,7 +548,7 @@ export function getSkillSection(
               ],
               correctIndex: 1,
               explanation:
-                "She works shifts while her friends work 9-to-5; cooking is explicitly negated ('nicht mehr selbst koche').",
+                "She works shifts while her friends work 9-to-5; cooking is explicitly negated ('gar nicht mehr selbst koche').",
               trapNote: "Typical distractor: repeating 'kochen' from the text even though it's negated.",
             },
             {
@@ -596,7 +596,7 @@ export function getSkillSection(
           a: "Read the questions before scanning the text, mark qualifiers like 'nicht', 'nur', or 'erst', and never leave any answer blank.",
         },
         {
-          q: "Are all #beispiel and Teil exercises completely free?",
+          q: "Are all free samples and Teil exercises completely free?",
           a: "Yes! Every practice section, explanation, and AI coaching tool on PrüfungsPilot is 100% free.",
         },
       ],
