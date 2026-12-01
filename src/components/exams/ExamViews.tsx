@@ -21,6 +21,7 @@ import {
 import {
   PROVIDERS,
   getSkillSection,
+  getSkillStats,
   type ProviderSlug,
   type SkillSlug,
   type TeilDefinition,
@@ -43,13 +44,11 @@ const SKILL_CARDS: {
   label: string;
   english: string;
   icon: typeof BookOpen;
-  parts: string;
-  qs: string;
 }[] = [
-  { slug: "hoeren", label: "Hören", english: "Listening", icon: Headphones, parts: "4 Parts", qs: "500+ Qs" },
-  { slug: "lesen", label: "Lesen", english: "Reading", icon: BookOpen, parts: "5 Parts", qs: "550+ Qs" },
-  { slug: "schreiben", label: "Schreiben", english: "Writing", icon: PenTool, parts: "2 Parts", qs: "50+ Tasks" },
-  { slug: "sprechen", label: "Sprechen", english: "Speaking", icon: Mic, parts: "3 Parts", qs: "150+ Prompts" },
+  { slug: "hoeren", label: "Hören", english: "Listening", icon: Headphones },
+  { slug: "lesen", label: "Lesen", english: "Reading", icon: BookOpen },
+  { slug: "schreiben", label: "Schreiben", english: "Writing", icon: PenTool },
+  { slug: "sprechen", label: "Sprechen", english: "Speaking", icon: Mic },
 ];
 
 export function ProviderLandingView({ provider }: { provider: ProviderSlug }) {
@@ -84,32 +83,48 @@ export function ProviderLandingView({ provider }: { provider: ProviderSlug }) {
         <p className="text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
           {meta.overviewSummary}
         </p>
-        <p className="text-xs text-slate-500 dark:text-slate-400">{meta.officialNote}</p>
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <p className="text-xs text-slate-500 dark:text-slate-400">{meta.officialNote}</p>
+          {(provider === "goethe" || provider === "telc") && (
+            <Link
+              href={`/mock-test?provider=${provider}`}
+              className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-5 py-2 text-xs font-bold transition-colors"
+            >
+              <span>Timed {meta.shortName} Mock Exams</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          )}
+        </div>
       </div>
 
       {/* DTZ goes straight to 4 skills */}
       {provider === "dtz" && (
         <div className="space-y-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {SKILL_CARDS.map((s) => (
-              <Link
-                key={s.slug}
-                href={`/dtz/${s.slug}`}
-                className="pp-card rounded-3xl p-6 space-y-4 hover:-translate-y-1 hover:border-emerald-500/50 transition-all"
-              >
-                <div className="flex items-center justify-between">
-                  <s.icon className="h-7 w-7 text-amber-600 dark:text-amber-400" />
-                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400">{s.parts} · {s.qs}</span>
-                </div>
-                <div>
-                  <h2 className="font-display font-bold text-xl">{s.label}</h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">{s.english}</p>
-                </div>
-                <span className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
-                  Start Practice <ArrowRight className="h-4 w-4" />
-                </span>
-              </Link>
-            ))}
+            {SKILL_CARDS.map((s) => {
+              const st = getSkillStats("dtz", "a2-b1", s.slug);
+              return (
+                <Link
+                  key={s.slug}
+                  href={`/dtz/${s.slug}`}
+                  className="pp-card rounded-3xl p-6 space-y-4 hover:-translate-y-1 hover:border-emerald-500/50 transition-all"
+                >
+                  <div className="flex items-center justify-between">
+                    <s.icon className="h-7 w-7 text-amber-600 dark:text-amber-400" />
+                    <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                      {st.parts} Teile · {st.items} {s.slug === "schreiben" || s.slug === "sprechen" ? "Tasks" : "Qs"}
+                    </span>
+                  </div>
+                  <div>
+                    <h2 className="font-display font-bold text-xl">{s.label}</h2>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">{s.english}</p>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+                    Start Practice <ArrowRight className="h-4 w-4" />
+                  </span>
+                </Link>
+              );
+            })}
           </div>
 
           <div className="pp-card rounded-3xl p-7 space-y-3">
@@ -158,26 +173,31 @@ export function ProviderLandingView({ provider }: { provider: ProviderSlug }) {
 
           {testdafTab === "paper" ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {[
-                { slug: "lesen", label: "Leseverstehen", count: "300 Items" },
-                { slug: "hoeren", label: "Hörverstehen", count: "250 Items" },
-                { slug: "schreiben", label: "Schriftlicher Ausdruck", count: "25 Prompts" },
-                { slug: "sprechen", label: "Mündlicher Ausdruck", count: "175 Tasks" },
-              ].map((s) => (
-                <Link
-                  key={s.slug}
-                  href={`/testdaf/paper/${s.slug}`}
-                  className="pp-card rounded-3xl p-6 space-y-4 hover:-translate-y-1 hover:border-emerald-500/50 transition-all"
-                >
-                  <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 px-3 py-1 rounded-full">
-                    {s.count}
-                  </span>
-                  <h2 className="font-display font-bold text-xl">{s.label}</h2>
-                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
-                    Start Practice <ArrowRight className="h-4 w-4" />
-                  </span>
-                </Link>
-              ))}
+              {(
+                [
+                  { slug: "lesen", label: "Leseverstehen" },
+                  { slug: "hoeren", label: "Hörverstehen" },
+                  { slug: "schreiben", label: "Schriftlicher Ausdruck" },
+                  { slug: "sprechen", label: "Mündlicher Ausdruck" },
+                ] as const
+              ).map((s) => {
+                const st = getSkillStats("testdaf", "paper", s.slug);
+                return (
+                  <Link
+                    key={s.slug}
+                    href={`/testdaf/paper/${s.slug}`}
+                    className="pp-card rounded-3xl p-6 space-y-4 hover:-translate-y-1 hover:border-emerald-500/50 transition-all"
+                  >
+                    <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 px-3 py-1 rounded-full">
+                      {st.parts} Teile · {st.items} {s.slug === "schreiben" || s.slug === "sprechen" ? "Tasks" : "Items"}
+                    </span>
+                    <h2 className="font-display font-bold text-xl">{s.label}</h2>
+                    <span className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+                      Start Practice <ArrowRight className="h-4 w-4" />
+                    </span>
+                  </Link>
+                );
+              })}
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -298,37 +318,51 @@ export function LevelOverviewView({
         <span className="text-slate-900 dark:text-slate-100 font-semibold">{level.toUpperCase()}</span>
       </nav>
 
-      <div className="pp-card rounded-[2rem] p-8 space-y-3">
+      <div className="pp-card rounded-[2rem] p-8 space-y-4">
         <span className="inline-block rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 dark:text-emerald-300 px-3 py-1 font-mono text-xs font-extrabold uppercase">
           {meta.shortName} · {level.toUpperCase()}
         </span>
         <h1 className="text-3xl md:text-4xl font-extrabold">{lvlMeta.label}</h1>
-        <p className="text-slate-600 dark:text-slate-400 max-w-2xl">{lvlMeta.summary}</p>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <p className="text-slate-600 dark:text-slate-400 max-w-2xl">{lvlMeta.summary}</p>
+          {(provider === "goethe" || provider === "telc") && (
+            <Link
+              href={`/mock-test/${level}?provider=${provider}`}
+              className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-5 py-2 text-xs font-bold transition-colors"
+            >
+              <span>Timed {meta.shortName} {level.toUpperCase()} Mock</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          )}
+        </div>
       </div>
 
       {/* 4 Skill Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {SKILL_CARDS.map((s) => (
-          <Link
-            key={s.slug}
-            href={`/${provider}/${level}/${s.slug}`}
-            className="pp-card rounded-3xl p-6 space-y-4 hover:-translate-y-1 hover:border-emerald-500/50 transition-all"
-          >
-            <div className="flex items-center justify-between">
-              <s.icon className="h-7 w-7 text-emerald-600 dark:text-emerald-400" />
-              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                {s.parts} · {s.qs}
+        {SKILL_CARDS.map((s) => {
+          const st = getSkillStats(provider, level, s.slug);
+          return (
+            <Link
+              key={s.slug}
+              href={`/${provider}/${level}/${s.slug}`}
+              className="pp-card rounded-3xl p-6 space-y-4 hover:-translate-y-1 hover:border-emerald-500/50 transition-all"
+            >
+              <div className="flex items-center justify-between">
+                <s.icon className="h-7 w-7 text-emerald-600 dark:text-emerald-400" />
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  {st.parts} Teile · {st.items} {s.slug === "schreiben" || s.slug === "sprechen" ? "Tasks" : "Qs"}
+                </span>
+              </div>
+              <div>
+                <h2 className="font-display font-bold text-xl">{s.label}</h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400">{s.english}</p>
+              </div>
+              <span className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+                Start Practice <ArrowRight className="h-4 w-4" />
               </span>
-            </div>
-            <div>
-              <h2 className="font-display font-bold text-xl">{s.label}</h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">{s.english}</p>
-            </div>
-            <span className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
-              Start Practice <ArrowRight className="h-4 w-4" />
-            </span>
-          </Link>
-        ))}
+            </Link>
+          );
+        })}
       </div>
 
       {/* Exam Structure Card */}

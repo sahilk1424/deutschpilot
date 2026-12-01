@@ -1,14 +1,23 @@
 import Link from "next/link";
 import { Check, ChevronDown, Sparkles } from "lucide-react";
+import { MOCK_TESTS } from "@/data/mockTests";
+import { GRAMMAR_COLLECTIONS } from "@/data/grammar";
+import { VOCAB_DECKS, getTotalVocabWordCount } from "@/data/vocabulary";
+
+const totalGrammarLessons = GRAMMAR_COLLECTIONS.reduce((s, c) => s + c.lessons.length, 0);
+const totalGrammarExercises = GRAMMAR_COLLECTIONS.reduce(
+  (s, c) => s + c.lessons.reduce((ls, l) => ls + l.exercises.length, 0),
+  0
+);
 
 const INCLUDED = [
   "All 5 German Exam Tracks: Goethe, TELC, ÖSD, DTZ & TestDaF (A1–C1)",
-  "135+ Full-Length Timed Mock Exams with 100-point diagnostic reports",
-  "Unlimited Lesen, Hören, Schreiben & Sprechen Teil drills & free interactive samples",
+  `${MOCK_TESTS.length} Full-Length Timed Mock Exams (Goethe & TELC A1–C1) with 100-point reports`,
+  "Interactive Lesen, Hören, Schreiben & Sprechen Teil drills & free samples",
   "Frau Weber AI Coach, Writing Evaluation & Live Speaking Studio",
-  "All 9 Grammar Collections (50 lessons, 1,255 interactive drills)",
-  "Full CEFR & Exam Vocabulary Hub (5 study modes + 4 interactive games)",
-  "Free 25-question German Level Test with full answer explanations",
+  `All ${GRAMMAR_COLLECTIONS.length} Grammar Collections (${totalGrammarLessons} lessons, ${totalGrammarExercises} interactive drills)`,
+  `CEFR & Exam Vocabulary Hub (${VOCAB_DECKS.length} decks, ${getTotalVocabWordCount()} interactive cards + 4 games)`,
+  "Free 25-question German Level Test & 33-question Einbürgerungstest mock",
   "Personal Study Notebook, bookmarks & cloud progress sync",
 ];
 

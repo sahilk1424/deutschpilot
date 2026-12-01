@@ -24,8 +24,6 @@ export interface GrammarCollection {
   title: string;
   levelRange: string;
   isFree: boolean;
-  lessonCount: number;
-  exerciseCount: number;
   description: string;
   lessons: GrammarLesson[];
 }
@@ -36,8 +34,6 @@ export const GRAMMAR_COLLECTIONS: GrammarCollection[] = [
     title: "Nouns & Articles",
     levelRange: "A1–B1",
     isFree: true,
-    lessonCount: 6,
-    exerciseCount: 150,
     description:
       "Master der/die/das gender patterns, plural endings, definite/indefinite articles, and case shifts.",
     lessons: [
@@ -92,8 +88,6 @@ export const GRAMMAR_COLLECTIONS: GrammarCollection[] = [
     title: "Verbs & Tenses",
     levelRange: "A1–B2",
     isFree: true,
-    lessonCount: 8,
-    exerciseCount: 200,
     description: "Present, Perfekt (haben vs. sein), Präteritum, modal verbs, and separable prefixes.",
     lessons: [
       {
@@ -143,8 +137,6 @@ export const GRAMMAR_COLLECTIONS: GrammarCollection[] = [
     title: "Pronouns",
     levelRange: "A1–B2",
     isFree: true,
-    lessonCount: 5,
-    exerciseCount: 125,
     description: "Personal, possessive, reflexive, and relative pronouns across all four cases.",
     lessons: [
       {
@@ -193,8 +185,6 @@ export const GRAMMAR_COLLECTIONS: GrammarCollection[] = [
     title: "Adjectives",
     levelRange: "A2–B2",
     isFree: true,
-    lessonCount: 5,
-    exerciseCount: 125,
     description: "Adjective declension endings (-e, -en, -er, -es) and comparative/superlative forms.",
     lessons: [
       {
@@ -243,8 +233,6 @@ export const GRAMMAR_COLLECTIONS: GrammarCollection[] = [
     title: "Adverbs & Word Order",
     levelRange: "A2–B1",
     isFree: true,
-    lessonCount: 4,
-    exerciseCount: 100,
     description: "TeKaMoLo order (Temporal, Kausal, Modal, Lokal) and connectors like deshalb/trotzdem.",
     lessons: [
       {
@@ -291,8 +279,6 @@ export const GRAMMAR_COLLECTIONS: GrammarCollection[] = [
     title: "The Four German Cases",
     levelRange: "A1–B2",
     isFree: true,
-    lessonCount: 6,
-    exerciseCount: 150,
     description: "Nominative, Accusative, Dative, and Genitive verb-case triggers and N-Deklination.",
     lessons: [
       {
@@ -335,8 +321,6 @@ export const GRAMMAR_COLLECTIONS: GrammarCollection[] = [
     title: "Prepositions",
     levelRange: "A1–B2",
     isFree: true,
-    lessonCount: 6,
-    exerciseCount: 155,
     description: "Accusative, Dative, Two-Way (Wechselpräpositionen), and Genitive prepositions.",
     lessons: [
       {
@@ -385,8 +369,6 @@ export const GRAMMAR_COLLECTIONS: GrammarCollection[] = [
     title: "Sentence Structure & Clauses",
     levelRange: "A2–B2",
     isFree: true,
-    lessonCount: 5,
-    exerciseCount: 125,
     description: "Subordinate clauses (weil, obwohl, dass, wenn), infinitive clauses (um...zu), and passive voice.",
     lessons: [
       {
@@ -434,8 +416,6 @@ export const GRAMMAR_COLLECTIONS: GrammarCollection[] = [
     title: "Konjunktiv II & Passive Voice",
     levelRange: "B1–B2",
     isFree: true,
-    lessonCount: 5,
-    exerciseCount: 125,
     description: "Polite requests, hypothetical conditions, Passive voice (Vorgangs- vs. Zustandspassiv), and Partizipialattribute.",
     lessons: [
       {

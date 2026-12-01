@@ -91,7 +91,7 @@ export const PROVIDERS: Record<ProviderSlug, ProviderMeta> = {
     name: "Goethe-Zertifikat",
     shortName: "GOETHE",
     tagline: "Globally recognized modular German certificates from A1 to C1.",
-    questionCountBadge: "6,390+ Qs",
+    questionCountBadge: "A1–C1 · 4 Skills",
     accentColor: "emerald",
     overviewSummary:
       "Goethe-Institut exams verify German proficiency for visas, Ausbildung, employment, and university entry across all CEFR bands.",
@@ -102,7 +102,7 @@ export const PROVIDERS: Record<ProviderSlug, ProviderMeta> = {
         slug: "a1",
         label: "Goethe-Zertifikat A1: Start Deutsch 1",
         cefrGroup: "Basic User",
-        questionCount: 963,
+        questionCount: 24,
         summary: "Everyday greetings, simple signs, short messages, and personal introduction.",
         writtenMinutes: 65,
         oralMinutes: 15,
@@ -112,7 +112,7 @@ export const PROVIDERS: Record<ProviderSlug, ProviderMeta> = {
         slug: "a2",
         label: "Goethe-Zertifikat A2",
         cefrGroup: "Basic User",
-        questionCount: 1460,
+        questionCount: 24,
         summary: "Routine work/travel conversations, short emails, and everyday announcements.",
         writtenMinutes: 90,
         oralMinutes: 15,
@@ -122,7 +122,7 @@ export const PROVIDERS: Record<ProviderSlug, ProviderMeta> = {
         slug: "b1",
         label: "Goethe-Zertifikat B1",
         cefrGroup: "Independent User",
-        questionCount: 1490,
+        questionCount: 24,
         summary: "Four independent modules for citizenship, residence, and daily independence.",
         writtenMinutes: 165,
         oralMinutes: 15,
@@ -132,7 +132,7 @@ export const PROVIDERS: Record<ProviderSlug, ProviderMeta> = {
         slug: "b2",
         label: "Goethe-Zertifikat B2",
         cefrGroup: "Independent User",
-        questionCount: 740,
+        questionCount: 24,
         summary: "Complex arguments, forum debates, formal complaints, and professional fluency.",
         writtenMinutes: 190,
         oralMinutes: 15,
@@ -142,7 +142,7 @@ export const PROVIDERS: Record<ProviderSlug, ProviderMeta> = {
         slug: "c1",
         label: "Goethe-Zertifikat C1",
         cefrGroup: "Proficient User",
-        questionCount: 1740,
+        questionCount: 24,
         summary: "Academic & professional texts, nuanced lectures, and structured essays.",
         writtenMinutes: 190,
         oralMinutes: 20,
@@ -155,7 +155,7 @@ export const PROVIDERS: Record<ProviderSlug, ProviderMeta> = {
     name: "telc Deutsch",
     shortName: "TELC",
     tagline: "Career, university, and residency exams with Sprachbausteine drills.",
-    questionCountBadge: "7,250+ Qs",
+    questionCountBadge: "A1–C1 · 4 Skills",
     accentColor: "cyan",
     overviewSummary:
       "telc exams combine Reading & Sprachbausteine (grammar-in-context) with Listening, Writing, and paired Speaking.",
@@ -166,7 +166,7 @@ export const PROVIDERS: Record<ProviderSlug, ProviderMeta> = {
         slug: "a1",
         label: "telc Deutsch A1",
         cefrGroup: "Basic User",
-        questionCount: 1036,
+        questionCount: 24,
         summary: "Foundational vocabulary, simple forms, and basic everyday comprehension.",
         writtenMinutes: 65,
         oralMinutes: 15,
@@ -176,7 +176,7 @@ export const PROVIDERS: Record<ProviderSlug, ProviderMeta> = {
         slug: "a2",
         label: "telc Deutsch A2",
         cefrGroup: "Basic User",
-        questionCount: 1091,
+        questionCount: 24,
         summary: "Everyday service interactions, short notices, and brief personal letters.",
         writtenMinutes: 70,
         oralMinutes: 15,
@@ -186,7 +186,7 @@ export const PROVIDERS: Record<ProviderSlug, ProviderMeta> = {
         slug: "b1",
         label: "telc Deutsch B1 (Zertifikat Deutsch)",
         cefrGroup: "Independent User",
-        questionCount: 1951,
+        questionCount: 24,
         summary: "Includes Leseverstehen, Sprachbausteine, Hörverstehen, Schreiben, and paired Sprechen.",
         writtenMinutes: 150,
         oralMinutes: 15,
@@ -196,7 +196,7 @@ export const PROVIDERS: Record<ProviderSlug, ProviderMeta> = {
         slug: "b2",
         label: "telc Deutsch B2",
         cefrGroup: "Independent User",
-        questionCount: 1177,
+        questionCount: 24,
         summary: "Workplace communication, formal requests, and detailed magazine articles.",
         writtenMinutes: 140,
         oralMinutes: 16,
@@ -206,7 +206,7 @@ export const PROVIDERS: Record<ProviderSlug, ProviderMeta> = {
         slug: "c1",
         label: "telc Deutsch C1 Hochschule",
         cefrGroup: "Proficient User",
-        questionCount: 2000,
+        questionCount: 24,
         summary: "University-entry academic reading, listening, essay writing, and oral defense.",
         writtenMinutes: 220,
         oralMinutes: 16,
@@ -219,7 +219,7 @@ export const PROVIDERS: Record<ProviderSlug, ProviderMeta> = {
     name: "ÖSD Zertifikat",
     shortName: "ÖSD",
     tagline: "Austrian, Swiss, and German pluricentric exam preparation.",
-    questionCountBadge: "3,140+ Qs",
+    questionCountBadge: "A1–B1 · 4 Skills",
     accentColor: "amber",
     overviewSummary:
       "ÖSD certificates are recognized across Austria, Germany, and Switzerland, featuring pluricentric DACH listening scenarios.",
@@ -230,7 +230,7 @@ export const PROVIDERS: Record<ProviderSlug, ProviderMeta> = {
         slug: "a1",
         label: "ÖSD Zertifikat A1",
         cefrGroup: "Basic User",
-        questionCount: 1000,
+        questionCount: 24,
         summary: "Includes free interactive samples for Lesen, Hören, Schreiben, and Sprechen.",
         writtenMinutes: 65,
         oralMinutes: 10,
@@ -240,7 +240,7 @@ export const PROVIDERS: Record<ProviderSlug, ProviderMeta> = {
         slug: "a2",
         label: "ÖSD Zertifikat A2",
         cefrGroup: "Basic User",
-        questionCount: 600,
+        questionCount: 24,
         summary: "Everyday DACH travel, work, and appointment communication.",
         writtenMinutes: 90,
         oralMinutes: 15,
@@ -250,7 +250,7 @@ export const PROVIDERS: Record<ProviderSlug, ProviderMeta> = {
         slug: "b1",
         label: "ÖSD Zertifikat B1",
         cefrGroup: "Independent User",
-        questionCount: 1549,
+        questionCount: 24,
         summary: "Joint modular B1 standard with free interactive samples in every skill.",
         writtenMinutes: 165,
         oralMinutes: 15,
@@ -285,10 +285,10 @@ export const PROVIDERS: Record<ProviderSlug, ProviderMeta> = {
     name: "DTZ (Deutsch-Test für Zuwanderer)",
     shortName: "DTZ",
     tagline: "Scaled A2–B1 integration course exam for life and work in Germany.",
-    questionCountBadge: "1,250+ Qs",
+    questionCountBadge: "Scaled A2–B1 · 4 Skills",
     accentColor: "teal",
     overviewSummary:
-      "DTZ assesses everyday life in Germany across Hören (4 parts), Lesen (5 parts), Schreiben (1 task), and Sprechen (3 parts including photo description).",
+      "DTZ assesses everyday life in Germany across Hören, Lesen, Schreiben, and Sprechen (including photo description).",
     officialNote:
       "Independent DTZ preparation. Written block: 100 min · Oral block: 16 min · B1 threshold: 75–100 pts (A2: 35–74.5 pts).",
     levels: [
@@ -296,7 +296,7 @@ export const PROVIDERS: Record<ProviderSlug, ProviderMeta> = {
         slug: "a2-b1",
         label: "DTZ Scaled A2–B1",
         cefrGroup: "Integration Exam",
-        questionCount: 1251,
+        questionCount: 24,
         summary: "Single scaled exam awarding either A2 or B1 based on skill thresholds.",
         writtenMinutes: 100,
         oralMinutes: 16,
@@ -309,19 +309,19 @@ export const PROVIDERS: Record<ProviderSlug, ProviderMeta> = {
     name: "TestDaF (B2–C1)",
     shortName: "TestDaF",
     tagline: "Academic German exam for university admission (TDN 3, 4, and 5).",
-    questionCountBadge: "750+ Qs",
+    questionCountBadge: "Paper B2–C1 · 4 Skills",
     accentColor: "sky",
     overviewSummary:
       "TestDaF evaluates university-level German across Paper-Based and Digital formats, scoring each skill into TDN 3, TDN 4, or TDN 5.",
     officialNote:
-      "Paper-Based TestDaF is fully active. Digital TestDaF (7 Lesen, 7 Hören, 2 Schreiben, 7 Sprechen) is marked Coming Soon.",
+      "Paper-Based TestDaF is fully active. Digital TestDaF is marked Coming Soon.",
     levels: [
       {
         slug: "paper",
         label: "TestDaF Paper-Based (B2–C1)",
         cefrGroup: "University Admission",
-        questionCount: 750,
-        summary: "Leseverstehen (3 texts), Hörverstehen (3 audio parts), Schriftlicher Ausdruck, Mündlicher Ausdruck (7 tasks).",
+        questionCount: 24,
+        summary: "Leseverstehen, Hörverstehen, Schriftlicher Ausdruck, and Mündlicher Ausdruck.",
         writtenMinutes: 190,
         oralMinutes: 35,
         passRule: "TDN 4 in all 4 sections for most German universities",
@@ -478,7 +478,7 @@ export function getSkillSection(
           subtitle: "Match caller situations to the right advertisement",
           taskTypes: ["Zuordnungsaufgabe", "Scanning"],
           durationMinutes: 15,
-          questionCount: 4,
+          questionCount: 3,
           isFreePreview: true,
           objectiveQuestions: [
             {
@@ -531,7 +531,7 @@ export function getSkillSection(
           subtitle: "Longer informational texts and nuanced multiple choice",
           taskTypes: ["Multiple Choice", "Inference"],
           durationMinutes: 20,
-          questionCount: 3,
+          questionCount: 2,
           isFreePreview: true,
           objectiveQuestions: [
             {
@@ -731,7 +731,7 @@ export function getSkillSection(
           subtitle: "Extended radio/lecture comprehension with distractors",
           taskTypes: ["Lecture Audio", "Inference"],
           durationMinutes: 15,
-          questionCount: 2,
+          questionCount: 1,
           isFreePreview: true,
           objectiveQuestions: [
             {
@@ -1018,4 +1018,25 @@ export function getSkillSection(
       },
     ],
   };
+}
+
+export function getSkillStats(
+  provider: ProviderSlug,
+  level: string,
+  skill: SkillSlug
+) {
+  const section = getSkillSection(provider, level, skill);
+  const parts = section.parts.length;
+  const items = section.parts.reduce((sum, p) => sum + p.questionCount, 0);
+  return { parts, items };
+}
+
+export function getLevelInteractiveItemCount(
+  provider: ProviderSlug,
+  level: string
+) {
+  return (["lesen", "hoeren", "schreiben", "sprechen"] as SkillSlug[]).reduce(
+    (sum, sk) => sum + getSkillStats(provider, level, sk).items,
+    0
+  );
 }

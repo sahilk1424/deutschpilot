@@ -32,12 +32,15 @@ export interface MockTestDefinition {
   sprechenTask: SpeakingTask;
 }
 
-export const MOCK_LEVEL_COUNTS: Record<string, { total: number; desc: string }> = {
-  a1: { total: 20, desc: "Start Deutsch 1 & telc A1 simulated full exams" },
-  a2: { total: 20, desc: "Everyday communication & travel mock papers" },
-  b1: { total: 30, desc: "Citizenship, residence & Zertifikat B1 full simulations" },
-  b2: { total: 20, desc: "Workplace & academic readiness full mock sets" },
-  c1: { total: 45, desc: "Hochschule & C1 professional full-length mock tests" },
+export const MOCK_LEVELS = ["a1", "a2", "b1", "b2", "c1"] as const;
+export type MockLevel = (typeof MOCK_LEVELS)[number];
+
+export const MOCK_LEVEL_DESC: Record<MockLevel, string> = {
+  a1: "Start Deutsch 1 & telc A1 simulated full exams",
+  a2: "Everyday communication, travel & appointments mock papers",
+  b1: "Citizenship, residence & Zertifikat B1 full 5-part simulations",
+  b2: "Workplace, forum debates & academic readiness full mock sets",
+  c1: "Hochschule & C1 professional full-length mock tests",
 };
 
 function buildA1ReadingParts(id: string): MockReadingPart[] {
@@ -1465,6 +1468,517 @@ function buildC1ReadingParts(
   ];
 }
 
+function buildHoerenQuestions(
+  id: string,
+  level: "a1" | "a2" | "b1" | "b2" | "c1",
+  provider: "goethe" | "telc"
+): ObjectiveQuestion[] {
+  if (level === "a1") {
+    return [
+      {
+        id: `${id}-h1`,
+        type: "true_false",
+        audioScript: [
+          {
+            speaker: "Ansage",
+            line:
+              provider === "goethe"
+                ? "Achtung am Gleis drei: Der Regionalzug nach Stuttgart fährt heute nicht um neun Uhr fünfzehn, sondern erst um neun Uhr fünfundzwanzig ab."
+                : "Liebe Kundinnen und Kunden, unsere Bäckerei schließt heute wegen einer Zählung bereits um achtzehn Uhr statt um neunzehn Uhr.",
+          },
+        ],
+        question:
+          provider === "goethe"
+            ? "Der Zug nach Stuttgart fährt heute früher als geplant ab."
+            : "Die Bäckerei schließt heute später als normal.",
+        options: ["Richtig", "Falsch"],
+        correctIndex: 1,
+        explanation:
+          provider === "goethe"
+            ? "Falsch: Der Zug fährt erst um 09:25 Uhr statt 09:15 Uhr (zehn Minuten später)."
+            : "Falsch: Sie schließt bereits um 18:00 Uhr statt 19:00 Uhr.",
+      },
+      {
+        id: `${id}-h2`,
+        type: "mcq",
+        audioScript: [
+          {
+            speaker: "Lena",
+            line: "Hallo Jonas, treffen wir uns am Samstag um 14 Uhr vor dem Kino? – Jonas: Um 14 Uhr arbeite ich noch. Geht es um 16 Uhr vor dem Café nebenan?",
+          },
+        ],
+        question: "Wann möchte Jonas sich am Samstag treffen?",
+        options: ["Um 14:00 Uhr", "Um 16:00 Uhr", "Am Sonntag"],
+        correctIndex: 1,
+        explanation: "Jonas schlägt 16 Uhr vor dem Café vor, weil er um 14 Uhr noch arbeitet.",
+      },
+      {
+        id: `${id}-h3`,
+        type: "mcq",
+        audioScript: [
+          {
+            speaker: "Rezeption",
+            line: "Guten Tag, Zimmer zwölf liegt im ersten Stock links. Das Frühstück gibt es morgen ab sieben Uhr im Erdgeschoss.",
+          },
+        ],
+        question: "Wo wird das Frühstück serviert?",
+        options: ["Im ersten Stock", "Im Erdgeschoss", "Im zweiten Stock"],
+        correctIndex: 1,
+        explanation: "Die Rezeption sagt ausdrücklich „im Erdgeschoss“.",
+      },
+    ];
+  }
+
+  if (level === "a2") {
+    return [
+      {
+        id: `${id}-h1`,
+        type: "true_false",
+        audioScript: [
+          {
+            speaker: "Praxis am Markt",
+            line:
+              provider === "goethe"
+                ? "Hier ist die Zahnarztpraxis Dr. Weber. Ihr Termin am Donnerstag muss auf Freitag, zehn Uhr dreißig verschoben werden. Bitte rufen Sie zurück, falls das nicht passt."
+                : "Guten Tag Herr Khan, Ihre bestellte Brille ist fertig. Sie können sie ab heute Nachmittag bis 18:30 Uhr abholen; am Samstag haben wir geschlossen.",
+          },
+        ],
+        question:
+          provider === "goethe"
+            ? "Der Zahnarzttermin findet weiterhin am Donnerstag statt."
+            : "Man kann die Brille auch am Samstag abholen.",
+        options: ["Richtig", "Falsch"],
+        correctIndex: 1,
+        explanation:
+          provider === "goethe"
+            ? "Falsch: Der Termin wurde auf Freitag 10:30 Uhr verschoben."
+            : "Falsch: Am Samstag ist das Geschäft geschlossen.",
+      },
+      {
+        id: `${id}-h2`,
+        type: "mcq",
+        audioScript: [
+          {
+            speaker: "Clara",
+            line: "Sag mal Ben, fahren wir am Sonntag mit dem Bus zum Museum? – Ben: Nein, der Bus fährt sonntags nur jede Stunde. Lass uns lieber die U-Bahn nehmen, die hält direkt davor.",
+          },
+        ],
+        question: "Wie möchten Clara und Ben zum Museum fahren?",
+        options: ["Mit dem Bus", "Mit der U-Bahn", "Mit dem Fahrrad"],
+        correctIndex: 1,
+        explanation: "Ben schlägt die U-Bahn vor, weil sie direkt vor dem Museum hält.",
+      },
+      {
+        id: `${id}-h3`,
+        type: "mcq",
+        audioScript: [
+          {
+            speaker: "Durchsage Schwimmbad",
+            line: "Wegen eines Schulwettkampfs bleibt das große Sportbecken heute Vormittag bis elf Uhr dreißig reserviert. Danach steht es allen Gästen frei zur Verfügung.",
+          },
+        ],
+        question: "Ab wann dürfen alle Gäste ins große Sportbecken?",
+        options: ["Ab 10:00 Uhr", "Ab 11:30 Uhr", "Erst morgen"],
+        correctIndex: 1,
+        explanation: "Bis 11:30 Uhr ist es reserviert, danach für alle geöffnet.",
+      },
+    ];
+  }
+
+  if (level === "b1") {
+    return [
+      {
+        id: `${id}-h1`,
+        type: "true_false",
+        audioScript: [
+          {
+            speaker: "Radiomoderator",
+            line:
+              provider === "goethe"
+                ? "Immer mehr Städte testen kostenlose Fahrradverleih-Tage am ersten Samstag im Monat. Kritiker bemängeln allerdings, dass in vielen Vororten noch sichere Abstellboxen an S-Bahn-Stationen fehlen."
+                : "In einer aktuellen Umfrage gaben 68 Prozent der Pendler an, auf das Auto zu verzichten, wenn Busse im Zehn-Minuten-Takt fahren würden – ein günstiges Ticket allein reiche dafür oft nicht aus.",
+          },
+        ],
+        question:
+          provider === "goethe"
+            ? "In allen Vororten gibt es bereits ausreichend viele sichere Fahrradboxen."
+            : "Allein billigere Fahrkarten überzeugen die Mehrheit der befragten Pendler vom Umstieg.",
+        options: ["Richtig", "Falsch"],
+        correctIndex: 1,
+        explanation:
+          provider === "goethe"
+            ? "Falsch: Kritiker bemängeln fehlende sichere Abstellboxen in vielen Vororten."
+            : "Falsch: Entscheidend ist vor allem ein dichterer Zehn-Minuten-Takt.",
+      },
+      {
+        id: `${id}-h2`,
+        type: "mcq",
+        audioScript: [
+          {
+            speaker: "Miriam",
+            line: "Seit ich drei Tage pro Woche im Homeoffice arbeite, spare ich täglich anderthalb Stunden Pendelzeit. Nur der spontane Austausch beim Mittagessen mit den Kolleginnen fehlt mir etwas.",
+          },
+        ],
+        question: "Was vermisst Miriam im Homeoffice?",
+        options: [
+          "Längere Arbeitswege mit der S-Bahn",
+          "Den lockeren Kontakt mit Kolleginnen in der Mittagspause",
+          "Ein ruhiges Arbeitszimmer zu Hause",
+        ],
+        correctIndex: 1,
+        explanation: "Sie erwähnt ausdrücklich den spontanen Austausch beim Mittagessen.",
+      },
+      {
+        id: `${id}-h3`,
+        type: "mcq",
+        audioScript: [
+          {
+            speaker: "Kursleiter",
+            line: "Denken Sie bitte daran: Die schriftliche Anmeldung für die freiwillige Stadtführung endet schon am Mittwochmittag um zwölf Uhr, nicht erst am Freitag.",
+          },
+        ],
+        question: "Bis wann müssen sich Interessierte für die Stadtführung anmelden?",
+        options: ["Bis Mittwoch 12:00 Uhr", "Bis Donnerstagabend", "Bis Freitagmittag"],
+        correctIndex: 0,
+        explanation: "Anmeldeschluss ist bereits Mittwoch um 12:00 Uhr.",
+      },
+    ];
+  }
+
+  if (level === "b2") {
+    return [
+      {
+        id: `${id}-h1`,
+        type: "true_false",
+        audioScript: [
+          {
+            speaker: "Wirtschaftsredaktion",
+            line:
+              provider === "goethe"
+                ? "Nach der Einführung flexibler Gleitzeit berichten Personalabteilungen nicht nur von weniger Kurzfrist-Ausfällen, sondern auch von einer messbar höheren Bewerbungsquote bei Fachkräften."
+                : "Obwohl viele Unternehmen Weiterbildungsbudgets bereitstellen, nutzen laut Studien vor allem Beschäftigte diese Angebote, deren Vorgesetzte Lernzeiten aktiv im Dienstplan freihalten.",
+          },
+        ],
+        question:
+          provider === "goethe"
+            ? "Flexible Gleitzeit erschwert die Gewinnung qualifizierter Bewerberinnen und Bewerber."
+            : "Allein die Bereitstellung eines Budgets garantiert bereits eine gleichmäßige Nutzung von Weiterbildungen.",
+        options: ["Richtig", "Falsch"],
+        correctIndex: 1,
+        explanation:
+          provider === "goethe"
+            ? "Falsch: Die Bewerbungsquote bei Fachkräften ist messbar gestiegen."
+            : "Falsch: Entscheidend ist, dass Vorgesetzte Lernzeiten aktiv im Dienstplan freihalten.",
+      },
+      {
+        id: `${id}-h2`,
+        type: "mcq",
+        audioScript: [
+          {
+            speaker: "Interviewpartnerin Dr. Kroll",
+            line: "Reine Online-Konferenzen senken zwar Reisekosten erheblich, erschweren aber bei komplexen Verhandlungen das Lesen leiser Zwischentöne und das informelle Vertrauen im Pausengespräch.",
+          },
+        ],
+        question: "Worauf weist Dr. Kroll bezüglich reiner Online-Konferenzen hin?",
+        options: [
+          "Sie verursachen höhere Reisekosten als Präsenztreffen.",
+          "Informelles Vertrauen und subtile Signale lassen sich digital schwerer erfassen.",
+          "Sie eignen sich ausschließlich für kurze Status-Updates.",
+        ],
+        correctIndex: 1,
+        explanation: "Sie benennt Zwischentöne und informelles Vertrauen als Schwachstelle bei komplexen Verhandlungen.",
+      },
+      {
+        id: `${id}-h3`,
+        type: "mcq",
+        audioScript: [
+          {
+            speaker: "Stadtplanung Podcast",
+            line: "Begrünte Innenhöfe wirken in Hitzesommern nicht bloß optisch angenehmer – Messungen zeigen am späten Nachmittag bis zu vier Grad niedrigere Oberflächentemperaturen als auf versiegelten Plätzen.",
+          },
+        ],
+        question: "Welchen messbaren Effekt nennt der Beitrag für begrünte Innenhöfe?",
+        options: [
+          "Vier Prozent mehr Wohnfläche",
+          "Deutlich geringere Hitzebelastung am späten Nachmittag",
+          "Vollständige Vermeidung von Starkregen",
+        ],
+        correctIndex: 1,
+        explanation: "Messungen ergaben bis zu vier Grad niedrigere Temperaturen.",
+      },
+    ];
+  }
+
+  // C1
+  return [
+    {
+      id: `${id}-h1`,
+      type: "true_false",
+      audioScript: [
+        {
+          speaker: "Prof. Dr. Seidel (Vortrag)",
+          line:
+            provider === "goethe"
+              ? "In der Wissenschaftskommunikation besteht die Gefahr nicht allein in sachlicher Vereinfachung, sondern darin, vorläufige Modellannahmen gegenüber der Öffentlichkeit als unumstößliche Gewissheit darzustellen."
+              : "Interdisziplinäre Forschungsverbünde scheitern in der Praxis selten am Mangel an Daten, sondern zumeist an inkompatiblen Begriffsdefinitionen zwischen den beteiligten Disziplinen.",
+        },
+      ],
+      question:
+        provider === "goethe"
+          ? "Laut Vortrag ist jede sprachliche Vereinfachung in der Wissenschaftskommunikation grundsätzlich unzulässig."
+          : "Mangelnde Datenmengen sind die häufigste Ursache für Probleme in interdisziplinären Teams.",
+      options: ["Richtig", "Falsch"],
+      correctIndex: 1,
+      explanation:
+        provider === "goethe"
+          ? "Falsch: Kritisiert wird nicht Vereinfachung an sich, sondern das Ausgeben vorläufiger Modelle als Gewissheit."
+          : "Falsch: Entscheidend sind oft inkompatible Begriffsdefinitionen, nicht fehlende Daten.",
+    },
+    {
+      id: `${id}-h2`,
+      type: "mcq",
+      audioScript: [
+        {
+          speaker: "Podiumsdiskussion",
+          line: "Automatisierte Übersetzungssysteme entlasten zwar im Tagesgeschäft Routineprozesse, ersetzen jedoch bei rechtlich bindenden Verträgen keineswegs die Haftungsprüfung durch fachkundige Juristinnen.",
+        },
+      ],
+      question: "Welche Position vertritt der Redebeitrag zu automatisierten Übersetzungssystemen?",
+      options: [
+        "Sie machen juristische Fachprüfungen bei Verträgen weitgehend überflüssig.",
+        "Sie erleichtern Routineabläufe, ersetzen aber bei bindenden Verträgen keine Fachprüfung.",
+        "Sie dürfen im betrieblichen Alltag grundsätzlich nicht verwendet werden.",
+      ],
+      correctIndex: 1,
+      explanation: "Routineprozesse werden entlastet, juristische Haftungsprüfung bleibt unverzichtbar.",
+    },
+    {
+      id: `${id}-h3`,
+      type: "mcq",
+      audioScript: [
+        {
+          speaker: "Kolloquium",
+          line: "Wer Langzeitdaten aus mehreren Jahrzehnten auswertet, muss methodische Änderungen bei der Erhebung herausrechnen, um keinen künstlichen Trend zu interpretieren.",
+        },
+      ],
+      question: "Was wird bei der Auswertung mehrjähriger Datensätze angemahnt?",
+      options: [
+        "Wechsel in der Erhebungsmethodik systematisch zu berücksichtigen",
+        "Ältere Datensätze prinzipiell vollständig zu verwerfen",
+        "Nur qualitative Interviews statt Zahlenreihen zu verwenden",
+      ],
+      correctIndex: 0,
+      explanation: "Erhebungsmethodische Änderungen müssen herausgerechnet werden.",
+    },
+  ];
+}
+
+function buildSchreibenTask(
+  id: string,
+  level: "a1" | "a2" | "b1" | "b2" | "c1",
+  provider: "goethe" | "telc"
+): WritingTask {
+  const P = provider.toUpperCase();
+  if (level === "a1") {
+    return {
+      id: `${id}-s1`,
+      title: `${P} A1 Schreiben · Kurze Nachricht an eine Freundin`,
+      scenario: "Sie möchten am Samstag mit Ihrer Bekannten Anna in der Stadt Kaffee trinken gehen.",
+      bullets: [
+        "Schreiben Sie: Warum schreiben Sie Anna?",
+        "Machen Sie einen Vorschlag: Wo und wann treffen?",
+        "Fragen Sie: Hat Anna am Samstag Zeit?",
+      ],
+      targetWords: 35,
+      register: "informal",
+      modelAnswer:
+        "Liebe Anna,\n\nwie geht es dir? Hast du am Samstag Nachmittag Zeit? Ich möchte gern mit dir einen Kaffee trinken gehen.\n\nWollen wir uns um 15 Uhr vor dem Café am Marktplatz treffen? Bitte schreib mir kurz!\n\nViele Grüße\nAlex",
+      whyItFits: "Deckt alle drei Leitpunkte kurz, klar und korrekt im A1-Format ab.",
+      typicalTrap: "Einen der drei Punkte weglassen oder formelle Anrede ‚Sehr geehrte‘ bei Freunden nutzen.",
+    };
+  }
+  if (level === "a2") {
+    return {
+      id: `${id}-s1`,
+      title: `${P} A2 Schreiben · E-Mail ans Kursbüro`,
+      scenario: "Sie besuchen einen Deutschkurs, können aber am nächsten Dienstag wegen eines Arzttermins nicht kommen.",
+      bullets: [
+        "Entschuldigen Sie sich und nennen Sie den Grund.",
+        "Fragen Sie nach den Hausaufgaben für Dienstag.",
+        "Schreiben Sie, wann Sie wieder im Unterricht sind.",
+      ],
+      targetWords: 60,
+      register: "semi-formal",
+      modelAnswer:
+        "Sehr geehrte Frau Weber,\n\nleider kann ich am kommenden Dienstag nicht zum Deutschkurs kommen, weil ich morgens einen wichtigen Zahnarzttermin habe.\n\nKönnten Sie mir bitte die Hausaufgaben per E-Mail schicken? Am Donnerstag bin ich wieder pünktlich im Unterricht.\n\nVielen Dank und freundliche Grüße\nAlex",
+      whyItFits: "Höfliche Sie-Anrede, kausaler Nebensatz mit ‚weil‘, klare Beantwortung aller Punkte.",
+      typicalTrap: "Verbendstellung nach ‚weil‘ vergessen.",
+    };
+  }
+  if (level === "b1") {
+    return {
+      id: `${id}-s1`,
+      title: `${P} B1 Schreiben · ${provider === "goethe" ? "Forenbeitrag & persönliche E-Mail" : "Halbformelle Beschwerde / Antwort"}`,
+      scenario:
+        provider === "goethe"
+          ? "Ihr Freund Lukas überlegt, sein altes Auto zu verkaufen und komplett aufs Fahrrad und den Nahverkehr umzusteigen."
+          : "In Ihrer Mietwohnung funktioniert die Heizung im Wohnzimmer seit drei Tagen nicht richtig.",
+      bullets:
+        provider === "goethe"
+          ? [
+              "Schildern Sie Ihre eigenen Erfahrungen mit dem Nahverkehr oder Fahrrad.",
+              "Begründen Sie Vor- und Nachteile des Verzichts aufs Auto.",
+              "Machen Sie einen konkreten Vorschlag für Lukas.",
+            ]
+          : [
+              "Beschreiben Sie das Problem genau und seit wann es besteht.",
+              "Erklären Sie, welche Maßnahmen Sie bereits probiert haben.",
+              "Bitten Sie um einen schnellen Handwerker-Termin mit Uhrzeitvorschlag.",
+            ],
+      targetWords: 90,
+      register: provider === "goethe" ? "informal" : "semi-formal",
+      modelAnswer:
+        provider === "goethe"
+          ? "Lieber Lukas,\n\nich habe gelesen, dass du dein Auto verkaufen möchtest, und finde die Idee eigentlich sehr mutig! Seit zwei Jahren fahre ich selbst fast nur noch mit dem Fahrrad und der S-Bahn zur Arbeit.\n\nEinerseits spart man enorm viel Geld für Benzin, Versicherung und Parkplätze. Andererseits braucht man bei starkem Regen etwas Geduld. Ich schlage vor, dass du dein Auto zunächst einen Monat lang stehen lässt und den Alltag per Zeitkarte testest.\n\nViele Grüße\nAlex"
+          : "Sehr geehrter Herr Becker,\n\nseit drei Tagen wird der Heizkörper in meinem Wohnzimmer leider nicht mehr warm, obwohl das Thermostat voll aufgedreht ist.\n\nIch habe die Heizung bereits zweimal entlüftet, doch das Problem besteht weiterhin. Bei den aktuellen Außentemperaturen ist es abends sehr kalt in der Wohnung.\n\nKönnten Sie bitte bis Freitag einen Techniker vorbeischicken? Ich bin täglich ab 16 Uhr zu Hause.\n\nMit freundlichen Grüßen\nAlex",
+      whyItFits: "Klare Struktur mit Konnektoren (obwohl, einerseits/andererseits), passendes Register und logische Absätze.",
+      typicalTrap: "Registerwechsel zwischen ‚Sie‘ und ‚du‘ mitten im Text.",
+    };
+  }
+  if (level === "b2") {
+    return {
+      id: `${id}-s1`,
+      title: `${P} B2 Schreiben · ${provider === "goethe" ? "Diskussionsbeitrag: Vier-Tage-Woche" : "Formelle Reklamation an ein Weiterbildungsinstitut"}`,
+      scenario:
+        provider === "goethe"
+          ? "Schreiben Sie für ein Online-Wirtschaftsforum eine fundierte Stellungnahme zur Einführung der Vier-Tage-Woche."
+          : "Ein gebuchter Online-Fachkurs fiel zweimal technisch aus; zudem stimmte das Materialniveau nicht mit der Beschreibung überein.",
+      bullets:
+        provider === "goethe"
+          ? [
+              "Äußern Sie Ihre eigene Position klar begründet.",
+              "Nennen Sie Vorteile für Beschäftigte und mögliche Risiken für Betriebe.",
+              "Schlagen Sie realistische Rahmenbedingungen für die Umsetzung vor.",
+            ]
+          : [
+              "Legen Sie die aufgetretenen Mängel sachlich dar.",
+              "Begründen Sie Ihren Anspruch auf anteilige Erstattung oder Ersatztermin.",
+              "Setzen Sie eine angemessene Antwortfrist im formellen Ton.",
+            ],
+      targetWords: 150,
+      register: "formal",
+      modelAnswer:
+        provider === "goethe"
+          ? "Die Debatte um eine Vier-Tage-Woche bei vollem Lohnausgleich berührt zentrale Fragen moderner Arbeitsorganisation. Grundsätzlich halte ich dieses Modell für zukunftsweisend, sofern es branchenspezifisch gestaltet wird.\n\nFür Beschäftigte bietet ein zusätzlicher freier Tag spürbare Entlastung und fördert Gesundheit sowie Vereinbarkeit von Familie und Beruf. Allerdings lässt sich in Bereichen mit Präsenzpflicht wie Pflege oder Logistik die Arbeitszeit nicht einfach verdichten, ohne neues Personal einzustellen.\n\nDaher empfiehlt es sich, interne Abläufe und Besprechungen zunächst konsequent zu verschlanken und Pilotphasen transparent auszuwerten."
+          : "Sehr geehrte Damen und Herren,\n\nim vergangenen Monat habe ich an Ihrem Kurs ‚Wirtschaftsdeutsch B2‘ teilgenommen. Leider kam es am 12. und 19. Mai zu mehrstündigen Serverausfällen, sodass zwei Sitzungen entfielen.\n\nDarüber hinaus entsprachen die bereitgestellten Unterlagen eher dem Niveau A2–B1 statt des zugesagten Fachniveaus. Angesichts dieser Mängel bitte ich um eine anteilige Rückerstattung von 40 Prozent der Kursgebühr oder um einen kostenlosen Ersatzkurs im kommenden Monat.\n\nBitte teilen Sie mir Ihre Entscheidung innerhalb von 14 Tagen mit.\n\nMit freundlichen Grüßen\nAlex",
+      whyItFits: "Differenzierte Argumentation im B2-Register, klare Absatzstruktur und präziser Wortschatz.",
+      typicalTrap: "Umgangssprachliche Wendungen statt sachlich-formeller Formulierungen.",
+    };
+  }
+
+  // C1
+  return {
+    id: `${id}-s1`,
+    title: `${P} C1 Schreiben · Wissenschafts- & Gesellschaftskommentar`,
+    scenario:
+      "Sollen öffentliche Fördermittel vorrangig in unmittelbar wirtschaftlich verwertbare Forschung fließen oder weiterhin stark die zweckfreie Grundlagenforschung stützen?",
+    bullets: [
+      "Formulieren Sie eine differenzierte Einleitung zur Ausgangsfrage.",
+      "Wägen Sie wirtschaftliche Planbarkeit gegen langfristige Erkenntnisgewinne ab.",
+      "Begründen Sie Ihr Fazit mit konkreten Kriterien zur Forschungsförderung.",
+    ],
+    targetWords: 220,
+    register: "formal",
+    modelAnswer:
+      "Angesichts knapper öffentlicher Haushalte gewinnt die Frage nach der zweckmäßigen Verteilung von Forschungsgeldern erheblich an Dringlichkeit. Während Befürworter anwendungsorientierter Programme rasche gesellschaftliche Erträge einfordern, warnt die Grundlagenforschung vor einer Verengung wissenschaftlicher Neugier.\n\nAuf den ersten Blick erscheint es nachvollziehbar, steuerfinanzierte Mittel bevorzugt auf drängende Probleme wie Energiewende oder Medizin zu lenken. Gleichwohl zeigt die Wissenschaftsgeschichte eindrucksvoll, dass bahnbrechende Innovationen häufig aus zunächst zweckfreien Fragen hervorgegangen sind.\n\nAus diesem Grund sollte sich Forschungsförderung nicht einseitig an kurzfristiger Verwertbarkeit orientieren, sondern methodische Qualität zum entscheidenden Maßstab erheben.",
+    whyItFits: "Gehobener Nominalstil, komplexe Konnektoren (‚Gleichwohl‘, ‚Angesichts‘) und präzise Thesenführung.",
+    typicalTrap: "Abweichen in rein subjektive Behauptungen ohne argumentatives Abwägen.",
+  };
+}
+
+function buildSprechenTask(
+  id: string,
+  level: "a1" | "a2" | "b1" | "b2" | "c1",
+  provider: "goethe" | "telc"
+): SpeakingTask {
+  const P = provider.toUpperCase();
+  if (level === "a1") {
+    return {
+      id: `${id}-sp1`,
+      title: `${P} A1 Sprechen · Vorstellen & um etwas bitten`,
+      scenario: "Stellen Sie sich kurz vor (Name, Herkunft, Wohnort, Sprachen) und fragen Sie Ihren Partner nach einem Getränk oder Termin.",
+      prompts: ["Wie heißen Sie?", "Woher kommen Sie?", "Was trinken Sie gern?", "Wann treffen wir uns?"],
+      redemittel: ["Ich heiße … und komme aus …", "Ich wohne in …", "Hätten Sie am Freitag Zeit?"],
+      sampleDialogue: [
+        { speaker: "A", line: "Hallo, ich heiße Samira und wohne in Köln. Woher kommst du?" },
+        { speaker: "B", line: "Ich komme aus Peru und arbeite hier. Möchtest du einen Kaffee?" },
+      ],
+      whyItWorks: "Klare einfache Hauptsätze im Präsens mit direkter Rückfrage.",
+      typicalTrap: "Nur einzelne Wörter nennen statt ganzer Sätze.",
+    };
+  }
+  if (level === "a2") {
+    return {
+      id: `${id}-sp1`,
+      title: `${P} A2 Sprechen · Gemeinsam einen Ausflug planen`,
+      scenario: "Sie möchten am Sonntag mit Ihrer Lernpartnerin einen kleinen Tagesausflug machen.",
+      prompts: ["Wohin fahren?", "Mit welchem Verkehrsmittel?", "Was mitbringen?", "Treffpunkt & Uhrzeit"],
+      redemittel: ["Wollen wir am Sonntag nach … fahren?", "Wir könnten den Zug um 9 Uhr nehmen.", "Ich bringe gern Brötchen mit."],
+      sampleDialogue: [
+        { speaker: "A", line: "Hast du Lust, am Sonntag an den See zu fahren? Das Wetter soll schön werden." },
+        { speaker: "B", line: "Gute Idee! Nehmen wir die S-Bahn um 10:15 Uhr? Ich bringe Getränke mit." },
+      ],
+      whyItWorks: "Deckt Ziel, Verkehrsmittel, Proviant und Uhrzeit interaktiv ab.",
+      typicalTrap: "Vorschläge des Partners ignorieren statt darauf einzugehen.",
+    };
+  }
+  if (level === "b1") {
+    return {
+      id: `${id}-sp1`,
+      title: `${P} B1 Sprechen · Gemeinsam etwas planen (Abschiedsfeier)`,
+      scenario: "Ihre Deutschklasse hat die B1-Prüfung bestanden. Planen Sie gemeinsam eine kleine Feier am Wochenende.",
+      prompts: ["Wo feiern?", "Welche Speisen & Getränke?", "Musik oder Programm?", "Einladungen & Kosten"],
+      redemittel: ["Ich schlage vor, dass wir …", "Was hältst du davon, wenn jeder …?", "Einverstanden, dann kümmere ich mich um …"],
+      sampleDialogue: [
+        { speaker: "A", line: "Wo könnten wir unsere Abschlussfeier machen – im Stadtpark oder bei mir im Hof?" },
+        { speaker: "B", line: "Im Hof haben wir Musik und ein Dach, falls es regnet. Jeder könnte ein Gericht mitbringen." },
+      ],
+      whyItWorks: "Verknüpft Vorschläge mit ‚falls‘/‚damit‘ und übernimmt konkrete Aufgaben.",
+      typicalTrap: "Einen Monolog halten statt abwechselnd nachzuhaken.",
+    };
+  }
+  if (level === "b2") {
+    return {
+      id: `${id}-sp1`,
+      title: `${P} B2 Sprechen · Kontroverse Diskussion: Homeoffice-Pflicht oder Präsenzkultur`,
+      scenario: "Diskutieren Sie die Vor- und Nachteile verpflichtender Bürotage im Vergleich zu freier Ortswahl.",
+      prompts: ["Produktivität & Fokus", "Teamzusammenhalt", "Einarbeitung neuer Kolleginnen", "Fairer Kompromiss"],
+      redemittel: ["Auf der einen Seite …, auf der anderen Seite …", "Dem möchte ich widersprechen, weil …", "Als Kompromiss schlage ich zwei gemeinsame Teamtage vor."],
+      sampleDialogue: [
+        { speaker: "A", line: "Präsenzpflicht an zwei festen Tagen stärkt den informellen Austausch erheblich, besonders für neue Teammitglieder." },
+        { speaker: "B", line: "Da stimme ich zu – dennoch sollte für konzentrierte Einzelarbeit weiterhin flexibles Homeoffice möglich bleiben." },
+      ],
+      whyItWorks: "Begründetes Zustimmen, Widersprechen und Kompromissbildung im B2-Register.",
+      typicalTrap: "Behauptungen ohne Begründung oder fehlendes Eingehen auf Gegenargumente.",
+    };
+  }
+
+  // C1
+  return {
+    id: `${id}-sp1`,
+    title: `${P} C1 Sprechen · Wissenschaftliches Streitgespräch: KI in der Hochschullehre`,
+    scenario: "Nehmen Sie strukturiert Stellung zu Chancen und Grenzen generativer KI-Werkzeuge in Seminararbeiten und Prüfungen.",
+    prompts: ["Quellenkritik & Eigenleistung", "Didaktische Chancen", "Prüfungsformate der Zukunft", "Verbindliche Leitlinien"],
+    redemittel: ["Differenziert betrachtet lässt sich festhalten, dass …", "Entscheidend scheint mir hierbei die Abgrenzung zwischen …", "Zusammenfassend plädiere ich für …"],
+    sampleDialogue: [
+      { speaker: "A", line: "Ein pauschales Verbot geht an der Arbeitsrealität vorbei; entscheidend ist vielmehr die transparente Dokumentation eingesetzter Werkzeuge." },
+      { speaker: "B", line: "Zustimmung – parallel müssen Hochschulen jedoch mündliche Verteidigungen stärker gewichten, um eigenständiges Denken abzusichern." },
+    ],
+    whyItWorks: "Präzise wissenschaftliche Lexik, klare Strukturmarker und fundierte Synthese.",
+    typicalTrap: "Vage Allgemeinplätze ohne klare Kriterien oder Differenzierung.",
+  };
+}
+
 function buildMockSet(
   id: string,
   title: string,
@@ -1496,113 +2010,42 @@ function buildMockSet(
     summary: `Full 4-skill timed simulation modeled on ${provider.toUpperCase()} ${L} weighting, reading length (${lesenParts.length} Teile, ${lesenQuestions.length} Fragen), and pass rules.`,
     lesenParts,
     lesenQuestions,
-    hoerenQuestions: [
-      {
-        id: `${id}-h1`,
-        type: "true_false",
-        audioScript: [
-          {
-            speaker: "Ansage",
-            line: "Liebe Kundinnen und Kunden, unsere Bäckerei schließt heute wegen einer betrieblichen Versammlung bereits um siebzehn Uhr statt um neunzehn Uhr. Morgen sind wir wieder ab sechs Uhr dreißig für Sie da.",
-          },
-        ],
-        question: "Die Bäckerei hat heute länger geöffnet als normal.",
-        options: ["Richtig", "Falsch"],
-        correctIndex: 1,
-        explanation: "Falsch: It closes earlier today at 17:00 instead of 19:00.",
-      },
-      {
-        id: `${id}-h2`,
-        type: "mcq",
-        audioScript: [
-          {
-            speaker: "Clara",
-            line: "Sag mal Ben, fahren wir am Sonntag mit dem Bus zum Museum? – Ben: Nein, der Bus fährt sonntags nur jede Stunde. Lass uns lieber die U-Bahn nehmen, die hält direkt davor.",
-          },
-        ],
-        question: "Wie möchten Clara und Ben zum Museum fahren?",
-        options: ["Mit dem Bus", "Mit der U-Bahn", "Mit dem Auto"],
-        correctIndex: 1,
-        explanation: "Ben suggests taking the U-Bahn because it stops right in front of the museum.",
-      },
-      {
-        id: `${id}-h3`,
-        type: "mcq",
-        audioScript: [
-          {
-            speaker: "Rezeption",
-            line: "Das Frühstück servieren wir am Wochenende bis zehn Uhr dreißig im zweiten Stock. Ihren Zimmerschlüssel können Sie bis elf Uhr an der Rezeption abgeben.",
-          },
-        ],
-        question: "Bis wann muss der Zimmerschlüssel zurückgegeben werden?",
-        options: ["Bis 10:00 Uhr", "Bis 10:30 Uhr", "Bis 11:00 Uhr"],
-        correctIndex: 2,
-        explanation: "Check-out / key drop-off is until 11:00 ('bis elf Uhr').",
-      },
-    ],
-    schreibenTask: {
-      id: `${id}-s1`,
-      title: `${provider.toUpperCase()} ${L} Schreiben · Rückmeldung auf eine Einladung`,
-      scenario:
-        "Ihre Kollegin Nina lädt Sie zu ihrem Geburtstagsfrühstück am Sonntag um 10:00 Uhr in ein Café ein.",
-      bullets: [
-        "Bedanken Sie sich für die Einladung und sagen Sie zu.",
-        "Fragen Sie, ob Sie etwas mitbringen können.",
-        "Schreiben Sie, ob Sie pünktlich kommen oder etwas später.",
-      ],
-      targetWords: level === "a1" ? 35 : level === "c1" ? 180 : 85,
-      register: level === "c1" || level === "b2" ? "semi-formal" : "informal",
-      modelAnswer:
-        "Liebe Nina,\n\nvielen Dank für deine nette Einladung zum Geburtstagsfrühstück! Ich komme am Sonntag sehr gern um 10:00 Uhr ins Café.\n\nSoll ich vielleicht frische Blumen oder einen kleinen Kuchen mitbringen? Ich werde auf jeden Fall pünktlich da sein.\n\nBis Sonntag!\nViele Grüße\nAlex",
-      whyItFits: "Answers all three bullets politely in clear, natural German.",
-      typicalTrap: "Omitting whether you'll arrive on time or slightly late.",
-    },
-    sprechenTask: {
-      id: `${id}-sp1`,
-      title: `${provider.toUpperCase()} ${L} Sprechen · Kurze Vorstellung & Planung`,
-      scenario:
-        "Stellen Sie sich kurz vor und planen Sie gemeinsam einen Kinobesuch am Freitagabend.",
-      prompts: [
-        "Welcher Film?",
-        "Welche Uhrzeit?",
-        "Wo treffen wir uns?",
-        "Etwas danach essen?",
-      ],
-      redemittel: [
-        "Hast du am Freitagabend Zeit?",
-        "Welchen Film möchtest du sehen?",
-        "Wir könnten uns um 19:30 Uhr vor dem Kino treffen.",
-      ],
-      sampleDialogue: [
-        {
-          speaker: "A",
-          line: "Hallo! Hast du Lust, am Freitag zusammen ins Kino zu gehen?",
-        },
-        {
-          speaker: "B",
-          line: "Ja, gern! Um 20 Uhr läuft eine deutsche Komödie. Passt dir das?",
-        },
-      ],
-      whyItWorks: "Covers film choice, time, and meeting point concisely.",
-      typicalTrap: "Forgetting to check your partner's preference.",
-    },
+    hoerenQuestions: buildHoerenQuestions(id, level, provider),
+    schreibenTask: buildSchreibenTask(id, level, provider),
+    sprechenTask: buildSprechenTask(id, level, provider),
   };
 }
 
 export const MOCK_TESTS: MockTestDefinition[] = [
-  buildMockSet("telc-a1-mock-1", "telc Deutsch A1 – Mock Test 1", "telc", "a1", 80),
-  buildMockSet("telc-a1-mock-2", "telc Deutsch A1 – Mock Test 2", "telc", "a1", 80),
-  buildMockSet("goethe-a1-mock-1", "Goethe-Zertifikat A1 – Mock Test 1", "goethe", "a1", 80),
-  buildMockSet("goethe-a1-mock-2", "Goethe-Zertifikat A1 – Mock Test 2", "goethe", "a1", 80),
-  buildMockSet("telc-a2-mock-1", "telc Deutsch A2 – Mock Test 1", "telc", "a2", 85),
-  buildMockSet("goethe-a2-mock-1", "Goethe-Zertifikat A2 – Mock Test 1", "goethe", "a2", 105),
-  buildMockSet("goethe-a2-mock-2", "Goethe-Zertifikat A2 – Mock Test 2", "goethe", "a2", 105),
-  buildMockSet("telc-b1-mock-1", "telc Deutsch B1 – Mock Test 1", "telc", "b1", 165),
-  buildMockSet("telc-b1-mock-2", "telc Deutsch B1 – Mock Test 2", "telc", "b1", 165),
-  buildMockSet("goethe-b1-mock-1", "Goethe-Zertifikat B1 – Mock Test 1", "goethe", "b1", 180),
-  buildMockSet("goethe-b1-mock-2", "Goethe-Zertifikat B1 – Mock Test 2", "goethe", "b1", 180),
-  buildMockSet("goethe-b2-mock-1", "Goethe-Zertifikat B2 – Mock Test 1", "goethe", "b2", 205),
-  buildMockSet("telc-b2-mock-1", "telc Deutsch B2 – Mock Test 1", "telc", "b2", 156),
-  buildMockSet("goethe-c1-mock-1", "Goethe-Zertifikat C1 – Mock Test 1", "goethe", "c1", 210),
-  buildMockSet("telc-c1-mock-1", "telc Deutsch C1 Hochschule – Mock Test 1", "telc", "c1", 236),
+  buildMockSet("goethe-a1-mock-1", "Goethe-Zertifikat A1 – Start Deutsch 1 Mock", "goethe", "a1", 80),
+  buildMockSet("telc-a1-mock-1", "telc Deutsch A1 – Mock Exam", "telc", "a1", 80),
+  buildMockSet("goethe-a2-mock-1", "Goethe-Zertifikat A2 – Mock Exam", "goethe", "a2", 105),
+  buildMockSet("telc-a2-mock-1", "telc Deutsch A2 – Mock Exam", "telc", "a2", 85),
+  buildMockSet("goethe-b1-mock-1", "Goethe-Zertifikat B1 – Mock Exam", "goethe", "b1", 180),
+  buildMockSet("telc-b1-mock-1", "telc Deutsch B1 – Mock Exam", "telc", "b1", 165),
+  buildMockSet("goethe-b2-mock-1", "Goethe-Zertifikat B2 – Mock Exam", "goethe", "b2", 205),
+  buildMockSet("telc-b2-mock-1", "telc Deutsch B2 – Mock Exam", "telc", "b2", 156),
+  buildMockSet("goethe-c1-mock-1", "Goethe-Zertifikat C1 – Mock Exam", "goethe", "c1", 210),
+  buildMockSet("telc-c1-mock-1", "telc Deutsch C1 Hochschule – Mock Exam", "telc", "c1", 236),
 ];
+
+export function getFilteredMockTests({
+  level,
+  provider = "all",
+}: {
+  level?: string;
+  provider?: "all" | "goethe" | "telc";
+} = {}) {
+  return MOCK_TESTS.filter(
+    (m) =>
+      (!level || m.level === level.toLowerCase()) &&
+      (provider === "all" || m.provider === provider)
+  );
+}
+
+export function getMockCount(
+  level?: string,
+  provider: "all" | "goethe" | "telc" = "all"
+) {
+  return getFilteredMockTests({ level, provider }).length;
+}

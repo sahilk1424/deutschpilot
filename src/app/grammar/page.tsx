@@ -9,6 +9,12 @@ export default function GrammarHubPage() {
   const [view, setView] = useState<"learn" | "practice">("learn");
   const [levelFilter, setLevelFilter] = useState<"All" | "A1" | "A2" | "B1" | "B2">("All");
 
+  const totalLessons = GRAMMAR_COLLECTIONS.reduce((sum, c) => sum + c.lessons.length, 0);
+  const totalExercises = GRAMMAR_COLLECTIONS.reduce(
+    (sum, c) => sum + c.lessons.reduce((ls, l) => ls + l.exercises.length, 0),
+    0
+  );
+
   const flatLessons = GRAMMAR_COLLECTIONS.flatMap((col) =>
     col.lessons.map((l) => ({ ...l, collectionSlug: col.slug, collectionTitle: col.title, isFree: col.isFree }))
   ).filter((l) => levelFilter === "All" || l.level === levelFilter);
@@ -18,7 +24,7 @@ export default function GrammarHubPage() {
       <div className="pp-card rounded-[2rem] p-8 md:p-10 grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-8 items-center">
         <div className="space-y-4">
           <span className="inline-block rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 dark:text-emerald-300 px-3.5 py-1 font-mono text-xs font-extrabold uppercase">
-            9 TOPIC COLLECTIONS · 50 LESSONS · 1,255 EXERCISES
+            {GRAMMAR_COLLECTIONS.length} TOPIC COLLECTIONS · {totalLessons} LESSONS · {totalExercises} INTERACTIVE DRILLS
           </span>
           <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight">
             German Grammar Hub

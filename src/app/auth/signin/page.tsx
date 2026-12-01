@@ -50,7 +50,7 @@ function SignInInner() {
       <div className="pp-card rounded-[2rem] p-8 space-y-6">
         <div className="text-center space-y-1">
           <span className="font-mono text-xs font-bold uppercase text-emerald-700 dark:text-emerald-400">
-            JOIN 50,000+ STUDENTS · 100% FREE
+            OPEN ACCESS · 100% FREE FOREVER
           </span>
           <h1 className="text-2xl font-extrabold">Sign in to PrüfungsPilot</h1>
         </div>

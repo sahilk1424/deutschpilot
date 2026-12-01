@@ -33,8 +33,14 @@ import { createClient } from "@/lib/supabase/client";
 function MockExamRunnerInner({ level }: { level: string }) {
   const searchParams = useSearchParams();
   const mockId = searchParams.get("mockTestId");
+  const providerParam = searchParams.get("provider");
   const test =
     MOCK_TESTS.find((m) => m.id === mockId) ??
+    MOCK_TESTS.find(
+      (m) =>
+        m.level === level &&
+        (!providerParam || m.provider === providerParam)
+    ) ??
     MOCK_TESTS.find((m) => m.level === level) ??
     MOCK_TESTS[0];
 
@@ -221,10 +227,10 @@ function MockExamRunnerInner({ level }: { level: string }) {
               <Printer className="h-4 w-4" /> Print / Save PDF Scorecard
             </button>
             <Link
-              href={`/mock-test/${level}`}
+              href={`/mock-test/${level}?provider=${test.provider}`}
               className="rounded-full border border-cyan-500/50 bg-cyan-500/15 text-cyan-800 dark:text-cyan-300 hover:bg-cyan-500/25 px-6 py-2.5 text-sm font-semibold"
             >
-              Back to {level.toUpperCase()} Mock Tests
+              Back to {test.provider.toUpperCase()} {level.toUpperCase()} Mock Tests
             </Link>
             <Link
               href="/dashboard"
@@ -309,8 +315,8 @@ function MockExamRunnerInner({ level }: { level: string }) {
       <div className="pp-card rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <Link
-            href={`/mock-test/${level}`}
-            aria-label={`Back to ${level.toUpperCase()} mock tests`}
+            href={`/mock-test/${level}?provider=${test.provider}`}
+            aria-label={`Back to ${test.provider.toUpperCase()} ${level.toUpperCase()} mock tests`}
             className="h-9 w-9 rounded-full border border-slate-300 dark:border-slate-700 inline-flex items-center justify-center hover:border-emerald-500 transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />

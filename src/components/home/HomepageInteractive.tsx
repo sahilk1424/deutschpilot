@@ -20,6 +20,9 @@ import { useChatDrawer, useLocale } from "@/components/providers/AppProviders";
 import { UI_STRINGS } from "@/data/i18n";
 import { speakGerman } from "@/lib/speech";
 import { BLOG_POSTS } from "@/data/blog";
+import { MOCK_TESTS } from "@/data/mockTests";
+import { VOCAB_DECKS, getTotalVocabWordCount } from "@/data/vocabulary";
+import { GRAMMAR_COLLECTIONS } from "@/data/grammar";
 import { HeroFlightDeck } from "@/components/motion/HeroFlightDeck";
 import { CefrFlightMap } from "@/components/motion/CefrFlightMap";
 import { SpotlightCard } from "@/components/motion/SpotlightCard";
@@ -36,7 +39,7 @@ const PROVIDERS_LIST = [
   {
     slug: "goethe",
     name: "GOETHE",
-    badge: "6,390+ Qs",
+    badge: "5 Levels · 4 Skills",
     cefr: "A1 – C1",
     desc: "Modular certificates recognized globally for visas, career, and university.",
     glow: "rgba(16, 185, 129, 0.2)",
@@ -45,7 +48,7 @@ const PROVIDERS_LIST = [
   {
     slug: "telc",
     name: "TELC",
-    badge: "7,250+ Qs",
+    badge: "5 Levels · 4 Skills",
     cefr: "A1 – C1",
     desc: "Combined written & oral exams featuring Sprachbausteine drills.",
     glow: "rgba(6, 182, 212, 0.2)",
@@ -54,7 +57,7 @@ const PROVIDERS_LIST = [
   {
     slug: "osd",
     name: "ÖSD",
-    badge: "3,140+ Qs",
+    badge: "A1–B1 · 4 Skills",
     cefr: "A1 – B1",
     desc: "Pluricentric DACH audio & reading prep with free no-login samples.",
     glow: "rgba(245, 158, 11, 0.18)",
@@ -63,7 +66,7 @@ const PROVIDERS_LIST = [
   {
     slug: "dtz",
     name: "DTZ",
-    badge: "1,250+ Qs",
+    badge: "Scaled A2–B1",
     cefr: "A2 – B1",
     desc: "Integration course scaled exam for citizenship & permanent residency.",
     glow: "rgba(52, 211, 153, 0.18)",
@@ -72,7 +75,7 @@ const PROVIDERS_LIST = [
   {
     slug: "testdaf",
     name: "TestDaF",
-    badge: "750+ Qs",
+    badge: "Paper B2–C1",
     cefr: "B2 – C1",
     desc: "Academic TDN 3–5 preparation for German university admission.",
     glow: "rgba(14, 165, 233, 0.18)",
@@ -84,6 +87,7 @@ export function HomepageClient() {
   const { locale } = useLocale();
   const { openChat } = useChatDrawer();
   const t = UI_STRINGS[locale];
+  const totalVocabWords = getTotalVocabWordCount();
 
   const [pickedProvider, setPickedProvider] = useState("telc");
   const [pickedLevel, setPickedLevel] = useState("b1");
@@ -92,7 +96,6 @@ export function HomepageClient() {
   const [miniAnswer, setMiniAnswer] = useState<"A" | "B" | null>(null);
 
   const [tutorFollowup, setTutorFollowup] = useState("");
-  const [tutorReply, setTutorReply] = useState<string | null>(null);
 
   const [roleplayMode, setRoleplayMode] = useState<"exam" | "everyday">("exam");
   const [roleplayChip, setRoleplayChip] = useState<"goethe-a1" | "telc-b1" | "dtz">("telc-b1");
@@ -215,9 +218,9 @@ export function HomepageClient() {
               className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4"
             >
               {[
-                { label: "Learners", value: 50000, suffix: "+" },
-                { label: "Exam Items", value: 18780, suffix: "+" },
-                { label: "Mock Exams", value: 135, suffix: "+" },
+                { label: "Exam Tracks", value: 5 },
+                { label: "Full Mock Exams", value: MOCK_TESTS.length },
+                { label: "Vocab Cards", value: totalVocabWords },
                 { label: "Forever Cost", value: 0, prefix: "€" },
               ].map((stat) => (
                 <div
@@ -228,7 +231,6 @@ export function HomepageClient() {
                     <AnimatedCounter
                       target={stat.value}
                       prefix={stat.prefix}
-                      suffix={stat.suffix}
                     />
                   </p>
                   <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -481,8 +483,8 @@ export function HomepageClient() {
                   <Volume2 className="h-4 w-4" /> Play Sample Announcement
                 </button>
                 <div>
-                  <Link href="/osd/b1/hoeren#osd-b1-hoeren-beispiel" className="text-xs font-bold text-emerald-400 hover:underline">
-                    Open full Hören #beispiel →
+                  <Link href="/osd/b1/hoeren#osd-b1-hoeren-beispiel" className="text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline">
+                    Open full Hören sample →
                   </Link>
                 </div>
               </div>
@@ -530,10 +532,10 @@ export function HomepageClient() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                if (!tutorFollowup.trim()) return;
-                setTutorReply(
-                  `Frau Weber: For "${tutorFollowup}", remember 'zu, bei, nach, von, seit, aus' also demand Dative just like 'mit'!`
-                );
+                const q = tutorFollowup.trim();
+                if (!q) return;
+                openChat(q, "Homepage Question");
+                setTutorFollowup("");
               }}
               className="flex gap-2"
             >
@@ -548,14 +550,12 @@ export function HomepageClient() {
                 type="submit"
                 className="rounded-full bg-amber-400 text-slate-950 px-4 text-xs font-bold"
               >
-                Ask
+                Ask Live AI
               </button>
             </form>
-            {tutorReply && (
-              <p className="text-xs text-amber-800 dark:text-amber-300 bg-amber-500/12 border border-amber-500/30 p-3 rounded-xl">
-                {tutorReply}
-              </p>
-            )}
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              Submits directly to the live Frau Weber AI Tutor drawer.
+            </p>
           </SpotlightCard>
 
           {/* Tile D: Live Voice Studio */}
@@ -653,7 +653,7 @@ export function HomepageClient() {
                 href="/mock-test"
                 className="flex-1 text-center rounded-full bg-cyan-400 text-slate-950 py-2 text-xs font-bold"
               >
-                135+ Mock Exams
+                {MOCK_TESTS.length} Full Mock Exams
               </Link>
               <Link
                 href="/dashboard"
@@ -865,9 +865,9 @@ export function HomepageClient() {
                 <p className="text-slate-600 dark:text-slate-300 max-w-2xl">{t.sections.pricingSubtitle}</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-800 dark:text-slate-200 pt-1">
                   <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> All 5 official exam bodies (A1–C1)</span>
-                  <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> 135+ full timed mock tests</span>
-                  <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> Unlimited Frau Weber AI & Voice</span>
-                  <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> All 9 grammar &amp; 8 vocab decks</span>
+                  <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> {MOCK_TESTS.length} full timed mock exams (A1–C1)</span>
+                  <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> Unlimited Frau Weber AI &amp; Voice</span>
+                  <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> {GRAMMAR_COLLECTIONS.length} grammar collections &amp; {VOCAB_DECKS.length} vocab decks ({totalVocabWords} words)</span>
                 </div>
               </div>
               <div className="flex flex-col gap-3 lg:items-end">

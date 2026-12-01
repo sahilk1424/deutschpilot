@@ -308,7 +308,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
     checklist: [
-      "Try a free #beispiel sample in both ÖSD and Goethe sections.",
+      "Try a free interactive sample in both ÖSD and Goethe sections.",
     ],
     faqs: [
       {

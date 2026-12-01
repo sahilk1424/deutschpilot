@@ -28,7 +28,19 @@ import { createClient } from "@/lib/supabase/client";
 
 type StudyMode = "overview" | "review" | "flashcards" | "spelling" | "quiz" | "forms";
 
-export function VocabDeckRunner({ deck }: { deck: VocabDeck }) {
+export function VocabDeckRunner({
+  deck,
+  siblingDecks,
+  siblingHrefMode = "deck",
+  backHref = "/vocabulary",
+  backLabel = "Vocabulary Hub",
+}: {
+  deck: VocabDeck;
+  siblingDecks?: VocabDeck[];
+  siblingHrefMode?: "deck" | "exam";
+  backHref?: string;
+  backLabel?: string;
+}) {
   const { user } = useAuth();
   const [mode, setMode] = useState<StudyMode>("overview");
   const [search, setSearch] = useState("");
@@ -172,15 +184,46 @@ export function VocabDeckRunner({ deck }: { deck: VocabDeck }) {
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
-          href="/vocabulary"
+          href={backHref}
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
         >
-          <ArrowLeft className="h-4 w-4" /> Vocabulary Hub
+          <ArrowLeft className="h-4 w-4" /> {backLabel}
         </Link>
         <span className="rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-700 dark:text-emerald-300 px-3 py-1 text-xs font-bold">
           {Object.values(mastered).filter(Boolean).length} / {words.length} Mastered
         </span>
       </div>
+
+      {/* Sibling Deck / Level Switcher */}
+      {siblingDecks && siblingDecks.length > 1 && (
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mr-1">
+            Switch deck:
+          </span>
+          {siblingDecks.map((sib) => {
+            const href =
+              siblingHrefMode === "exam"
+                ? `/vocabulary/exams/${sib.track}/${sib.level}`
+                : `/vocabulary/deck/${sib.id}`;
+            const active = sib.id === deck.id;
+            return (
+              <Link
+                key={sib.id}
+                href={href}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${
+                  active
+                    ? "bg-emerald-500 text-slate-950"
+                    : "border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0D1322] text-slate-700 dark:text-slate-300 hover:border-emerald-500/60"
+                }`}
+              >
+                {siblingHrefMode === "exam"
+                  ? `${sib.level.toUpperCase()} (${sib.words.length})`
+                  : sib.title}
+              </Link>
+            );
+          })}
+        </div>
+      )}
 
       {/* Deck Header + 5 Mode Buttons */}
       <div className="pp-card rounded-[2rem] p-7 space-y-6">

@@ -7,7 +7,15 @@ export default async function VocabLevelPage({
   params: Promise<{ level: string }>;
 }) {
   const { level } = await params;
-  const deck =
-    VOCAB_DECKS.find((d) => d.level === level) ?? VOCAB_DECKS[0];
-  return <VocabDeckRunner deck={deck} />;
+  const levelDecks = VOCAB_DECKS.filter((d) => d.level === level);
+  const activeDeck = levelDecks[0] ?? VOCAB_DECKS[0];
+  return (
+    <VocabDeckRunner
+      deck={activeDeck}
+      siblingDecks={levelDecks}
+      siblingHrefMode="deck"
+      backHref="/vocabulary"
+      backLabel="All CEFR Vocabulary"
+    />
+  );
 }

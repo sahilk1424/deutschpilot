@@ -110,7 +110,7 @@ export const UI_STRINGS: Record<Locale, UIStrings> = {
         "Structured exam drills for Goethe, TELC, ÖSD, DTZ, and TestDaF—paired with timed mock exams, illustrated vocabulary decks, and instant AI feedback from Frau Weber.",
       ctaPrimary: "Get Started Free",
       ctaSecondary: "View Mock Tests",
-      trustLine: "Trusted by 50,000+ German learners across 40+ countries",
+      trustLine: "All 5 official CEFR exam formats from A1 to C1 · 100% free",
       card1Title: "Practice Questions for Levels A1–C1",
       card1Desc:
         "Targeted Lesen, Hören, Schreiben, and Sprechen exercises modeled on official exam formats.",
@@ -193,7 +193,7 @@ export const UI_STRINGS: Record<Locale, UIStrings> = {
         "Strukturierte Übungen für Goethe, TELC, ÖSD, DTZ und TestDaF – mit realistischen Modelltests, illustriertem Wortschatz und direktem KI-Feedback von Frau Weber.",
       ctaPrimary: "Kostenlos starten",
       ctaSecondary: "Modelltests ansehen",
-      trustLine: "Über 50.000 Lernende in mehr als 40 Ländern vertrauen uns",
+      trustLine: "Alle 5 offiziellen GER-Prüfungsformate von A1 bis C1 · 100% kostenlos",
       card1Title: "Übungsaufgaben für Niveau A1–C1",
       card1Desc:
         "Gezielte Aufgaben für Lesen, Hören, Schreiben und Sprechen nach offiziellem Prüfungsformat.",

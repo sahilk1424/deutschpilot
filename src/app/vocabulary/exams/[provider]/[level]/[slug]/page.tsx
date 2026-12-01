@@ -7,10 +7,21 @@ export default async function VocabExamSlugPage({
   params: Promise<{ provider: string; level: string; slug: string }>;
 }) {
   const { provider, level, slug } = await params;
+  const normalized = provider.toLowerCase();
+  const trackDecks = VOCAB_DECKS.filter((d) => d.track === normalized);
   const deck =
-    VOCAB_DECKS.find(
-      (d) => d.slug === slug || (d.track === provider && d.level === level)
-    ) ?? VOCAB_DECKS[1];
+    trackDecks.find((d) => d.slug === slug) ??
+    trackDecks.find((d) => d.level === level.toLowerCase()) ??
+    trackDecks[0] ??
+    VOCAB_DECKS[0];
 
-  return <VocabDeckRunner deck={deck} />;
+  return (
+    <VocabDeckRunner
+      deck={deck}
+      siblingDecks={trackDecks}
+      siblingHrefMode="exam"
+      backHref={`/vocabulary/exams/${normalized}`}
+      backLabel={`All ${normalized.toUpperCase()} Vocabulary`}
+    />
+  );
 }

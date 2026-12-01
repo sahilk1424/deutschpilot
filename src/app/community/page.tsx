@@ -38,12 +38,20 @@ export default function CommunityPage() {
               <h2 className="font-display font-bold text-lg">{g.title}</h2>
               <p className="text-xs text-slate-600 dark:text-slate-400">{g.focus}</p>
             </div>
-            <Link
-              href="/auth/signup"
-              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-emerald-500/50 text-emerald-700 dark:text-emerald-400 py-2 text-xs font-bold hover:bg-emerald-500/15 transition-colors"
-            >
-              <ShieldCheck className="h-3.5 w-3.5" /> Join Free Community
-            </Link>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href="/live-teacher"
+                className="flex-1 text-center rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 py-2 text-xs font-bold transition-colors"
+              >
+                Practice Live Speaking
+              </Link>
+              <Link
+                href="/auth/signup"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-emerald-500/50 text-emerald-700 dark:text-emerald-400 px-3.5 py-2 text-xs font-bold hover:bg-emerald-500/15 transition-colors"
+              >
+                <ShieldCheck className="h-3.5 w-3.5" /> Join
+              </Link>
+            </div>
           </div>
         ))}
       </div>

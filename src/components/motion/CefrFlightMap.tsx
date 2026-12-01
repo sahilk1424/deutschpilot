@@ -10,55 +10,55 @@ const ALTITUDES = [
     level: "A1",
     slug: "a1",
     title: "Foundation Takeoff",
-    vocab: "650+ words",
+    vocab: "CEFR target: ~650 words",
     hours: "~80–120 hrs",
     canDo: "Introduce yourself, read signs/notices, fill forms, and write short messages.",
     examHref: "/goethe/a1",
-    mockHref: "/mock-test/a1",
+    mockHref: "/mock-test/a1?provider=goethe",
     vocabHref: "/vocabulary/a1",
   },
   {
     level: "A2",
     slug: "a2",
     title: "Routine Flight",
-    vocab: "1,300+ words",
+    vocab: "CEFR target: ~1,300 words",
     hours: "~180–220 hrs",
     canDo: "Handle appointments, travel delays, Perfekt stories, and everyday service dialogs.",
     examHref: "/goethe/a2",
-    mockHref: "/mock-test/a2",
+    mockHref: "/mock-test/a2?provider=goethe",
     vocabHref: "/vocabulary/a2",
   },
   {
     level: "B1",
     slug: "b1",
     title: "Citizenship & Work Cruise",
-    vocab: "2,400+ words",
+    vocab: "CEFR target: ~2,400 words",
     hours: "~350–450 hrs",
     canDo: "Pass Goethe/TELC/DTZ B1 for residence, citizenship, and independent daily life.",
     examHref: "/goethe/b1",
-    mockHref: "/mock-test/b1",
+    mockHref: "/mock-test/b1?provider=goethe",
     vocabHref: "/vocabulary/b1",
   },
   {
     level: "B2",
     slug: "b2",
     title: "Professional Altitude",
-    vocab: "4,000+ words",
+    vocab: "CEFR target: ~4,000 words",
     hours: "~600–750 hrs",
     canDo: "Debate complex topics, write formal complaints, and work fluently in German teams.",
     examHref: "/goethe/b2",
-    mockHref: "/mock-test/b2",
+    mockHref: "/mock-test/b2?provider=goethe",
     vocabHref: "/vocabulary/b2",
   },
   {
     level: "C1",
     slug: "c1",
     title: "University Stratosphere",
-    vocab: "6,000+ words",
+    vocab: "CEFR target: ~6,000 words",
     hours: "~850–1,000 hrs",
     canDo: "Master TestDaF TDN 4–5, Hochschule lectures, nuanced idioms, and academic essays.",
     examHref: "/goethe/c1",
-    mockHref: "/mock-test/c1",
+    mockHref: "/mock-test/c1?provider=goethe",
     vocabHref: "/vocabulary/c1",
   },
 ] as const;
@@ -154,7 +154,7 @@ export function CefrFlightMap() {
             href={active.mockHref}
             className="rounded-full border border-slate-300 dark:border-slate-700 px-5 py-2.5 text-xs font-semibold hover:border-emerald-500 dark:hover:border-cyan-400"
           >
-            {active.level} Mock Tests
+            Goethe {active.level} Mock Tests
           </Link>
           <Link
             href={active.vocabHref}

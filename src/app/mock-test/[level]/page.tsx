@@ -1,39 +1,58 @@
 "use client";
 
-import { useState, use } from "react";
+import { Suspense, use } from "react";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, BookOpen, Headphones, Mic, PenTool, Clock } from "lucide-react";
-import { MOCK_TESTS } from "@/data/mockTests";
+import { getFilteredMockTests } from "@/data/mockTests";
 import { formatDurationLong } from "@/lib/utils";
 
-export default function MockLevelPage({
-  params,
-}: {
-  params: Promise<{ level: string }>;
-}) {
-  const { level } = use(params);
-  const [filter, setFilter] = useState<"all" | "goethe" | "telc">("all");
+function MockLevelInner({ level }: { level: string }) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const rawProvider = searchParams.get("provider");
+  const filter: "all" | "goethe" | "telc" =
+    rawProvider === "goethe" || rawProvider === "telc" ? rawProvider : "all";
 
-  const tests = MOCK_TESTS.filter(
-    (m) => m.level === level && (filter === "all" || m.provider === filter)
-  );
+  const tests = getFilteredMockTests({ level, provider: filter });
+
+  function setFilter(next: "all" | "goethe" | "telc") {
+    router.replace(
+      next === "all" ? `/mock-test/${level}` : `/mock-test/${level}?provider=${next}`,
+      { scroll: false }
+    );
+  }
+
+  const backHref =
+    filter === "all" ? "/mock-test" : `/mock-test?provider=${filter}`;
+  const backLabel =
+    filter === "goethe"
+      ? "All Goethe Mock Levels"
+      : filter === "telc"
+      ? "All telc Mock Levels"
+      : "All Mock Levels";
+
+  const heading =
+    filter === "goethe"
+      ? `Goethe-Zertifikat ${level.toUpperCase()} Mock Exams`
+      : filter === "telc"
+      ? `telc Deutsch ${level.toUpperCase()} Mock Exams`
+      : `CEFR ${level.toUpperCase()} Mock Exams`;
 
   return (
     <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <Link
-        href="/mock-test"
+        href={backHref}
         className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
       >
-        <ArrowLeft className="h-4 w-4" /> All Mock Levels
+        <ArrowLeft className="h-4 w-4" /> {backLabel}
       </Link>
 
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl md:text-4xl font-extrabold">
-            CEFR {level.toUpperCase()} Mock Exams
-          </h1>
+          <h1 className="text-3xl md:text-4xl font-extrabold">{heading}</h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            Filter by provider and launch a full timed simulation or practice individual parts.
+            Showing {tests.length} {tests.length === 1 ? "exam" : "exams"} · Filter by provider and launch a full timed simulation or practice individual parts.
           </p>
         </div>
 
@@ -87,7 +106,7 @@ export default function MockLevelPage({
                   <BookOpen className="h-3 w-3 text-emerald-600 dark:text-emerald-400" /> Lesen ({test.lesenParts.length} Teile · {test.lesenQuestions.length} Qs)
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-2.5 py-1">
-                  <Headphones className="h-3 w-3" /> Listening
+                  <Headphones className="h-3 w-3" /> Listening ({test.hoerenQuestions.length} Qs)
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-2.5 py-1">
                   <PenTool className="h-3 w-3" /> Writing
@@ -100,7 +119,7 @@ export default function MockLevelPage({
 
             <div className="flex items-center gap-2 pt-2">
               <Link
-                href={`/mock-test/${level}/exam?mockTestId=${test.id}`}
+                href={`/mock-test/${level}/exam?mockTestId=${test.id}&provider=${test.provider}`}
                 className="flex-1 text-center rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 py-2.5 text-xs font-bold transition-colors"
               >
                 Start Exam
@@ -116,5 +135,18 @@ export default function MockLevelPage({
         ))}
       </div>
     </div>
+  );
+}
+
+export default function MockLevelPage({
+  params,
+}: {
+  params: Promise<{ level: string }>;
+}) {
+  const { level } = use(params);
+  return (
+    <Suspense fallback={<div className="p-10 text-center">Loading mock level...</div>}>
+      <MockLevelInner level={level} />
+    </Suspense>
   );
 }
