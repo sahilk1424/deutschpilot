@@ -33,7 +33,7 @@ export default function ContactPage() {
             practicegerman24@gmail.com
           </a>
         </span>
-        <h1 className="text-3xl font-extrabold">Contact Learn German with AI</h1>
+        <h1 className="text-3xl font-extrabold">Contact DeutschPilot</h1>
         <p className="text-sm text-slate-600 dark:text-slate-400">
           Created by Sahil. Questions about exam tracks, feedback, or technical issues? Email{" "}
           <a href="mailto:practicegerman24@gmail.com" className="text-emerald-700 dark:text-emerald-400 font-semibold hover:underline">

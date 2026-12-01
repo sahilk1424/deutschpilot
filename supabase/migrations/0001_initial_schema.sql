@@ -1,4 +1,4 @@
--- PrüfungsPilot Initial Database Schema
+-- DeutschPilot Initial Database Schema
 -- Non-exposed schema for trigger functions
 CREATE SCHEMA IF NOT EXISTS private_auth;
 REVOKE ALL ON SCHEMA private_auth FROM PUBLIC;

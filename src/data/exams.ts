@@ -597,7 +597,7 @@ export function getSkillSection(
         },
         {
           q: "Are all free samples and Teil exercises completely free?",
-          a: "Yes! Every practice section, explanation, and AI coaching tool on Learn German with AI is 100% free.",
+          a: "Yes! Every practice section, explanation, and AI coaching tool on DeutschPilot is 100% free.",
         },
       ],
     };

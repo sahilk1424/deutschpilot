@@ -35,12 +35,12 @@ export default function OnlineClassPage() {
         </span>
         <h1 className="text-3xl font-extrabold">1:1 Online German Classes</h1>
         <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-          All Learn German with AI self-study exams, mock tests, vocabulary decks, grammar drills, and Frau Weber AI sessions are 100% free. Want optional live 1:1 tutor matching on top? Share your goals below.
+          All DeutschPilot self-study exams, mock tests, vocabulary decks, grammar drills, and Frau Weber AI sessions are 100% free. Want optional live 1:1 tutor matching on top? Share your goals below.
         </p>
         <ul className="space-y-2 text-sm text-slate-700 dark:text-slate-300">
           <li>✓ Personalized study plan for Goethe, TELC, ÖSD, DTZ, or TestDaF</li>
           <li>✓ Live mock speaking exams with examiner scorecards</li>
-          <li>✓ Paired with 100% free full access to Learn German with AI</li>
+          <li>✓ Paired with 100% free full access to DeutschPilot</li>
         </ul>
       </div>
 
